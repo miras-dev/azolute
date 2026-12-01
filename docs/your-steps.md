@@ -9,17 +9,17 @@ worked.
 
 | When | What | Time it takes |
 |---|---|---|
-| **By Wed 25 or Thu 26 Nov** | 0. Set up the Content Engine test on Azolute's Instagram | about 1½ hours |
+| **Now** (the test then needs 3–4 days) | 0. Set up the Content Engine test on Azolute's Instagram | about 1½ hours |
 | **Before 31 Dec** (hard deadline) | 1. Check that the Azolute number's Meta account is billed in rupees | 15 min, more if it isn't |
 | Any time before launch | 2. Delete the test row in `callback_requests` | 2 min |
 | Late January | 3. Launch the German page (checklist) | about 2 hours, plus the lawyer |
 
 ---
 
-## 0. Content Engine test on Azolute's Instagram: by Wednesday or Thursday
+## 0. Content Engine test on Azolute's Instagram: as soon as you can
 
 **Why:** before we sell the Content Engine or build reels, it has to run on
-its own for 3–4 days on Azolute's Instagram, before 1 December. Every day at
+its own for 3–4 days on Azolute's Instagram. (The aim was before 1 December; it now starts the day the setup is done.) Every day at
 10:00 (Berlin time) it writes a post and draws the picture; you get it on
 WhatsApp with **Approve / Edit / Skip**; Approve publishes it. Design:
 `docs/superpowers/specs/2026-11-24-content-engine-instagram-test-design.md`.

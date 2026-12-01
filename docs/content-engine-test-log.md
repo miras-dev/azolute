@@ -1,0 +1,59 @@
+# Content Engine test run: log
+
+The test: `docs/superpowers/specs/2026-11-24-content-engine-instagram-test-design.md`.
+Every day at 10:00 Berlin time the Content Engine drafts a post for Azolute's
+Instagram and sends Miras the preview on Meta's test WhatsApp number; Approve
+publishes. Claude adds one line per day. After 3–4 days Miras decides on reels
+and on rolling it out to clients.
+
+## Ready before the keys arrive (1 Dec 2026)
+
+- Plan Post runs **every day at 10:00, Europe/Berlin** (was Mon/Wed/Fri);
+  not published yet.
+- WhatsApp Hub routing checked: a message from Miras's number to the test
+  number reaches Owner Replies once `content_settings.wa_phone_number_id`
+  holds the test number's id. The café fields in `hub_settings` can stay
+  `SET_ME` for the test: only café taps use them.
+- Instagram path checked: Owner Replies creates the container from the Media
+  Server's public image link, waits 8 seconds, publishes, then fetches the
+  post link and tells Miras.
+
+## Still waiting for Miras (`docs/your-steps.md`, section 0)
+
+The four n8n credentials (`Gemini (Content Engine)`, `WhatsApp API (Hub)`,
+`WhatsApp App (Hub)`, `Instagram (Content Engine)`), the three ids, and the
+`content_review` template's approval.
+
+## What Claude does when they arrive
+
+1. Credentials on the nodes:
+   - Render & Preview: **Generate Image** → `Gemini (Content Engine)`;
+     **Send Preview To Owner** → `WhatsApp API (Hub)`.
+   - Owner Replies: every WhatsApp node and **Download Photo** →
+     `WhatsApp API (Hub)`; **Create Instagram Container**, **Publish On
+     Instagram**, **Get Post Link** → `Instagram (Content Engine)`.
+   - WhatsApp Hub: **WhatsApp In** → `WhatsApp App (Hub)`; **Reply To The
+     Café Owner** and **Tell The Owner It Didn't Work** → `WhatsApp API (Hub)`.
+2. Settings: `content_settings` row `azolute`: `wa_phone_number_id` = test
+   number id, `ig_user_id` = Instagram user id. `hub_settings` row `azolute`:
+   `azolute_phone_number_id` = test number id.
+3. Publish: Render & Preview, Owner Replies, WhatsApp Hub, Plan Post.
+4. With Miras: Make One Now → preview → Edit → new preview → Approve →
+   check Instagram.
+
+## Daily log
+
+| Day | Date | Drafted at 10:00? | Preview arrived? | Miras's tap | Published? | Notes (failures, edits, image quality) |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+
+## What to decide after day 3–4
+
+- Did every step run without anyone opening n8n?
+- How often did Miras need Edit, and why (caption, picture, topic)?
+- Is the picture quality right for the brand (the new image model's first
+  real use)?
+- Then: reels next, or first clients, or fixes first.
