@@ -215,7 +215,9 @@ kept for then.
 
 **Build (Claude), December 2026**
 
-1. Reel automation in the Content Engine.
+1. Content Engine posts and stories running first (posts wait for Miras's
+   test setup, `docs/your-steps.md` section 0; stories are not built yet).
+   Reels are **paused** (Miras, 1 Dec): see `docs/december-2026.md` item 6.
 2. ~~Replace Gemini 2.5 Flash Image~~: done 24 Nov, the Content Engine uses
    `gemini-3.1-flash-lite-image`. Generate reels on Veo Fast or Lite.
 3. Plan the move of n8n and client data to an EU server.
