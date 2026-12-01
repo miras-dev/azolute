@@ -16,8 +16,9 @@ Do the steps in order. Each has a check.
    the café script runs with `OWNER_APPROVAL=true`, and a real booking went
    Waiting → Confirmed by tap.
 2. **The German introduction with the AI notice is approved by Meta**
-   (December list, item 10). Check: the template shows "Approved" in
-   WhatsApp Manager.
+   (December list, item 10; texts in `docs/legal/ai-notice-texts-de.md`).
+   Check: `buchung_vorstellung_de` shows "Approved" in WhatsApp Manager, and
+   the café's booking form carries the WhatsApp opt-in line.
 3. **Who owns the WhatsApp number is decided** (December list, item 3). The
    page says each venue has its own WhatsApp Business account and pays Meta
    directly. If that's not the decision, change the FAQ "Was kostet WhatsApp

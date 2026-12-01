@@ -38,8 +38,8 @@ Qatar/GCC have their own cards (see "Other markets").
 
 | Module | What it does |
 |---|---|
-| WhatsApp AI agent | Replies instantly, 24/7, from the business's approved information only; collects name, need and contact; hands over to the owner for anything it shouldn't answer |
-| Bookings with one-tap approval | Website and WhatsApp bookings arrive as Waiting; the owner taps Confirm or Decline and the guest is told. Works with the venue's existing reservation tool rather than replacing it |
+| WhatsApp AI agent (**planned, not built; no date set**) | Replies instantly, 24/7, from the business's approved information only; collects name, need and contact; hands over to the owner for anything it shouldn't answer. Today a guest's free-text message is logged by the Hub and passed on by Azolute |
+| Bookings with one-tap approval | Website bookings (booking by WhatsApp chat needs the agent above) arrive as Waiting; the owner taps Confirm or Decline and the guest is told. Works with the venue's existing reservation tool rather than replacing it |
 | Inbox and alerts | Every message in one place; failures are alerted by email |
 | Missed-call text-back | Any missed call instantly triggers a WhatsApp: "Sorry we missed you — book here" (in build; live by mid-March 2027) |
 | Owner's daily report | One WhatsApp/email every morning: enquiries answered, bookings made (in build; live by mid-March 2027) |
@@ -153,7 +153,7 @@ branded intro/end-card + captions, so only 8-12s of each Reel is generated.
 The n8n video step is a provider-agnostic adapter with fal.ai
 (Kling/Seedance/MiniMax) as the swap layer, because this market reprices
 quarterly. Reels are not yet automated in the Content Engine; reel automation
-is built in December 2026.
+follows the Instagram test run (docs/content-engine-test-log.md).
 
 Higgsfield is deliberately NOT in the pipeline: it is a creator platform
 reselling the same models at a markup, its developer API has a ~$700

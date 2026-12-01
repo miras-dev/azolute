@@ -24,10 +24,13 @@ in **Berlin** in 2027 at fixed price cards (Booking Desk €199/month + €990
 setup), and reach a **€5,000 recurring monthly floor by October 2028**. The
 WhatsApp number is ready to move from Twilio to Meta's Cloud API through a new
 **WhatsApp Hub** on n8n: everything is built and tested, but nothing is
-switched on until Miras does the runbook steps. **app.azolute.one** is
-paused until about ten clients; December's build is the Content Engine reels,
-the EU server plan and the German sales kit (the German page is built and
-waits for its January launch). The website
+switched on until Miras does the runbook steps. **app.azolute.one is paused**
+until about ten clients (Miras, 24 Nov, to follow the research's build order).
+Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
+**Content Engine test on Azolute's own Instagram** (n8n side ready; waiting for
+Miras's Meta and Gemini setup, `docs/your-steps.md` section 0), and a **German
+Booking Desk page** built and kept off the live site until launch in late
+January (`docs/de-launch-checklist.md`). The website
 (`ecosystem.html`) and its chat assistant were moved to the new prices on
 24 Nov and now present only built features as available.
 
@@ -86,8 +89,10 @@ available. Planned ones carry a date label and are never offered as on sale.
   +50% per extra location, a separate local-currency list for India and the
   Gulf. FAQ answers match. The old Starter / Growth / Full plans (€149 / €299 /
   €499) and "cancel anytime" are gone.
-- **"What's inside" cards:** WhatsApp AI Agent, Bookings You Approve and
-  Instagram Content as available; Missed-Call Text-Back and Owner's Daily
+- **"What's inside" cards:** Bookings You Approve and Instagram Content as
+  available; the WhatsApp AI Agent labelled "Planned" since 1 Dec (it isn't
+  built and has no date; the pricing card and scenes say the same, and
+  bookings come "from your website", not "and WhatsApp"); Missed-Call Text-Back and Owner's Daily
   Report labelled "From March 2027"; AI Phone Receptionist labelled "Planned
   for 2027". The Retention Engine card was removed. The labels use a new
   `.card-status` style; `ecosystem.html` loads `css/azolute.css?v=20261124-modules`
@@ -98,10 +103,11 @@ available. Planned ones carry a date label and are never offered as on sale.
   keeps your Instagram posting". The scenes cover bookings, the WhatsApp agent,
   the one-tap approvals and Instagram posting; no phone, daily report or
   retention engine.
-- **Deliberately not on the page:** "EU hosting" (n8n is still on the
-  Hostinger VPS), the founding-client rate, and the INR/QAR prices.
+- **Deliberately not on the page:** "EU hosting" (until Miras confirms the
+  n8n server's location; on 1 Dec its address looked up as Düsseldorf,
+  Germany), the founding-client rate, and the INR/QAR prices.
 
-**Website chat assistant** (n8n "Azolute Site Chat"): MCP access is on. Its
+**Website chat assistant** (n8n "Azolute Site Chat"; Booking Desk facts corrected and published 1 Dec: no WhatsApp AI agent or chat booking yet): MCP access is on. Its
 instructions carry the same card and terms, call the phone and retention
 engine planned, and forbid discounts. Tested and published on 24 Nov; the repo
 copy `docs/n8n/azolute-site-chat.json` matches the live workflow.
@@ -124,11 +130,11 @@ server, lawyer check, then the deploy steps). Tests: `node --test tests/*.test.m
 **When a planned feature ships**, update all three places together: the
 `ecosystem.html` cards (remove the label) and pricing card, the Site Chat
 instructions (then refresh its export), and `docs/azolute-ecosystem-offer.md`.
-Add "EU hosting" to the Booking Desk card once n8n has moved to an EU server.
+Add "EU hosting" to the Booking Desk card once the n8n server is confirmed to be in the EU (hPanel).
 
 ## The automations (n8n)
 
-Instance: `https://n8n-jrkw.srv2144760.hstgr.cloud` (Hostinger VPS). Detail:
+Instance: `https://n8n-jrkw.srv2144760.hstgr.cloud` (Hostinger VPS; address located in Düsseldorf, Germany, on 1 Dec, to confirm in hPanel). Detail:
 `docs/changes/2026-11-24-whatsapp-content-engine.md`,
 `docs/content-engine-setup.md`, `docs/whatsapp-cutover-runbook.md`,
 `docs/superpowers/specs/2026-11-24-whatsapp-off-twilio-design.md`.
@@ -141,8 +147,9 @@ State checked live on 24 Nov 2026:
 | WhatsApp Hub · Inbox API | `BuatfauT1gooTQ9q` | no (built, tested) | `docs/n8n/whatsapp-hub-inbox-api.json` (24 Nov) |
 | WhatsApp Hub · Alerts | `M8FOdndi0Jfx2Qv6` | **yes** (only acts on failures) | `docs/n8n/whatsapp-hub-alerts.json` (24 Nov) |
 | Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | no; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (matches the latest version) |
-| Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (Mon/Wed/Fri 10:00 when on) | `docs/n8n/content-engine-plan-post.json` |
-| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow) | `docs/n8n/content-engine-render-preview.json` |
+| Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri) | `docs/n8n/content-engine-plan-post.json` |
+| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow; image model `gemini-3.1-flash-lite-image` since 24 Nov) | `docs/n8n/content-engine-render-preview.json` |
+| Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 | Content Engine · Media Server | `OB4FHohps9OJxdh5` | **yes** | `docs/n8n/content-engine-media-server.json` |
 | Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 1 Dec) |
 | Azolute Contact Intake | `FK6950GDFlPL3Ur8` | **yes** | `docs/n8n/azolute-contact-intake.json` (matches live, 24 Nov) |
@@ -151,7 +158,9 @@ State checked live on 24 Nov 2026:
 Data tables: `wa_messages` (`Cql2asOYThN8DQAY`, the message log; Meta keeps
 none), `hub_settings` (`SzK9AOIHvuDsOEGi`, values still `SET_ME`),
 `content_settings` (`FgcxxifTQHm8YADN`), `content_posts`
-(`RGzZbSzf1Ho4U9Ml`), `content_media` (`NrQdF12IGWYP5nca`).
+(`RGzZbSzf1Ho4U9Ml`), `content_media` (`NrQdF12IGWYP5nca`),
+`callback_requests` (`oyOxvgiGgATXEcRt`, the German call-back requests with
+their consent record; one test row to delete before launch).
 
 Notes from the 24 Nov check:
 
@@ -184,47 +193,46 @@ Notes from the 24 Nov check:
 
 ## app.azolute.one: paused
 
-**Paused by Miras on 24 Nov 2026** until about ten paying clients (2028);
-see the status at the top of `docs/app-azolute-one-plan.md`. The design is
-kept for then.
-
-
-- Plan: `docs/app-azolute-one-plan.md` (all features, phases, the automation
-  settings page, the move of messages to AWS).
-- Phase 1 design: `docs/superpowers/specs/2026-11-24-app-azolute-one-phase1-design.md`
-  (draft for approval; builder check done and Miras's answers added). Login
-  with two-factor, clients list, WhatsApp inbox in the browser, messages
-  stored on AWS, health page, settings forms.
-- The research says the full client portal waits until about ten clients;
-  phase 1 is Miras's own tool.
+- Paused on 24 Nov 2026 until about ten paying clients (the research's build
+  order: the portal would take 2–4 months of all 2027 build time).
+- Plan: `docs/app-azolute-one-plan.md`. Phase 1 design, finished and parked:
+  `docs/superpowers/specs/2026-11-24-app-azolute-one-phase1-design.md`.
+  Recheck it then, especially AWS versus the EU server n8n moves to.
 
 ## What to do next, in order
 
-**Miras, December 2026**
+**Miras, December 2026** (step by step, with links: `docs/your-steps.md`)
 
-1. Check the Azolute WhatsApp account's Meta billing currency before
-   31 December (Meta stops Indian numbers not billed in INR from 1 Jan 2027).
-2. Do Part A of `docs/whatsapp-cutover-runbook.md` (Meta app, System User
-   token, templates, n8n credentials, fill `hub_settings`, test on Meta's test
-   number, paste the new café script), then Part B (cutover, about an hour)
-   and Part C (remove Twilio, close it).
-3. Decide who owns the café's WhatsApp sending (the research says each client
-   owns its own account) before the café's paid plan starts.
-4. Business set-up: Udyam registration; shortlist a Steuerberater and get IT
+1. Content Engine test setup (Gemini key, Meta app with its test number,
+   `content_review` template, token, Instagram id, four n8n credentials); then
+   3–4 days of daily posts and a decision on reels and clients.
+2. Check the Azolute WhatsApp account's Meta billing currency before
+   31 December (Meta reportedly stops Indian numbers not billed in INR from
+   1 Jan 2027).
+3. The WhatsApp cutover (`docs/whatsapp-cutover-runbook.md`); the test setup
+   above already covers most of Part A.
+4. Decide who owns the café's WhatsApp sending before the café's paid plan
+   starts.
+5. Business set-up: Udyam registration; shortlist a Steuerberater and get IT
    liability quotes.
 
-**Build (Claude), December 2026**
+**Build (Claude), December 2026** (the full list: `docs/december-2026.md`)
 
-1. Content Engine posts and stories running first (posts wait for Miras's
-   test setup, `docs/your-steps.md` section 0; stories are not built yet).
-   Reels are **paused** (Miras, 1 Dec): see `docs/december-2026.md` item 6.
-2. ~~Replace Gemini 2.5 Flash Image~~: done 24 Nov, the Content Engine uses
-   `gemini-3.1-flash-lite-image`. Generate reels on Veo Fast or Lite.
-3. Plan the move of n8n and client data to an EU server.
-4. German sales kit: the German page is built and merged (launch in late
-   January, see above); still to do: AVV with sub-processor list, AI
-   disclosure text, German price card.
-5. After the EU server move, add "EU hosting" to the website's Booking Desk
+1. Run the Content Engine test once Miras's setup is in; keep
+   `docs/content-engine-test-log.md`. Posts now show Azolute's skills, sell
+   nothing and end with "DM us for more info" and "follow the page"
+   (Miras, 1 Dec; `content_settings.call_to_action`).
+2. Stories: a story version of every approved post
+   (`docs/superpowers/specs/2026-12-01-content-engine-stories-design.md`,
+   plan in `docs/superpowers/plans/2026-12-01-content-engine-stories.md`);
+   the story picture step is built first, the rest after the test's first
+   post. Reels are **paused** (Miras, 1 Dec): `docs/december-2026.md` item 6.
+3. ~~Plan the move of n8n to an EU server~~: probably not needed, the server looks to be in Germany already (Miras confirms).
+4. German sales kit: the page is built and merged (launch in late January);
+   the AVV (`docs/legal/avv-booking-desk-de.md`) and the German guest notices
+   (`docs/legal/ai-notice-texts-de.md`) are drafted for the lawyer; the price
+   card is done (`docs/sales/azolute-preisliste-de.pdf`). All 1 Dec.
+5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
 
 **Q1 2027:** German business set-up (Gewerbe, ELSTER, VAT choice, insurance,

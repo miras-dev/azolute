@@ -24,18 +24,18 @@ Owner: **M** = Miras (needs your accounts, a signature or a live call),
 |---|---|---|---|
 | 4 | WhatsApp cutover off Twilio (`docs/whatsapp-cutover-runbook.md`, Parts A and B) | M (C helps on the n8n steps) | to do |
 | 5 | Gemini check: the only Gemini call is the Content Engine's image step; text is Claude everywhere, so Google's price rises don't apply. Image model switched from `gemini-2.5-flash-image` (shuts down 15 Mar 2027) to `gemini-3.1-flash-lite-image` in n8n and the docs. | C | **done 24 Nov** (test with the first real picture once the Gemini credential is set) |
-| 5b | **Content Engine test run on Azolute's Instagram**: daily posts with WhatsApp approval on Meta's test number, 3–4 days before 1 Dec; then decide on reels and clients | M (setup, `docs/your-steps.md` section 0), then C | Miras's setup by 25/26 Nov |
+| 5b | **Content Engine test run on Azolute's Instagram**: daily posts with WhatsApp approval on Meta's test number, 3–4 days before 1 Dec; then decide on reels and clients | M (setup, `docs/your-steps.md` section 0), then C | n8n side ready 1 Dec (daily schedule, routing checked, `docs/content-engine-test-log.md`); waiting for Miras's setup |
 | 6 | Reel automation in the Content Engine | C | **paused (Miras, 1 Dec)**: posts and stories run first; reels wait until they do and a client wants the €390 tier. Design notes so far: reels = the owner's real photos for food plus one AI-animated atmosphere shot (Miras's choice); Veo is gone from the Gemini API (shut down 22 Oct 2026), so the AI shot would use Gemini Omni Flash (~$0.07/s at 720p); n8n can't run FFmpeg, so joining would run on AWS Lambda with the files in S3 Frankfurt. |
-| 7 | Move n8n and its data to an EU server (Hostinger VPS in an EU location), before more German clients join | M+C | to do |
+| 7 | Move n8n and its data to an EU server (Hostinger VPS in an EU location), before more German clients join | M (1-min check) | **probably not needed** (1 Dec): the server's address is in Düsseldorf, Germany (Hostinger). Miras confirms in hPanel (`docs/your-steps.md`, 2b); then "EU hosting" can go on the website |
 
 ## German sales kit
 
 | # | Item | Owner | Status |
 |---|---|---|---|
 | 8 | One-page Booking Desk site in German on azolute.one | C, then M to launch | **built 24 Nov**, off the live site until the Impressum is complete (late Jan): `docs/de-launch-checklist.md` |
-| 9 | Data processing agreement (AVV) with technical measures and a sub-processor list; a German lawyer checks it | M+C | to do |
-| 10 | AI disclosure text for the guest messages and the site | C | to do |
-| 11 | German price card (from the market research) as a one-page PDF | C | to do |
+| 9 | Data processing agreement (AVV) with technical measures and a sub-processor list; a German lawyer checks it | M+C | **drafted 1 Dec**: `docs/legal/avv-booking-desk-de.md` (+ `.docx` for the lawyer, English summary `docs/legal/avv-summary-en.md`); Miras fills six blanks, then the lawyer |
+| 10 | AI disclosure text for the guest messages and the site | C | **drafted 1 Dec**: `docs/legal/ai-notice-texts-de.md` (four German WhatsApp templates, the booking-form opt-in line, the content rule); submit to Meta after the number-ownership decision |
+| 11 | German price card (from the market research) as a one-page PDF | C | **done 1 Dec**: `docs/sales/azolute-preisliste-de.pdf` (source `preisliste-de.html`, rebuild with `node docs/sales/build-preisliste.cjs`) |
 
 ## Business setup
 
@@ -43,4 +43,4 @@ Owner: **M** = Miras (needs your accounts, a signature or a live call),
 |---|---|---|---|
 | 12 | Shortlist three Steuerberater; get IT liability quotes (at least €500,000, covering pure financial loss) | M | to do |
 | 13 | Register on Udyam before the next Indian invoice | M | to do |
-| 14 | Adopt the three price cards; update the older docs that still show the old offer (ecosystem offer, business plan, sales playbook) | C | **done 24 Nov** (merged from another branch) |
+| 14 | Adopt the three price cards; update the older docs that still show the old offer (ecosystem offer, business plan, sales playbook) | C | **done 24 Nov** in another chat (offer, business plan, sales playbook, app plan and the website moved to the new cards; see `docs/changes/2026-11-24-website-pricing.md`) |

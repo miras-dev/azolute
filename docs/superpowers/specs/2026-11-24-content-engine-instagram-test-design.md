@@ -7,7 +7,7 @@ approval.
 
 Before the Content Engine is sold to clients, and before reels are built,
 Miras wants proof that it runs on its own: at least 3–4 days of automated
-posts on Azolute's own Instagram, before 1 December 2026. What the test shows
+posts on Azolute's own Instagram, before 1 December 2026 (slipped: on 1 Dec Miras's setup wasn't done yet; the test starts the day it is). What the test shows
 decides the next step (reels, and rolling it out to clients).
 
 ## Goals, non-goals, anti-goals
