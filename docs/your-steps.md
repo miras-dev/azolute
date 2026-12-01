@@ -290,7 +290,10 @@ and say what's in quotes.
    price card.
 2. **Lawyer.** Send the lawyer these three links from the pull request (or the
    files `de/impressum.html`, `de/datenschutz.html`, `de/index.html`) and the
-   list of open points in `docs/de-launch-checklist.md`, step 8. A German
+   list of open points in `docs/de-launch-checklist.md`, step 8. Send the
+   data processing agreement in the same go: `docs/legal/avv-booking-desk-de.docx`,
+   after you've filled the six points in `docs/legal/avv-summary-en.md`
+   ("What you fill in or decide"). The founding café signs it by 29 January. A German
    IT or media lawyer, or a fixed-price legal-text service for websites, can do
    this. Wait for the written OK. Changes they ask for: give them to Claude.
 3. **Webhook address.** If n8n moved to a new server address, ask Claude:
