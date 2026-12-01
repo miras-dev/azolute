@@ -107,7 +107,7 @@ available. Planned ones carry a date label and are never offered as on sale.
   n8n server's location; on 1 Dec its address looked up as Düsseldorf,
   Germany), the founding-client rate, and the INR/QAR prices.
 
-**Website chat assistant** (n8n "Azolute Site Chat"): MCP access is on. Its
+**Website chat assistant** (n8n "Azolute Site Chat"; Booking Desk facts corrected and published 1 Dec: no WhatsApp AI agent or chat booking yet): MCP access is on. Its
 instructions carry the same card and terms, call the phone and retention
 engine planned, and forbid discounts. Tested and published on 24 Nov; the repo
 copy `docs/n8n/azolute-site-chat.json` matches the live workflow.

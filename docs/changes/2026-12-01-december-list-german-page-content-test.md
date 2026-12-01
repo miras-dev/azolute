@@ -69,11 +69,15 @@ Google's December/January price rises don't apply.
   "(planned)"; the "What's inside" grid leads with Bookings You Approve and
   labels the agent "Planned"; the agent's before/after scene says "Planned".
   The offer doc's Booking Desk table says the same.
-- **Not changed yet, same claim:** the Site Chat's instructions on n8n still
-  say the Booking Desk includes the WhatsApp AI agent and bookings "from the
-  website and WhatsApp". Change and publish them when this merges (waiting
-  for Miras's OK). The hero line "replies on WhatsApp" and the FAQ "Will the
-  AI say something wrong…" were left as they are.
+- **Site Chat (n8n `BNbSX6whgbJNrmA7`), published 1 Dec on Miras's OK:** its
+  facts said the same as the old card. Now: website bookings with one-tap
+  approval, the guest told on WhatsApp, replies passed on, AVV; the WhatsApp
+  AI agent is planned with no date, and guests can't yet book by chat. Tested
+  before and after publishing (three questions); `docs/n8n/azolute-site-chat.json`
+  refreshed. Until this branch merges, the live page still shows the old
+  card while the chat already gives the new answer.
+- Left as they are: the hero line "replies on WhatsApp" and the FAQ "Will the
+  AI say something wrong…".
 
 ## Still to do
 
