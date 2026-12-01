@@ -95,8 +95,9 @@ available. Planned ones carry a date label and are never offered as on sale.
   keeps your Instagram posting". The scenes cover bookings, the WhatsApp agent,
   the one-tap approvals and Instagram posting; no phone, daily report or
   retention engine.
-- **Deliberately not on the page:** "EU hosting" (n8n is still on the
-  Hostinger VPS), the founding-client rate, and the INR/QAR prices.
+- **Deliberately not on the page:** "EU hosting" (until Miras confirms the
+  n8n server's location; on 1 Dec its address looked up as Düsseldorf,
+  Germany), the founding-client rate, and the INR/QAR prices.
 
 **Website chat assistant** (n8n "Azolute Site Chat"): MCP access is on. Its
 instructions carry the same card and terms, call the phone and retention
@@ -106,11 +107,11 @@ copy `docs/n8n/azolute-site-chat.json` matches the live workflow.
 **When a planned feature ships**, update all three places together: the
 `ecosystem.html` cards (remove the label) and pricing card, the Site Chat
 instructions (then refresh its export), and `docs/azolute-ecosystem-offer.md`.
-Add "EU hosting" to the Booking Desk card once n8n has moved to an EU server.
+Add "EU hosting" to the Booking Desk card once the n8n server is confirmed to be in the EU (hPanel).
 
 ## The automations (n8n)
 
-Instance: `https://n8n-jrkw.srv2144760.hstgr.cloud` (Hostinger VPS). Detail:
+Instance: `https://n8n-jrkw.srv2144760.hstgr.cloud` (Hostinger VPS; address located in Düsseldorf, Germany, on 1 Dec, to confirm in hPanel). Detail:
 `docs/changes/2026-11-24-whatsapp-content-engine.md`,
 `docs/content-engine-setup.md`, `docs/whatsapp-cutover-runbook.md`,
 `docs/superpowers/specs/2026-11-24-whatsapp-off-twilio-design.md`.
@@ -197,11 +198,11 @@ Notes from the 24 Nov check:
    `docs/content-engine-test-log.md`.
 2. Reel automation, after the test (FFmpeg can't run in this n8n; assembly
    needs a small AWS function or a render service, and videos need S3).
-3. Plan the move of n8n and client data to an EU server.
+3. ~~Plan the move of n8n to an EU server~~: probably not needed, the server looks to be in Germany already (Miras confirms).
 4. Rest of the German sales kit: AVV with sub-processor list, AI disclosure
    text, German price card. (Done: the German page, 24 Nov; the Gemini check
    and image-model switch, 24 Nov.)
-5. After the EU server move, add "EU hosting" to the website's Booking Desk
+5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
 
 **Q1 2027:** German business set-up (Gewerbe, ELSTER, VAT choice, insurance,

@@ -12,6 +12,7 @@ worked.
 | **Now** (the test then needs 3–4 days) | 0. Set up the Content Engine test on Azolute's Instagram | about 1½ hours |
 | **Before 31 Dec** (hard deadline) | 1. Check that the Azolute number's Meta account is billed in rupees | 15 min, more if it isn't |
 | Any time before launch | 2. Delete the test row in `callback_requests` | 2 min |
+| Any time | 2b. Confirm where the n8n server is | 1 min |
 | Late January | 3. Launch the German page (checklist) | about 2 hours, plus the lawyer |
 
 ---
@@ -241,6 +242,25 @@ tools couldn't delete it, so you do it once.
    **Delete**.
 
 **You know it worked when:** the table shows no rows.
+
+---
+
+## 2b. Confirm where the n8n server is: any time
+
+**Why:** the website, the German page and the data processing agreement may
+say "EU hosting" only if it's true. On 1 Dec the server's address looked up as
+**Düsseldorf, Germany**, which would mean no move is needed. An address lookup
+can be wrong, so check the real location once.
+
+**Start here:** <https://hpanel.hostinger.com/>
+
+1. Left menu **VPS** → the server `srv2144760` → **Overview**.
+2. Read **Location** (or **Data center**).
+
+**You know it worked when:** it says a place in the EU (for example Germany,
+Lithuania, France or the Netherlands). Tell Claude what it says: if it's in the
+EU, Claude adds "EU hosting" to the website's Booking Desk card and closes
+December item 7; if not, Claude plans the move.
 
 ---
 
