@@ -13,6 +13,7 @@ worked.
 | **Before 31 Dec** (hard deadline) | 1. Check that the Azolute number's Meta account is billed in rupees | 15 min, more if it isn't |
 | Any time before launch | 2. Delete the test row in `callback_requests` | 2 min |
 | Any time | 2b. Confirm where the n8n server is | 1 min |
+| **By 29 Jan** | 2c. Founding-client agreement signed | 1 hour, plus the lawyer |
 | Late January | 3. Launch the German page (checklist) | about 2 hours, plus the lawyer |
 
 ---
@@ -261,6 +262,34 @@ can be wrong, so check the real location once.
 Lithuania, France or the Netherlands). Tell Claude what it says: if it's in the
 EU, Claude adds "EU hosting" to the website's Booking Desk card and closes
 December item 7; if not, Claude plans the move.
+
+---
+
+## 2c. Founding-client agreement: signed by 29 January
+
+**Why:** the first euro invoice goes out on 1 February. The drafts are ready:
+the service agreement, the founding-client addendum, the direct-debit mandate
+and the data processing agreement, all in `docs/legal/`. Read
+`docs/legal/vertrag-summary-en.md` first (ten minutes).
+
+1. **Check the addendum against what you agreed with the café** (rate,
+   twelve months, case study, three introductions).
+2. **Fill in or decide the six points** in the summary ("Before the lawyer
+   sees them"). Put the café's name and details only into your own copy,
+   outside the repo.
+3. **Direct debit.** Apply for the creditor identifier (free):
+   <https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/serviceangebot/sepa/glaeubiger-identifikationsnummer>
+   → the link to the online application. Ask your business bank to switch on
+   collecting direct debits ("Lastschrifteinzug"). Not ready by 1 Feb? Invoice
+   by bank transfer for now and tell Claude to change that sentence.
+4. **Lawyer:** send the four Word files (`docs/legal/*.docx`) together with the
+   German pages (section 3, step 2): one round for everything.
+5. **Sign** with the café: the agreement, the addendum, the mandate and the
+   data processing agreement. Keep the signed copies outside the repo.
+
+**You know it worked when:** you hold four signed documents, and the first
+invoice (or debit) is scheduled for 1 February. Tell Claude once the café has
+agreed to be named: the German page can then say so.
 
 ---
 

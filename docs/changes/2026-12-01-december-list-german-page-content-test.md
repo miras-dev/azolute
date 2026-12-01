@@ -79,6 +79,14 @@ Google's December/January price rises don't apply.
 - Left as they are: the hero line "replies on WhatsApp" and the FAQ "Will the
   AI say something wrong…".
 
+- **Founding-client agreement drafted (item 2):** `docs/legal/dienstleistungsvertrag-buchungsdesk-de.md`
+  (the standard Booking Desk contract), `gruendungskunden-zusatz-de.md`
+  (the founding rate, case study and naming, three introductions) and
+  `sepa-lastschriftmandat-de.md`, each with a Word copy
+  (`bash docs/legal/build-docx.sh`) and the English summary
+  `vertrag-summary-en.md`. No client name in the repo. The PR with the plans
+  page fix (#4) was merged and deployed on 1 Dec.
+
 ## Still to do
 
 **Miras** (all in `docs/your-steps.md`): the Content Engine test setup;

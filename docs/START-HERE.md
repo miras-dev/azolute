@@ -227,6 +227,9 @@ Notes from the 24 Nov check:
    the AVV (`docs/legal/avv-booking-desk-de.md`) and the German guest notices
    (`docs/legal/ai-notice-texts-de.md`) are drafted for the lawyer; the price
    card is done (`docs/sales/azolute-preisliste-de.pdf`). All 1 Dec.
+   Also drafted on 1 Dec: the Booking Desk service agreement, the
+   founding-client addendum and the direct-debit mandate (`docs/legal/`,
+   summary `vertrag-summary-en.md`), to be signed by 29 Jan.
 5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
 
