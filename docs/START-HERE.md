@@ -3,6 +3,10 @@
 Read this first in any new chat. On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
 itself the product: `docs/changes/2026-12-01-german-page-merge-and-chat-wording.md`.
+Later that day Miras paused reels, chose stories as a story version of each
+post (the story picture step is built), and turned Azolute's posts into
+skill showcases that end with "DM us" and "follow":
+`docs/changes/2026-12-01-content-engine-stories.md`.
 The December working list is `docs/december-2026.md`; Miras's own steps are
 `docs/your-steps.md`.
 
@@ -147,13 +151,14 @@ State checked live on 24 Nov 2026:
 | WhatsApp Hub · Inbox API | `BuatfauT1gooTQ9q` | no (built, tested) | `docs/n8n/whatsapp-hub-inbox-api.json` (24 Nov) |
 | WhatsApp Hub · Alerts | `M8FOdndi0Jfx2Qv6` | **yes** (only acts on failures) | `docs/n8n/whatsapp-hub-alerts.json` (24 Nov) |
 | Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | no; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (matches the latest version) |
-| Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri) | `docs/n8n/content-engine-plan-post.json` |
+| Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri; call to action per client since 1 Dec) | `docs/n8n/content-engine-plan-post.json` (1 Dec) |
+| Content Engine · Story Picture | `s7xDECpwJp1SUwaH` | no (sub-workflow, built and tested 1 Dec; not called yet) | `docs/n8n/content-engine-story-picture.json` |
+| Content Engine · Admin (manual only) | `dzGhNoPcVXjO4KAI` | no, **never publish** (Claude's row-edit helper) | `docs/n8n/content-engine-admin.json` |
 | Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow; image model `gemini-3.1-flash-lite-image` since 24 Nov) | `docs/n8n/content-engine-render-preview.json` |
 | Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 | Content Engine · Media Server | `OB4FHohps9OJxdh5` | **yes** | `docs/n8n/content-engine-media-server.json` |
 | Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 1 Dec) |
 | Azolute Contact Intake | `FK6950GDFlPL3Ur8` | **yes** | `docs/n8n/azolute-contact-intake.json` (matches live, 24 Nov) |
-| Azolute · Rückruf (DE) | see export | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 
 Data tables: `wa_messages` (`Cql2asOYThN8DQAY`, the message log; Meta keeps
 none), `hub_settings` (`SzK9AOIHvuDsOEGi`, values still `SET_ME`),

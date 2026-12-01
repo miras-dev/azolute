@@ -19,14 +19,28 @@ source of truth.
 | Content Engine · Render & Preview (`7MMg2MhNJJQfXw3A`) | Sub-workflow. Draws the image with Gemini if needed, converts it to a 1080×1080 JPEG, stores it, and sends the owner the `content_review` WhatsApp template. | Draft, not published |
 | Content Engine · Owner Replies (`7b7LKdOUEbPPUctx`) | Called by the **WhatsApp Hub** (`IorCSvwB305dpU5g`) for each message from a client's owner; the Hub owns the Meta webhook and logs every message. Approve publishes to Instagram; Edit asks what to change and Claude revises from the owner's next message; Skip discards; a photo sent with a note becomes a post (cropped to 4:5, caption written from the photo). Ignores anyone but the owner. | Draft, not published |
 | Content Engine · Media Server (`OB4FHohps9OJxdh5`) | Public `GET /webhook/content-media?f=<key>` that serves stored images, so Instagram and WhatsApp can fetch them. | **Live** |
+| Content Engine · Story Picture (`s7xDECpwJp1SUwaH`) | Sub-workflow (1 Dec 2026). Turns a post's picture into a 1080×1920 story picture: the picture on the client's `story_bg_color`, the post's `story_text` under it (cut at a word with "…" past 60 characters) and `story_footer` at the bottom. Stores it in `content_media` as `<post_id>-story-<millis>.jpg`, deletes the post's earlier story picture, saves `story_media_url` on the post. Skips clients with `stories_enabled` off and posts without a picture. Tested with square and 4:5 pictures, quotes, an empty line and a long line. Not yet called by anything: phase 2 of `docs/superpowers/plans/2026-12-01-content-engine-stories.md`. | Draft (sub-workflow) |
+| Content Engine · Admin, manual only (`dzGhNoPcVXjO4KAI`) | Claude's helper for changing or deleting rows in the three Content Engine tables (the n8n tools can't edit a row). Run from the n8n tools only; **never publish** it. | Draft, never publish |
+| Content Engine · Story Picture Test, manual only (`NV65LvOB8U11Ys7z`) | Draws a test picture, stores a test post and runs Story Picture; check the result with `scripts/content-engine/check_story_picture.py`. No export (test tool). **Never publish**; delete the `storytest-*` rows afterwards. | Draft, never publish |
 
 Data tables (n8n → Data tables):
 
 - `content_settings`: one row per client (brand voice, audience, themes,
   hashtags, image style, owner WhatsApp number, WhatsApp phone number id,
-  template name, Instagram user id, Graph API version, media URL base).
+  template name, Instagram user id, Graph API version, media URL base,
+  `call_to_action`, and the story settings `stories_enabled`,
+  `story_bg_color`, `story_text_color`, `story_footer`).
   Azolute's row is filled in except the two ids marked `SET_ME`.
-- `content_posts`: every draft and its status.
+  **Azolute's posts (Miras, 1 Dec 2026):** drawn from the website's skills
+  and real builds (websites, apps, AI chatbots, n8n automation, the WhatsApp
+  booking desk, Instagram content, support, projects on the work page), never
+  selling: no prices, packages or "book a call". Every post ends with an
+  invitation to DM for more info and to follow the page
+  (`call_to_action`, read by Plan Post; a client without one gets the old
+  "one soft call to action").
+- `content_posts`: every draft and its status; since 1 Dec also
+  `story_text`, `story_media_url`, `story_media_file`, `story_status`,
+  `story_ig_id`.
 - `content_media`: the images, as base64. Rows are deleted when a post
   is published or skipped.
 
@@ -126,7 +140,12 @@ clients' assets is the simple path.
 - YouTube uploads of owner clips (title, description, tags, thumbnail).
 - The monthly content calendar approved in the same flow.
 - The performance line in the owner's report.
-- Pro tier: AI video Reels/Shorts and the monthly themed campaign.
+- Stories, phase 2: Claude writing `story_text`, Render & Preview calling
+  Story Picture, Owner Replies publishing the story (plan:
+  `docs/superpowers/plans/2026-12-01-content-engine-stories.md`; after the
+  test run's first post).
+- Pro tier: AI video Reels/Shorts and the monthly themed campaign (reels
+  paused by Miras on 1 Dec; notes in `docs/december-2026.md` item 6).
 - An n8n error workflow that alerts on failed runs.
 
 Housekeeping: the test draft `azolute-20261123-62thgq` in
