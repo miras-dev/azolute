@@ -41,6 +41,36 @@ Exports: `docs/n8n/content-engine-story-picture.json`,
   of a post when it draws a new one, the story picture included, so Story
   Picture must run after **Save Media URL** (already the plan's Task 5).
 
+## Independent review (one fresh reviewer, whole branch)
+
+No critical findings. Fixed:
+
+- **Important, admin helper:** a loose request (`isNotEmpty`, a `%`
+  pattern, a missing value) could delete a whole table. A **Check Request**
+  step now allows only a known table and action, needs a column and value,
+  allows only `eq`, and `like` only for deleting by a prefix of 6 or more
+  characters; updates need fields. Tested: an `isNotEmpty` delete and a
+  delete without a value both stop with an error and change nothing; a normal
+  update and the `storytest-%` clean-up still work. (The failing case was not
+  run before the fix, because it would have deleted real rows.)
+- **Minor, story line:** a backslash could break the drawing step; it is now
+  stripped. Tested with `\` and `%` in the line: drawn correctly.
+
+Deferred, noted for phase 2 in the plan:
+
+- A story line made of very long words can wrap to 4 lines on a 4:5 photo
+  and touch the footer.
+- Story Picture deletes the old story picture before storing the new one; if
+  the store fails, the post's story link points at nothing.
+- If the post, settings or picture row is missing, Story Picture ends
+  without a result; and when skipped it leaves an older story link on the
+  post. Phase 2 must decide on `stories_enabled` and a fresh
+  `story_status`, not on whether a link exists.
+- The check script tests a few pixels only; it can't tell the two layouts
+  apart or see missing text (the test pictures were also looked at).
+- A `{` or `}` in settings text (voice, call to action) could upset the
+  prompt template; none today.
+
 ## "Follow the page so they get an automated message"
 
 Instagram doesn't let a business message its followers first, and following

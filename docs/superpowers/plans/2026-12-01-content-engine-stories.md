@@ -112,6 +112,21 @@
 
 ### Task 6: Owner Replies publishes the story
 
+Review notes from phase 1 (1 Dec), to handle here:
+
+- Decide whether to publish a story from `stories_enabled` and a
+  `story_status` of `picture_ready` set by this post's own render. A
+  `story_media_url` left on the post doesn't count: Story Picture leaves an
+  older link when it skips.
+- Story Picture deletes the old story picture before it stores the new one.
+  Change it to store first, then delete `<post_id>-story-%` rows whose key
+  isn't the new one, so a failed store keeps a working link.
+- Make Story Picture return `{ skipped: true, reason }` when the post,
+  settings or picture row is missing, and clear `story_media_url` and
+  `story_status` when it skips.
+- Tall 4:5 photos with very long words: use font size 52 for 4:5 pictures,
+  or cap the line at 3 wrapped lines.
+
 - [ ] After **Publish On Instagram** and **Get Post Link**: if `stories_enabled` and `story_media_url` are set, create a container with `media_type=STORIES` and `image_url` = `story_media_url`, wait 8 seconds, publish it, and save `story_ig_id` with `story_status` = `published`.
 - [ ] When the story fails: `story_status` = `failed`, and the reply is "The post is live; the story didn't go up. Tap Approve again to retry the story." Approve on a post that is `published` with `story_status` = `failed` retries only the story. Every other Approve on a published post keeps today's "already handled" reply.
 - [ ] Change **Tell Owner: Published** to send the story picture as an image message, with the caption "Published on Instagram ✅" plus the post link and "Story is up too." (The owner's tap opened the 24-hour window, so no template is needed.)

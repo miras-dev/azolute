@@ -214,7 +214,7 @@
             },
             {
               "operation": "text",
-              "text": "={{ (() => { const t = String($('Get Post').first().json.story_text || '').replace(/\\s+/g, ' ').trim(); if (t.length <= 60) return t || ' '; const cut = t.slice(0, 59); const sp = cut.lastIndexOf(' '); return (sp > 30 ? cut.slice(0, sp) : cut).replace(/[\\s,.;:–-]+$/, '') + '…'; })() }}",
+              "text": "={{ (() => { const t = String($('Get Post').first().json.story_text || '').replace(/\\\\/g, '').replace(/\\s+/g, ' ').trim(); if (t.length <= 60) return t || ' '; const cut = t.slice(0, 59); const sp = cut.lastIndexOf(' '); return (sp > 30 ? cut.slice(0, sp) : cut).replace(/[\\s,.;:–-]+$/, '') + '…'; })() }}",
               "fontSize": 56,
               "fontColor": "={{ $('Get Settings').first().json.story_text_color || '#f2f2f8' }}",
               "horizontalAlignment": "center",
