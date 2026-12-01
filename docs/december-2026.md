@@ -43,4 +43,4 @@ Owner: **M** = Miras (needs your accounts, a signature or a live call),
 |---|---|---|---|
 | 12 | Shortlist three Steuerberater; get IT liability quotes (at least €500,000, covering pure financial loss) | M | to do |
 | 13 | Register on Udyam before the next Indian invoice | M | to do |
-| 14 | Adopt the three price cards; update the older docs that still show the old offer (ecosystem offer, business plan, sales playbook) | C | to do |
+| 14 | Adopt the three price cards; update the older docs that still show the old offer (ecosystem offer, business plan, sales playbook) | C | **done 24 Nov** (merged from another branch) |

@@ -24,7 +24,7 @@
     if (!waEnabled && !chatEnabled) return;
 
     var FALLBACK = 'Chat is napping right now. Email miras@azolute.one and Miras will reply personally.';
-    var GREETING = 'Hi, I’m Azolute’s AI assistant, the same kind we install for clients. Ask me what the ecosystem could automate in your business.';
+    var GREETING = 'Hi, I’m Azolute’s AI assistant. Ask me about the Booking Desk, prices or how we work.';
 
     function track(name, params) {
         if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
@@ -70,7 +70,7 @@
 
         var caption = document.createElement('p');
         caption.className = 'fab-caption';
-        caption.innerHTML = '<strong>This assistant is the product.</strong> Yours would know your business.';
+        caption.innerHTML = '<strong>Questions about Azolute?</strong> Ask here.';
         cluster.appendChild(caption);
     }
 
@@ -97,7 +97,7 @@
             '<input type="text" name="message" autocomplete="off" maxlength="600" placeholder="Ask about the ecosystem…" aria-label="Your message">' +
             '<button type="submit" class="az-chat-send" aria-label="Send message">' + ICON_SEND + '</button>' +
         '</form>' +
-        '<p class="az-chat-foot">This assistant is the product. Yours would know your business.</p>';
+        '<p class="az-chat-foot">Prefer a person? Email miras@azolute.one</p>';
     document.body.appendChild(panel);
 
     var log = panel.querySelector('.az-chat-log');
