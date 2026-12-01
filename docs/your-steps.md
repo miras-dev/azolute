@@ -276,7 +276,7 @@ and say what's in quotes.
 | # | Gate | How to check | Link |
 |---|---|---|---|
 | 1 | The one-tap flow runs at the café | The WhatsApp cutover is done; the café script has `OWNER_APPROVAL=true`; one real booking went Waiting → Confirmed by tap | Runbook: <https://github.com/miras-dev/azolute/blob/main/docs/whatsapp-cutover-runbook.md> |
-| 2 | Meta approved the German introduction message (with the AI notice) | The template says **Approved** | <https://business.facebook.com/wa/manage/message-templates/> |
+| 2 | Meta approved the German introduction message (with the AI notice) | `buchung_vorstellung_de` and the other German templates in `docs/legal/ai-notice-texts-de.md` say **Approved** | <https://business.facebook.com/wa/manage/message-templates/> |
 | 3 | You've decided who owns each venue's WhatsApp number | The page says each venue has its own account and pays Meta directly. If you decide otherwise, ask Claude: "change the German page's WhatsApp cost answer to …" | — |
 | 4 | n8n runs on a server in the EU, and the AVV lists every service | In Hostinger, the VPS shows an EU location; the AVV (December item 9) is done | <https://hpanel.hostinger.com/> → **VPS** → your server → **Overview** (location) |
 
@@ -366,6 +366,8 @@ change.
 | The trade name "Azolute AI Technologies" next to your name | A sole trader must use their own name; a trade name may be added | The lawyer may remove it |
 | Blanks Claude couldn't fill: AWS region, whether access logs are on, n8n server location, transfers outside the EU, mail provider, your data-protection authority, date | Facts Claude doesn't know | — |
 | Legal questions the reviewer raised (EU AI Act date, how long consent records are kept, cancellation wording) go to the lawyer | They need a lawyer, not a guess | Copy changes after the lawyer's check |
+| The guest notice says "an automatic assistant, not a person" rather than "an AI"; the German page now says the same. An AI version of the introduction is ready for when the WhatsApp AI agent answers guests | Today the guest messages are fixed texts; no AI writes them, so calling them AI would be inaccurate | If the lawyer prefers the AI wording, swap in version B |
+| One set of German templates with the venue's name as a variable | Works whether the venue owns its WhatsApp account or messages go from the Azolute number | — |
 | The German pages load nothing from Google or anywhere else (fonts are on azolute.one itself) | German courts have fined sites for loading Google Fonts from Google | — |
 | The page is built now but kept off the live site and out of search engines until launch | The Impressum can't be complete before the Gewerbe registration | — |
 
