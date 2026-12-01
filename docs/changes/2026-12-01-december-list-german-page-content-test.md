@@ -87,6 +87,18 @@ Google's December/January price rises don't apply.
   `vertrag-summary-en.md`. No client name in the repo. The PR with the plans
   page fix (#4) was merged and deployed on 1 Dec.
 
+## Correction from Miras, 1 Dec: the café is not a client
+
+The booking desk is **not implemented** at Toasty Turtle Cafe: the café has not
+paid the advance, and only the WhatsApp alert to the owner runs there. Earlier
+docs (START-HERE, the market research's "founding client where the booking desk
+already runs") overstated it, and this chat repeated that. Consequences: no
+case study, introductions or 1 Feb invoice can be counted on; nothing is built
+for the café until it pays (the deal rules); the German page's line "läuft
+bereits in einem Berliner Café" stays blocked by launch gate 1. Miras's
+direction instead: showcase what Azolute can do (the problem owners face, the
+solution) so businesses contact us.
+
 ## Still to do
 
 **Miras** (all in `docs/your-steps.md`): the Content Engine test setup;

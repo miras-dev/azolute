@@ -16,7 +16,10 @@ happens.
 ## In one paragraph
 
 Azolute (Miras's AI automation studio) has two working engines on n8n: the
-**WhatsApp booking desk** (live at a Berlin café, Toasty Turtle Cafe, today on
+**WhatsApp booking desk** (**correction, 1 Dec, from Miras: not implemented at
+the café.** Toasty Turtle Cafe has not paid the advance; only a WhatsApp alert
+to the owner runs there. The café is a prospect, not a client or a proof;
+the research's "founding client where the desk already runs" is not true yet.) (today on
 Twilio) and the **Content Engine** (Claude drafts Instagram posts, the owner
 approves on WhatsApp). The research says: stop pricing like an Indian
 freelancer, sell those two engines to independent cafés, restaurants and bars
