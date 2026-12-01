@@ -144,8 +144,8 @@ the desk onboarding.
 
 ### Production pipeline and unit economics
 
-Stills: gemini-3.1-flash-lite-image (~$0.034/image; moved off
-gemini-2.5-flash-image on 24 Nov 2026, which shuts down on 15 March 2027).
+Stills: gemini-3.1-flash-lite-image (~$0.034/image), switched on 24 Nov 2026
+from gemini-2.5-flash-image, which shuts down on 15 March 2027.
 Video: Veo 3.1 Fast or Lite via the same Gemini API, animating our own stills
 (image-to-video keeps every clip on-brand). Do not use full Veo 3.1 (Standard)
 for routine reels: it costs several times more. FFmpeg assembles clips +

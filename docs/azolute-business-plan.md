@@ -77,12 +77,12 @@ Content guardrails: real products use real photos (AI visuals are
 illustrative/brand-style only); platform AI-disclosure flags are set
 automatically.
 
-Production stack: gemini-3.1-flash-lite-image for stills (~$0.034/image;
-moved off gemini-2.5-flash-image on 24 Nov 2026, which shuts down on 15 March
-2027); Veo 3.1 Fast or Lite via the Gemini API animating our own stills, not
-full Veo (Standard) for routine reels; FFmpeg assembly (only 8-12s generated
-per Reel); provider-agnostic n8n adapter with fal.ai (Kling/Seedance/MiniMax)
-as the swap layer. Higgsfield excluded from the pipeline (reseller markup,
+Production stack: gemini-3.1-flash-lite-image for stills (~$0.034/image; it
+replaced gemini-2.5-flash-image, which shuts down on 15 March 2027); Veo 3.1
+Fast or Lite via the Gemini API animating our own stills, not full Veo
+(Standard) for routine reels; FFmpeg assembly (only 8-12s generated per
+Reel); provider-agnostic n8n adapter with fal.ai (Kling/Seedance/MiniMax) as
+the swap layer. Higgsfield excluded from the pipeline (reseller markup,
 ~$700 prepaid API floor, creator-tool strengths irrelevant to unattended
 production); a cheap creator subscription remains optional for hand-crafted
 hero content.

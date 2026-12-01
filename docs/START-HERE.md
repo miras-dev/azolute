@@ -1,6 +1,12 @@
 # Start here: where Azolute stands (1 December 2026)
 
-Read this first in any new chat. It joins the work from 23–24 November 2026,
+Read this first in any new chat. On 1 Dec 2026 the German page branch was
+merged (page kept off the live site) and the website chat stopped calling
+itself the product: `docs/changes/2026-12-01-german-page-merge-and-chat-wording.md`.
+The December working list is `docs/december-2026.md`; Miras's own steps are
+`docs/your-steps.md`.
+
+It joins the work from 23–24 November 2026,
 the **market research and strategy for 2026–2028**, the **n8n automations**
 (Content Engine and the WhatsApp move off Twilio) and the **website update to
 the new prices**, into one picture, and points to the detailed docs. Where this file and a detailed doc
@@ -104,6 +110,21 @@ instructions carry the same card and terms, call the phone and retention
 engine planned, and forbid discounts. Tested and published on 24 Nov; the repo
 copy `docs/n8n/azolute-site-chat.json` matches the live workflow.
 
+**Don't call the chat assistant the product** (Miras, 1 Dec 2026). The site
+chat is a small helper for questions about Azolute; a chatbot is at most a
+small part of what Azolute sells. The widget now says "Questions about
+Azolute? Ask here." and "Prefer a person? Email miras@azolute.one"
+(`js/chat-widget.js`, loaded as `?v=20261201-caption`), and the Site Chat
+instructions tell it to say the same if asked what it is (published 1 Dec,
+export refreshed). Don't bring back lines like "This assistant is the
+product" or "the same kind we install for clients".
+
+**German page** (`de/index.html`, draft `de/impressum.html` and
+`de/datenschutz.html`): merged to `main` on 1 Dec but **not live**:
+`deploy.yml` excludes `de/*` and the pages are `noindex`. Launch in late
+January with `docs/de-launch-checklist.md` (19 placeholders to fill, EU
+server, lawyer check, then the deploy steps). Tests: `node --test tests/*.test.mjs`.
+
 **When a planned feature ships**, update all three places together: the
 `ecosystem.html` cards (remove the label) and pricing card, the Site Chat
 instructions (then refresh its export), and `docs/azolute-ecosystem-offer.md`.
@@ -128,8 +149,9 @@ State checked live on 24 Nov 2026:
 | Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow; image model `gemini-3.1-flash-lite-image` since 24 Nov) | `docs/n8n/content-engine-render-preview.json` |
 | Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 | Content Engine · Media Server | `OB4FHohps9OJxdh5` | **yes** | `docs/n8n/content-engine-media-server.json` |
-| Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 24 Nov) |
+| Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 1 Dec) |
 | Azolute Contact Intake | `FK6950GDFlPL3Ur8` | **yes** | `docs/n8n/azolute-contact-intake.json` (matches live, 24 Nov) |
+| Azolute · Rückruf (DE) | see export | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 
 Data tables: `wa_messages` (`Cql2asOYThN8DQAY`, the message log; Meta keeps
 none), `hub_settings` (`SzK9AOIHvuDsOEGi`, values still `SET_ME`),
@@ -199,9 +221,10 @@ Notes from the 24 Nov check:
 2. Reel automation, after the test (FFmpeg can't run in this n8n; assembly
    needs a small AWS function or a render service, and videos need S3).
 3. ~~Plan the move of n8n to an EU server~~: probably not needed, the server looks to be in Germany already (Miras confirms).
-4. Rest of the German sales kit: AVV with sub-processor list, AI disclosure
-   text, German price card. (Done: the German page, 24 Nov; the Gemini check
-   and image-model switch, 24 Nov.)
+4. German sales kit: the page is built and merged (launch in late January);
+   the AVV (`docs/legal/avv-booking-desk-de.md`) and the German guest notices
+   (`docs/legal/ai-notice-texts-de.md`) are drafted for the lawyer; the price
+   card is done (`docs/sales/azolute-preisliste-de.pdf`). All 1 Dec.
 5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
 
@@ -233,3 +256,8 @@ copies of files that `main` already has in newer form, or the 9 Nov plugin
 experiment (`claude/adoring-pasteur-ufbafo`), whose last commit removed the
 plugin config again. Nothing on them needs merging. The website changes later
 that day were made on `claude/loving-mccarthy-r13c5v` and pushed to `main`.
+
+On 1 Dec 2026 `claude/modest-carson-h77yr8` (the German page, the December
+list, Miras's steps, the image-model switch and the app pause) was merged
+into `main`. Its two conflicts were the image-model lines in the business
+plan and the offer: the new model was kept with `main`'s newer Veo wording.
