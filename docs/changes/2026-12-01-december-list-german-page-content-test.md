@@ -50,6 +50,31 @@ Google's December/January price rises don't apply.
   test); app plan and phase 1 design marked paused; image model updated in the
   offer, business plan and Content Engine setup.
 
+### Later on 1 Dec
+
+- `docs/legal/avv-booking-desk-de.md` (+ `.docx`, English summary): the AVV
+  draft for Booking Desk clients. `docs/legal/ai-notice-texts-de.md`: four
+  German WhatsApp templates, the booking-form opt-in line, the content rule.
+  Both go to the lawyer with the German pages.
+- `docs/sales/azolute-preisliste-de.pdf`: the German price card (source
+  `preisliste-de.html`, rebuilt with `node docs/sales/build-preisliste.cjs`).
+- The n8n server's address is in Düsseldorf, Germany, so December item 7
+  (move to the EU) is probably a one-minute check for Miras, not a move.
+- The German page's guest notice now says "an automatic assistant, not a
+  person": today's guest messages are fixed texts, not AI.
+- **`ecosystem.html` (live when merged; Miras approved):** the Booking Desk
+  card no longer lists a WhatsApp AI agent or bookings by WhatsApp chat as
+  included. Neither is built: guests book through the website form, and the
+  agent has no build date. The card now lists what runs, with the agent as
+  "(planned)"; the "What's inside" grid leads with Bookings You Approve and
+  labels the agent "Planned"; the agent's before/after scene says "Planned".
+  The offer doc's Booking Desk table says the same.
+- **Not changed yet, same claim:** the Site Chat's instructions on n8n still
+  say the Booking Desk includes the WhatsApp AI agent and bookings "from the
+  website and WhatsApp". Change and publish them when this merges (waiting
+  for Miras's OK). The hero line "replies on WhatsApp" and the FAQ "Will the
+  AI say something wrong…" were left as they are.
+
 ## Still to do
 
 **Miras** (all in `docs/your-steps.md`): the Content Engine test setup;

@@ -89,8 +89,10 @@ available. Planned ones carry a date label and are never offered as on sale.
   +50% per extra location, a separate local-currency list for India and the
   Gulf. FAQ answers match. The old Starter / Growth / Full plans (€149 / €299 /
   €499) and "cancel anytime" are gone.
-- **"What's inside" cards:** WhatsApp AI Agent, Bookings You Approve and
-  Instagram Content as available; Missed-Call Text-Back and Owner's Daily
+- **"What's inside" cards:** Bookings You Approve and Instagram Content as
+  available; the WhatsApp AI Agent labelled "Planned" since 1 Dec (it isn't
+  built and has no date; the pricing card and scenes say the same, and
+  bookings come "from your website", not "and WhatsApp"); Missed-Call Text-Back and Owner's Daily
   Report labelled "From March 2027"; AI Phone Receptionist labelled "Planned
   for 2027". The Retention Engine card was removed. The labels use a new
   `.card-status` style; `ecosystem.html` loads `css/azolute.css?v=20261124-modules`
