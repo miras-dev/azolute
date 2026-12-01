@@ -29,7 +29,9 @@ WhatsApp number is ready to move from Twilio to Meta's Cloud API through a new
 **WhatsApp Hub** on n8n: everything is built and tested, but nothing is
 switched on until Miras does the runbook steps. **app.azolute.one is paused**
 until about ten clients (Miras, 24 Nov, to follow the research's build order).
-Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
+**Since 1 Dec the way to find customers is an inbound showcase, India and
+the Gulf first** (see the top of `docs/december-2026.md`); Germany waits for
+proof. Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
 **Content Engine test on Azolute's own Instagram** (n8n side ready; waiting for
 Miras's Meta and Gemini setup, `docs/your-steps.md` section 0), and a **German
 Booking Desk page** built and kept off the live site until launch in late

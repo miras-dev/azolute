@@ -99,6 +99,19 @@ bereits in einem Berliner Café" stays blocked by launch gate 1. Miras's
 direction instead: showcase what Azolute can do (the problem owners face, the
 solution) so businesses contact us.
 
+Decided the same day: **India and the Gulf first** for the showcase (Miras's
+network, English, the India and Gulf price cards). See "Direction since 1 Dec"
+in `docs/december-2026.md`.
+
+**A mistake fixed:** `docs/sales/preisliste-de.html` (the price card's source)
+went live at azolute.one/docs/sales/… when PR #4 merged, because the deploy
+uploads every `.html` in the repo, not only the site's pages. It held only
+public prices and nothing linked to it. The source is now `preisliste-de.tpl`,
+so the next deploy deletes the live copy, and `tests/no-html-in-docs.test.mjs`
+fails if a working `.html` file appears under `docs/`, `tests/` or `scripts/`.
+(`.claude/CLAUDE.md` says "docs/ is not uploaded": true for assets, not for
+`.html`.)
+
 ## Still to do
 
 **Miras** (all in `docs/your-steps.md`): the Content Engine test setup;
