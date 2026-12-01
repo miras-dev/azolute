@@ -3,7 +3,7 @@
   "nodes": [
     {
       "id": "349f3d9d-9bbe-40bf-855d-995d264812fa",
-      "name": "Mon Wed Fri 10:00",
+      "name": "Every Day 10:00 (Berlin)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
@@ -14,13 +14,8 @@
         "rule": {
           "interval": [
             {
-              "field": "weeks",
-              "weeksInterval": 1,
-              "triggerAtDay": [
-                1,
-                3,
-                5
-              ],
+              "field": "days",
+              "daysInterval": 1,
               "triggerAtHour": 10,
               "triggerAtMinute": 0
             }
@@ -350,7 +345,7 @@
         -140
       ],
       "parameters": {
-        "content": "## Content Engine · Plan Post\nMon, Wed, Fri at 10:00 (or **Make One Now**) for every active row in `content_settings`:\n\n1. Reads recent posts so Claude does not repeat a topic. A client with 3+ drafts still waiting for the owner is skipped, so unanswered previews never pile up.\n2. Claude writes topic, caption (+ hashtags), image brief and alt text in the brand voice.\n3. Saves the draft to `content_posts` and calls **Render & Preview**, which draws the image and sends the owner the WhatsApp preview.",
+        "content": "## Content Engine · Plan Post\nEvery day at 10:00 Berlin time during the test run (was Mon, Wed, Fri), or **Make One Now**, for every active row in `content_settings`:\n\n1. Reads recent posts so Claude does not repeat a topic. A client with 3+ drafts still waiting for the owner is skipped, so unanswered previews never pile up.\n2. Claude writes topic, caption (+ hashtags), image brief and alt text in the brand voice.\n3. Saves the draft to `content_posts` and calls **Render & Preview**, which draws the image and sends the owner the WhatsApp preview.",
         "color": 5,
         "width": 700,
         "height": 260
@@ -358,17 +353,6 @@
     }
   ],
   "connections": {
-    "Mon Wed Fri 10:00": {
-      "main": [
-        [
-          {
-            "node": "Get Active Clients",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Get Active Clients": {
       "main": [
         [
@@ -456,10 +440,22 @@
           }
         ]
       ]
+    },
+    "Every Day 10:00 (Berlin)": {
+      "main": [
+        [
+          {
+            "node": "Get Active Clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
   },
   "pinData": {}
 }

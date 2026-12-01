@@ -15,7 +15,7 @@ source of truth.
 
 | Workflow (n8n id) | What it does | State |
 |---|---|---|
-| Content Engine · Plan Post (`dJQEkHIlElhTMr14`) | Mon, Wed, Fri 10:00 (or **Make One Now**): for each active client, Claude writes topic, caption, image brief and alt text, avoiding recent topics. Saves the draft, then calls Render & Preview. Skips a client that already has 3+ drafts waiting. | Draft, not published |
+| Content Engine · Plan Post (`dJQEkHIlElhTMr14`) | Every day 10:00 Berlin during the test run (was Mon, Wed, Fri) (or **Make One Now**): for each active client, Claude writes topic, caption, image brief and alt text, avoiding recent topics. Saves the draft, then calls Render & Preview. Skips a client that already has 3+ drafts waiting. | Draft, not published |
 | Content Engine · Render & Preview (`7MMg2MhNJJQfXw3A`) | Sub-workflow. Draws the image with Gemini if needed, converts it to a 1080×1080 JPEG, stores it, and sends the owner the `content_review` WhatsApp template. | Draft, not published |
 | Content Engine · Owner Replies (`7b7LKdOUEbPPUctx`) | Called by the **WhatsApp Hub** (`IorCSvwB305dpU5g`) for each message from a client's owner; the Hub owns the Meta webhook and logs every message. Approve publishes to Instagram; Edit asks what to change and Claude revises from the owner's next message; Skip discards; a photo sent with a note becomes a post (cropped to 4:5, caption written from the photo). Ignores anyone but the owner. | Draft, not published |
 | Content Engine · Media Server (`OB4FHohps9OJxdh5`) | Public `GET /webhook/content-media?f=<key>` that serves stored images, so Instagram and WhatsApp can fetch them. | **Live** |

@@ -9,17 +9,18 @@ worked.
 
 | When | What | Time it takes |
 |---|---|---|
-| **By Wed 25 or Thu 26 Nov** | 0. Set up the Content Engine test on Azolute's Instagram | about 1½ hours |
+| **Now** (the test then needs 3–4 days) | 0. Set up the Content Engine test on Azolute's Instagram | about 1½ hours |
 | **Before 31 Dec** (hard deadline) | 1. Check that the Azolute number's Meta account is billed in rupees | 15 min, more if it isn't |
 | Any time before launch | 2. Delete the test row in `callback_requests` | 2 min |
+| Any time | 2b. Confirm where the n8n server is | 1 min |
 | Late January | 3. Launch the German page (checklist) | about 2 hours, plus the lawyer |
 
 ---
 
-## 0. Content Engine test on Azolute's Instagram: by Wednesday or Thursday
+## 0. Content Engine test on Azolute's Instagram: as soon as you can
 
 **Why:** before we sell the Content Engine or build reels, it has to run on
-its own for 3–4 days on Azolute's Instagram, before 1 December. Every day at
+its own for 3–4 days on Azolute's Instagram. (The aim was before 1 December; it now starts the day the setup is done.) Every day at
 10:00 (Berlin time) it writes a post and draws the picture; you get it on
 WhatsApp with **Approve / Edit / Skip**; Approve publishes it. Design:
 `docs/superpowers/specs/2026-11-24-content-engine-instagram-test-design.md`.
@@ -244,6 +245,25 @@ tools couldn't delete it, so you do it once.
 
 ---
 
+## 2b. Confirm where the n8n server is: any time
+
+**Why:** the website, the German page and the data processing agreement may
+say "EU hosting" only if it's true. On 1 Dec the server's address looked up as
+**Düsseldorf, Germany**, which would mean no move is needed. An address lookup
+can be wrong, so check the real location once.
+
+**Start here:** <https://hpanel.hostinger.com/>
+
+1. Left menu **VPS** → the server `srv2144760` → **Overview**.
+2. Read **Location** (or **Data center**).
+
+**You know it worked when:** it says a place in the EU (for example Germany,
+Lithuania, France or the Netherlands). Tell Claude what it says: if it's in the
+EU, Claude adds "EU hosting" to the website's Booking Desk card and closes
+December item 7; if not, Claude plans the move.
+
+---
+
 ## 3. Launch the German page: late January
 
 The full checklist, with the reasons for each step, is
@@ -256,7 +276,7 @@ and say what's in quotes.
 | # | Gate | How to check | Link |
 |---|---|---|---|
 | 1 | The one-tap flow runs at the café | The WhatsApp cutover is done; the café script has `OWNER_APPROVAL=true`; one real booking went Waiting → Confirmed by tap | Runbook: <https://github.com/miras-dev/azolute/blob/main/docs/whatsapp-cutover-runbook.md> |
-| 2 | Meta approved the German introduction message (with the AI notice) | The template says **Approved** | <https://business.facebook.com/wa/manage/message-templates/> |
+| 2 | Meta approved the German introduction message (with the AI notice) | `buchung_vorstellung_de` and the other German templates in `docs/legal/ai-notice-texts-de.md` say **Approved** | <https://business.facebook.com/wa/manage/message-templates/> |
 | 3 | You've decided who owns each venue's WhatsApp number | The page says each venue has its own account and pays Meta directly. If you decide otherwise, ask Claude: "change the German page's WhatsApp cost answer to …" | — |
 | 4 | n8n runs on a server in the EU, and the AVV lists every service | In Hostinger, the VPS shows an EU location; the AVV (December item 9) is done | <https://hpanel.hostinger.com/> → **VPS** → your server → **Overview** (location) |
 
@@ -270,7 +290,10 @@ and say what's in quotes.
    price card.
 2. **Lawyer.** Send the lawyer these three links from the pull request (or the
    files `de/impressum.html`, `de/datenschutz.html`, `de/index.html`) and the
-   list of open points in `docs/de-launch-checklist.md`, step 8. A German
+   list of open points in `docs/de-launch-checklist.md`, step 8. Send the
+   data processing agreement in the same go: `docs/legal/avv-booking-desk-de.docx`,
+   after you've filled the six points in `docs/legal/avv-summary-en.md`
+   ("What you fill in or decide"). The founding café signs it by 29 January. A German
    IT or media lawyer, or a fixed-price legal-text service for websites, can do
    this. Wait for the written OK. Changes they ask for: give them to Claude.
 3. **Webhook address.** If n8n moved to a new server address, ask Claude:
@@ -343,6 +366,8 @@ change.
 | The trade name "Azolute AI Technologies" next to your name | A sole trader must use their own name; a trade name may be added | The lawyer may remove it |
 | Blanks Claude couldn't fill: AWS region, whether access logs are on, n8n server location, transfers outside the EU, mail provider, your data-protection authority, date | Facts Claude doesn't know | — |
 | Legal questions the reviewer raised (EU AI Act date, how long consent records are kept, cancellation wording) go to the lawyer | They need a lawyer, not a guess | Copy changes after the lawyer's check |
+| The guest notice says "an automatic assistant, not a person" rather than "an AI"; the German page now says the same. An AI version of the introduction is ready for when the WhatsApp AI agent answers guests | Today the guest messages are fixed texts; no AI writes them, so calling them AI would be inaccurate | If the lawyer prefers the AI wording, swap in version B |
+| One set of German templates with the venue's name as a variable | Works whether the venue owns its WhatsApp account or messages go from the Azolute number | — |
 | The German pages load nothing from Google or anywhere else (fonts are on azolute.one itself) | German courts have fined sites for loading Google Fonts from Google | — |
 | The page is built now but kept off the live site and out of search engines until launch | The Impressum can't be complete before the Gewerbe registration | — |
 
