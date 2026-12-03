@@ -1,6 +1,10 @@
 # Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. On 3 Dec 2026 Meta's new MCP servers were
+Read this first in any new chat. **On 3 Dec 2026 (evening) the Content Engine
+published its first post** after Gemini billing reached Tier 1; Meta's
+marketing limit (131049) blocks the preview template outside the 24-hour
+window, so that's the next fix: `docs/changes/2026-12-03-content-engine-first-post.md`.
+Also on 3 Dec Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
