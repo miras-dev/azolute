@@ -51,7 +51,8 @@
           ]
         },
         "limit": 1
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "96192422-8047-4aad-9418-3b6ea3b6b1b5",
@@ -77,12 +78,13 @@
             {
               "keyName": "client_key",
               "condition": "eq",
-              "keyValue": "={{ $json.client_key }}"
+              "keyValue": "={{ $('Get Post').first().json.client_key || '__none__' }}"
             }
           ]
         },
         "limit": 1
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "b579593e-1c5f-4ff6-a0d7-4e0e36a6326e",
@@ -95,31 +97,43 @@
       ],
       "parameters": {
         "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "m1",
+              "leftValue": "={{ !!$('Get Post').first().json.post_id }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            },
+            {
+              "id": "m2",
+              "leftValue": "={{ $('Get Settings').first().json.stories_enabled === true }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            },
+            {
+              "id": "m3",
+              "leftValue": "={{ $('Get Post').first().json.media_file || '' }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "string"
+              }
+            }
+          ],
           "options": {
             "caseSensitive": true,
             "leftValue": "",
             "typeValidation": "loose"
-          },
-          "conditions": [
-            {
-              "leftValue": "={{ $json.stories_enabled === true }}",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            },
-            {
-              "leftValue": "={{ $('Get Post').first().json.media_file }}",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        }
+          }
+        },
+        "options": {}
       }
     },
     {
@@ -151,7 +165,8 @@
           ]
         },
         "limit": 1
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "468cb53e-789a-4a87-b1af-25a37d1488f8",
@@ -215,7 +230,7 @@
             {
               "operation": "text",
               "text": "={{ (() => { const t = String($('Get Post').first().json.story_text || '').replace(/\\\\/g, '').replace(/\\s+/g, ' ').trim(); if (t.length <= 60) return t || ' '; const cut = t.slice(0, 59); const sp = cut.lastIndexOf(' '); return (sp > 30 ? cut.slice(0, sp) : cut).replace(/[\\s,.;:–-]+$/, '') + '…'; })() }}",
-              "fontSize": 56,
+              "fontSize": "={{ $json.size.height > 1080 ? 52 : 56 }}",
               "fontColor": "={{ $('Get Settings').first().json.story_text_color || '#f2f2f8' }}",
               "horizontalAlignment": "center",
               "verticalAlignment": "north",
@@ -263,7 +278,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1980,
+        2200,
         200
       ],
       "parameters": {
@@ -279,14 +294,19 @@
         "filters": {
           "conditions": [
             {
-              "keyName": "post_id",
               "condition": "eq",
+              "keyName": "post_id",
               "keyValue": "={{ $('Get Post').first().json.post_id }}"
             },
             {
-              "keyName": "media_key",
               "condition": "like",
+              "keyName": "media_key",
               "keyValue": "={{ $('Get Post').first().json.post_id }}-story-%"
+            },
+            {
+              "condition": "neq",
+              "keyName": "media_key",
+              "keyValue": "={{ $('Store Story Picture').first().json.media_key }}"
             }
           ]
         }
@@ -300,7 +320,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2200,
+        1980,
         200
       ],
       "parameters": {
@@ -466,7 +486,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        880,
+        1100,
         480
       ],
       "parameters": {
@@ -483,7 +503,7 @@
             {
               "id": "s2",
               "name": "reason",
-              "value": "={{ $json.stories_enabled === true ? 'the post has no picture' : 'stories are off for this client' }}",
+              "value": "={{ !$('Get Post').first().json.post_id ? 'the post was not found' : (!$('Get Settings').first().json.client_key ? 'the client settings were not found' : ($('Get Settings').first().json.stories_enabled !== true ? 'stories are off for this client' : (!$('Get Post').first().json.media_file ? 'the post has no picture' : 'the post picture was not found'))) }}",
               "type": "string"
             }
           ]
@@ -501,11 +521,112 @@
         208
       ],
       "parameters": {
-        "content": "## Content Engine · Story Picture\nSub-workflow. Turns a post picture into a 1080x1920 Instagram story picture: the post picture on the client's story_bg_color, the post's story_text under it (60 characters at most) and story_footer at the bottom. Stores it in content_media (key <post_id>-story-<millis>.jpg, served by the Media Server), replacing any earlier story picture for the post, and saves story_media_url on the post. Skips clients with stories_enabled off and posts without a picture.",
+        "content": "## Content Engine · Story Picture\nSub-workflow. Turns a post picture into a 1080x1920 Instagram story picture: the post picture on the client's story_bg_color, the post's story_text under it (60 characters at most; size 52 for 4:5 photos, 56 otherwise) and story_footer at the bottom. Stores the new picture in content_media first (key <post_id>-story-<millis>.jpg, served by the Media Server), then deletes older story pictures for the post, and sets story_media_url and story_status = picture_ready. When it can't make a story (post, settings or picture missing, or stories off) it clears story_media_url/story_status and returns { skipped: true, reason }.",
         "color": 5,
         "width": 608,
         "height": 224
       }
+    },
+    {
+      "id": "c416f953-92bf-4df7-9511-fc509852b5f4",
+      "name": "Picture Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        990,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "p1",
+              "leftValue": "={{ $json.b64 || '' }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "string"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ffc4b035-25c8-4c8e-9997-749ba3de0590",
+      "name": "Clear Story Fields",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        480
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_media_url",
+              "id": "story_media_url",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_media_file",
+              "id": "story_media_file",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_status",
+              "id": "story_status",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "story_media_file": "",
+            "story_media_url": "",
+            "story_status": ""
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_posts",
+          "mode": "list",
+          "value": "RGzZbSzf1Ho4U9Ml"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Story Request').first().json.post_id || '__none__' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -553,18 +674,7 @@
         ],
         [
           {
-            "node": "Skipped",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Post Picture": {
-      "main": [
-        [
-          {
-            "node": "Picture To File",
+            "node": "Clear Story Fields",
             "type": "main",
             "index": 0
           }
@@ -604,18 +714,58 @@
         ]
       ]
     },
-    "Story To Base64": {
+    "Save Story Picture URL": {
       "main": [
         [
           {
-            "node": "Clear Old Story Picture",
+            "node": "Story Result",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Clear Old Story Picture": {
+    "Get Post Picture": {
+      "main": [
+        [
+          {
+            "node": "Picture Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Picture Found?": {
+      "main": [
+        [
+          {
+            "node": "Picture To File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear Story Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Story Fields": {
+      "main": [
+        [
+          {
+            "node": "Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Story To Base64": {
       "main": [
         [
           {
@@ -630,18 +780,18 @@
       "main": [
         [
           {
-            "node": "Save Story Picture URL",
+            "node": "Clear Old Story Picture",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Save Story Picture URL": {
+    "Clear Old Story Picture": {
       "main": [
         [
           {
-            "node": "Story Result",
+            "node": "Save Story Picture URL",
             "type": "main",
             "index": 0
           }

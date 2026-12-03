@@ -14,8 +14,8 @@
         "rule": {
           "interval": [
             {
-              "field": "days",
               "daysInterval": 1,
+              "field": "days",
               "triggerAtHour": 10,
               "triggerAtMinute": 0
             }
@@ -121,7 +121,7 @@
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=You write social posts for a small business, in its own voice.\n\nVoice: {{ $json.brand_voice }}\n\nRules for the caption:\n- First line is the hook: under 80 characters, no hashtags, no emoji at the start.\n- 60 to 140 words in total before the hashtags, in short paragraphs separated by a blank line.\n- Explain one concrete mechanism: what happens, step by step, for the business owner.\n- Never promise results, revenue, rankings or follower numbers. Any number must be clearly an example (\"say you miss five calls a week\").\n- Never invent clients, quotes, reviews or statistics.\n- How to end, in your own words each time: {{ $json.call_to_action }}\n- Then a blank line and the hashtags: the required ones plus 2 to 4 specific ones, 8 at most in total.\n- Whole caption under 1,000 characters.\n\nRules for image_prompt: describe only the content of one simple scene or visual metaphor for the post: the objects, how they are arranged, and the mood. Do NOT name colours, palettes, backgrounds, lighting or an art style; the brand's visual style is added separately and must not be contradicted. No words, letters, numbers, logos or screens with readable text in the image. No people's faces.\n\nalt_text: one plain sentence describing the illustration for screen readers."
+              "message": "=You write Instagram posts in the brand's own voice.\n\nVoice: {{ $json.brand_voice }}\n\nTHE HOOK decides everything. The first line is all most people see before they scroll on, so it must make them need to read the rest.\n- Under 80 characters, no hashtags, no emoji at the start.\n- Use one of these shapes, and not the same one as the last posts: a surprising but true claim; a specific problem the reader has right now; a mistake they are probably making; a clear promise of what they will be able to do after reading (\"Turn any PDF into a slide deck with one skill\"); a question they cannot answer yet; a \"most people do X, do Y instead\" contrast.\n- Be specific: name the tool, the task or the result. Vague hooks (\"AI is changing everything\") fail.\n- The rest of the post must pay off the hook fully. No clickbait.\n- Line two must make them keep going: the stake (why it matters to them) or the first surprise, never background or throat-clearing.\n\nTHE BODY teaches one useful thing the reader can use today.\n- 70 to 150 words before the hashtags, in short paragraphs or numbered steps separated by blank lines. Every line must earn the next one.\n- Concrete: what it is, who it is for, how to use it (steps), and one tip most people miss.\n- Explain any jargon the first time in a few plain words.\n- Accuracy: only name tools, skills, repositories and features you are certain exist and can describe correctly, and say where to find them (for example \"in Anthropic's skills repository on GitHub\"). Never state star counts, install counts, prices, release dates, version numbers or \"new this week\" unless they appear in the brief. Never invent people, quotes, reviews or statistics. If you are not sure a detail is right, leave it out.\n- If the post recommends installing a skill, connector or tool that can read files or run code, add one short safety tip (use well-known sources, read what it does first).\n- Never promise results, revenue, rankings or follower numbers.\n- Do not use: game-changer, revolutionary, unlock, supercharge, seamless, in today's fast-paced world, Here's how, Let's dive in, In this post, buckle up.\n- How to end, in your own words each time: {{ $json.call_to_action }}\n- Then a blank line and the hashtags: the required ones plus 2 to 4 specific ones, 8 at most in total.\n- Whole caption under 1,200 characters.\n\nRules for image_prompt: describe only the content of one simple, bold scene or visual metaphor that matches the hook at a glance: the objects, how they are arranged, and the mood. Do NOT name colours, palettes, backgrounds, lighting or an art style; the brand's visual style is added separately and must not be contradicted. No words, letters, numbers, logos or screens with readable text in the image. No people's faces.\n\nalt_text: one plain sentence describing the illustration for screen readers.\n\nstory_text: one line for the Instagram story, at most 60 characters, no hashtags, no emoji. It is a hook of its own: make someone tap through to the post (a question, a promise or a surprise), never the post's first line word for word."
             }
           ]
         }
@@ -164,7 +164,7 @@
       ],
       "parameters": {
         "schemaType": "manual",
-        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": { \"type\": \"string\", \"description\": \"3-8 word label for the topic, used to avoid repeats\" },\n    \"caption\": { \"type\": \"string\", \"description\": \"The full Instagram caption including hashtags at the end\" },\n    \"image_prompt\": { \"type\": \"string\", \"description\": \"Scene description for the illustration, no text in the image\" },\n    \"alt_text\": { \"type\": \"string\", \"description\": \"One-sentence alt text describing the illustration\" }\n  },\n  \"required\": [\"topic\", \"caption\", \"image_prompt\", \"alt_text\"]\n}"
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": { \"type\": \"string\", \"description\": \"3-8 word label for the topic, used to avoid repeats\" },\n    \"caption\": { \"type\": \"string\", \"description\": \"The full Instagram caption including hashtags at the end\" },\n    \"image_prompt\": { \"type\": \"string\", \"description\": \"Scene description for the illustration, no text in the image\" },\n    \"alt_text\": { \"type\": \"string\", \"description\": \"One-sentence alt text describing the illustration\" },\n    \"story_text\": { \"type\": \"string\", \"description\": \"One line for the Instagram story, at most 60 characters, no hashtags\" }\n  },\n  \"required\": [\"topic\", \"caption\", \"image_prompt\", \"alt_text\", \"story_text\"]\n}"
       }
     },
     {
@@ -196,89 +196,99 @@
             "topic": "={{ $json.output.topic }}",
             "caption": "={{ $json.output.caption }}",
             "image_prompt": "={{ $json.output.image_prompt }}",
-            "alt_text": "={{ $json.output.alt_text }}"
+            "alt_text": "={{ $json.output.alt_text }}",
+            "story_text": "={{ String($json.output.story_text || '').replace(/#\\S+/g, '').replace(/\\s+/g, ' ').trim().slice(0, 60) }}"
           },
           "schema": [
             {
-              "id": "client_key",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "client_key",
+              "id": "client_key",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "post_id",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "post_id",
+              "id": "post_id",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "platform",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "platform",
+              "id": "platform",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "source",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "source",
+              "id": "source",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "status",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "status",
+              "id": "status",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "topic",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "topic",
+              "id": "topic",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "caption",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "caption",
+              "id": "caption",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "image_prompt",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "image_prompt",
+              "id": "image_prompt",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "alt_text",
-              "displayName": "alt_text",
-              "required": false,
+              "canBeUsedToMatch": true,
               "defaultMatch": false,
               "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "displayName": "alt_text",
+              "id": "alt_text",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_text",
+              "id": "story_text",
+              "required": false,
+              "type": "string"
             }
           ]
         }
@@ -345,7 +355,7 @@
         -140
       ],
       "parameters": {
-        "content": "## Content Engine · Plan Post\nEvery day at 10:00 Berlin time during the test run (was Mon, Wed, Fri), or **Make One Now**, for every active row in `content_settings`:\n\n1. Reads recent posts so Claude does not repeat a topic. A client with 3+ drafts still waiting for the owner is skipped, so unanswered previews never pile up.\n2. Claude writes topic, caption (+ hashtags), image brief and alt text in the brand voice.\n3. Saves the draft to `content_posts` and calls **Render & Preview**, which draws the image and sends the owner the WhatsApp preview.",
+        "content": "## Content Engine · Plan Post\nEvery day at 10:00 Berlin time during the test run (was Mon, Wed, Fri), or **Make One Now**, for every active row in `content_settings`:\n\n1. Reads recent posts so Claude does not repeat a topic. A client with 3+ drafts still waiting for the owner is skipped, so unanswered previews never pile up.\n2. Claude writes topic, caption (+ hashtags), image brief, alt text and the one-line **story_text** (60 characters at most) in the brand voice.\n3. Saves the draft to `content_posts` and calls **Render & Preview**, which draws the image and the story picture and sends the owner the WhatsApp preview.",
         "color": 5,
         "width": 700,
         "height": 260

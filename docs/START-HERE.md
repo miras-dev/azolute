@@ -5,9 +5,25 @@ changed direction:** free-knowledge posts about AI tools (Claude skills
 first), a hook on every post, story and reel, alerts for big news, and a plan
 for Canva layouts with Gemini pictures and per-client style guides:
 `docs/changes/2026-12-03-content-engine-quality-and-free-knowledge.md` and the
-draft plan `docs/superpowers/specs/2026-12-03-content-engine-quality-design.md`
-(waiting for Miras's approval). Azolute's settings and Plan Post's writing
-rules were switched live that night. On 3 Dec 2026 Meta's new MCP servers were
+plan `docs/superpowers/specs/2026-12-03-content-engine-quality-design.md`
+(approved by Miras; step 1, the Canva test, is built and waits for his Canva
+setup in `docs/your-steps.md` section 0b). Azolute's settings and Plan Post's
+writing rules were switched live that night.
+**Earlier that evening the Content Engine
+published its first post** after Gemini billing reached Tier 1
+(`docs/changes/2026-12-03-content-engine-first-post.md`). **The same night
+stories and interactive previews went live:** inside the owner's 24-hour
+window the preview is a free interactive message (Meta's marketing limit,
+131049, only hits the template outside it), and Approve now publishes the post
+and then its story. Tested with Miras's Approve tap (post and story live);
+reels stay paused: `docs/changes/2026-12-03-stories-and-interactive-previews.md`.
+**Earlier on 3 Dec:** Miras set up the Meta side (Page, `@azolute.ai`, the
+"Azolute WA" app, a system user token in n8n) and Claude wired the Content
+Engine to Meta's test number (`docs/changes/2026-12-03-content-engine-wired.md`);
+the live WhatsApp account turned out to be **billed in USD through Twilio's
+line of credit**, with the rupee plan and Twilio ticket in
+`docs/changes/2026-12-03-meta-token-check-and-inr.md`.
+Also on 3 Dec Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
@@ -29,7 +45,10 @@ happens.
 ## In one paragraph
 
 Azolute (Miras's AI automation studio) has two working engines on n8n: the
-**WhatsApp booking desk** (live at a Berlin café, Toasty Turtle Cafe, today on
+**WhatsApp booking desk** (**correction, 1 Dec, from Miras: not implemented at
+the café.** Toasty Turtle Cafe has not paid the advance; only a WhatsApp alert
+to the owner runs there. The café is a prospect, not a client or a proof;
+the research's "founding client where the desk already runs" is not true yet.) (today on
 Twilio) and the **Content Engine** (Claude drafts Instagram posts, the owner
 approves on WhatsApp). The research says: stop pricing like an Indian
 freelancer, sell those two engines to independent cafés, restaurants and bars
@@ -39,9 +58,12 @@ WhatsApp number is ready to move from Twilio to Meta's Cloud API through a new
 **WhatsApp Hub** on n8n: everything is built and tested, but nothing is
 switched on until Miras does the runbook steps. **app.azolute.one is paused**
 until about ten clients (Miras, 24 Nov, to follow the research's build order).
-Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
-**Content Engine test on Azolute's own Instagram** (n8n side ready; waiting for
-Miras's Meta and Gemini setup, `docs/your-steps.md` section 0), and a **German
+**Since 1 Dec the way to find customers is an inbound showcase, India and
+the Gulf first** (see the top of `docs/december-2026.md`); Germany waits for
+proof. Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
+**Content Engine test on Azolute's own Instagram** (running since 3 Dec: first
+post live, stories and interactive previews built the same night; log in
+`docs/content-engine-test-log.md`), and a **German
 Booking Desk page** built and kept off the live site until launch in late
 January (`docs/de-launch-checklist.md`). The website
 (`ecosystem.html`) and its chat assistant were moved to the new prices on
@@ -156,15 +178,16 @@ State checked live on 24 Nov 2026:
 
 | Workflow | Id | Active | Git export |
 |---|---|---|---|
-| WhatsApp Hub | `IorCSvwB305dpU5g` | no (built, tested) | `docs/n8n/whatsapp-hub.json` (24 Nov) |
+| WhatsApp Hub | `IorCSvwB305dpU5g` | **yes since 3 Dec** (test number only; the live number's webhooks still go to Twilio) | `docs/n8n/whatsapp-hub.json` (3 Dec) |
 | WhatsApp Hub · Inbox API | `BuatfauT1gooTQ9q` | no (built, tested) | `docs/n8n/whatsapp-hub-inbox-api.json` (24 Nov) |
 | WhatsApp Hub · Alerts | `M8FOdndi0Jfx2Qv6` | **yes** (only acts on failures) | `docs/n8n/whatsapp-hub-alerts.json` (24 Nov) |
-| Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | no; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (matches the latest version) |
+| Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | **yes since 3 Dec**; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (3 Dec) |
 | Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri; call to action per client since 1 Dec) | `docs/n8n/content-engine-plan-post.json` (1 Dec) |
 | Content Engine · Story Picture | `s7xDECpwJp1SUwaH` | no (sub-workflow, built and tested 1 Dec; not called yet) | `docs/n8n/content-engine-story-picture.json` |
 | Content Engine · Admin (manual only) | `dzGhNoPcVXjO4KAI` | no, **never publish** (Claude's row-edit helper) | `docs/n8n/content-engine-admin.json` |
-| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow; image model `gemini-3.1-flash-lite-image` since 24 Nov) | `docs/n8n/content-engine-render-preview.json` |
+| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | **yes since 3 Dec** (sub-workflow; image model `gemini-3.1-flash-lite-image`) | `docs/n8n/content-engine-render-preview.json` |
 | Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
+| Content Engine · Canva Test (manual only) | `z9liZnjG2gjN2Y1W` | no, **never publish** (built 3 Dec; waits for the Canva credential and test template) | not yet (export after its first passing run) |
 | Content Engine · Media Server | `OB4FHohps9OJxdh5` | **yes** | `docs/n8n/content-engine-media-server.json` |
 | Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 1 Dec) |
 | Azolute Contact Intake | `FK6950GDFlPL3Ur8` | **yes** | `docs/n8n/azolute-contact-intake.json` (matches live, 24 Nov) |
@@ -242,14 +265,21 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
 
 **Miras, December 2026** (step by step, with links: `docs/your-steps.md`)
 
-1. Content Engine test setup (Gemini key, Meta app with its test number,
-   `content_review` template, token, Instagram id, four n8n credentials); then
+1. Content Engine test setup. Done 3 Dec: Page, Instagram (id read), the
+   app, the token. Still to do: Gemini key; the test number's two ids; the
+   four **named** n8n credentials (only a generic "Header Auth account"
+   exists; add `business_management` to the token if it's made again);
+   `content_review` on the **test** account (the live one has a Marketing
+   copy made through Twilio); then
    3–4 days of daily posts and a decision on reels and clients. Optional
    shortcut before step 0.4: connect Meta's two MCP servers so Claude makes
    the template and reads the ids (see "Meta's MCP servers" above).
-2. Check the Azolute WhatsApp account's Meta billing currency before
-   31 December (Meta reportedly stops Indian numbers not billed in INR from
-   1 Jan 2027).
+2. **Rupee billing, hard deadline 31 Dec.** Checked 3 Dec: USD, on
+   Twilio's line of credit. Meta's page confirms the rule (Sold-To India →
+   INR by 31 Dec). By 5 Dec: read the Sold-To in Billing Hub and send the
+   Twilio ticket; decide by 12 Dec; if Twilio can't confirm, cutover then
+   Meta's currency migration by 23 Dec
+   (`docs/changes/2026-12-03-meta-token-check-and-inr.md`).
 3. The WhatsApp cutover (`docs/whatsapp-cutover-runbook.md`); the test setup
    above already covers most of Part A.
 4. Decide who owns the café's WhatsApp sending before the café's paid plan
@@ -262,10 +292,12 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
 1. Run the Content Engine test; keep `docs/content-engine-test-log.md`.
    Since 3 Dec night, Azolute's posts give free knowledge about AI tools
    (Claude skills first), open with a strong hook, sell nothing and end with
-   "save and follow" (Miras, 3 Dec). Next, once Miras approves the plan
+   "save and follow" (Miras, 3 Dec). Next, by the approved plan
    (`docs/superpowers/specs/2026-12-03-content-engine-quality-design.md`):
-   the Canva test before 29 Dec, the trend radar with big-news alerts, the
-   research skill, Canva templates.
+   the Canva test before 29 Dec (built; waits for Miras's Canva setup,
+   `docs/your-steps.md` 0b; plan `docs/superpowers/plans/2026-12-03-canva-test.md`),
+   then the trend radar with big-news alerts, the research skill, Canva
+   templates.
 2. Stories: a story version of every approved post
    (`docs/superpowers/specs/2026-12-01-content-engine-stories-design.md`,
    plan in `docs/superpowers/plans/2026-12-01-content-engine-stories.md`);
@@ -276,6 +308,9 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
    the AVV (`docs/legal/avv-booking-desk-de.md`) and the German guest notices
    (`docs/legal/ai-notice-texts-de.md`) are drafted for the lawyer; the price
    card is done (`docs/sales/azolute-preisliste-de.pdf`). All 1 Dec.
+   Also drafted on 1 Dec: the Booking Desk service agreement, the
+   founding-client addendum and the direct-debit mandate (`docs/legal/`,
+   summary `vertrag-summary-en.md`), to be signed by 29 Jan.
 5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
 

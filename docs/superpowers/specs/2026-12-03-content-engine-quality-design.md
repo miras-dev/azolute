@@ -1,6 +1,6 @@
 # Content Engine quality: style guides from real accounts, Canva templates, Gemini pictures
 
-Date: 3 December 2026. Status: draft for Miras's approval. Azolute's direction changed the same day (see "Azolute's own account: free knowledge").
+Date: 3 December 2026. Status: approved by Miras on 3 Dec 2026. Azolute's direction changed the same day (see "Azolute's own account: free knowledge").
 
 ## Why
 

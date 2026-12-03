@@ -45,9 +45,14 @@ Plan (draft, waiting for Miras's approval):
   on 4 Dec (or Make One Now). Pictures are unchanged (still no words on
   them) until the Canva step is built.
 - **Exports:** `docs/n8n/content-engine-plan-post.json` and
-  `content-engine-owner-replies.json` do not have these prompt changes yet
-  (the newest exports are on `claude/keen-albattani-tqt816`); refresh both
-  from the live workflows when that branch is merged.
+  `content-engine-owner-replies.json` carry these three prompt changes
+  (refreshed when this work was merged to `main`; Plan Post compared with the
+  live workflow).
+- **Canva test** (plan approved the same night): the checker script
+  `scripts/content-engine/check_canva_post.py` (5 tests pass) and the
+  unpublished workflow `Content Engine · Canva Test (manual only)`
+  (`z9liZnjG2gjN2Y1W`) are built; they wait for Miras's Canva setup
+  (`docs/your-steps.md` 0b).
 
 ## Checked
 

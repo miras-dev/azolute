@@ -15,11 +15,11 @@ source of truth.
 
 | Workflow (n8n id) | What it does | State |
 |---|---|---|
-| Content Engine · Plan Post (`dJQEkHIlElhTMr14`) | Every day 10:00 Berlin during the test run (was Mon, Wed, Fri) (or **Make One Now**): for each active client, Claude writes topic, caption, image brief and alt text, avoiding recent topics. Saves the draft, then calls Render & Preview. Skips a client that already has 3+ drafts waiting. | Draft, not published |
-| Content Engine · Render & Preview (`7MMg2MhNJJQfXw3A`) | Sub-workflow. Draws the image with Gemini if needed, converts it to a 1080×1080 JPEG, stores it, and sends the owner the `content_review` WhatsApp template. | Draft, not published |
-| Content Engine · Owner Replies (`7b7LKdOUEbPPUctx`) | Called by the **WhatsApp Hub** (`IorCSvwB305dpU5g`) for each message from a client's owner; the Hub owns the Meta webhook and logs every message. Approve publishes to Instagram; Edit asks what to change and Claude revises from the owner's next message; Skip discards; a photo sent with a note becomes a post (cropped to 4:5, caption written from the photo). Ignores anyone but the owner. | Draft, not published |
+| Content Engine · Plan Post (`dJQEkHIlElhTMr14`) | Every day 10:00 Berlin during the test run (was Mon, Wed, Fri) (or **Make One Now**): for each active client, Claude writes topic, caption, image brief, alt text and a one-line `story_text` (60 characters at most), avoiding recent topics. Saves the draft, then calls Render & Preview. Skips a client that already has 3+ drafts waiting. | **Live** (3 Dec) |
+| Content Engine · Render & Preview (`7MMg2MhNJJQfXw3A`) | Sub-workflow. Draws the image with Gemini if needed, converts it to a 1080×1080 JPEG and stores it; calls Story Picture every time (a failure there sets `story_status` = `picture_failed` and the preview still goes). Then, if the owner wrote to the number in the last 23 hours (newest inbound row in `wa_messages`), sends the preview as a free **interactive message** (picture, topic, full caption, "Story: …" line, Approve / Edit / Skip buttons); otherwise, or if that send errors, the `content_review` template (caption flattened, story line appended). | **Live** (3 Dec) |
+| Content Engine · Owner Replies (`7b7LKdOUEbPPUctx`) | Called by the **WhatsApp Hub** (`IorCSvwB305dpU5g`) for each message from a client's owner; the Hub owns the Meta webhook and logs every message. Approve publishes to Instagram, then (stories on, story picture ready) the story; a story failure leaves the post live, sets `story_status` = `failed`, and Approve on that published post retries only the story. Edit asks what to change and Claude revises from the owner's next message; Skip discards; a photo sent with a note becomes a post (cropped to 4:5, caption and story line written from the photo). Revisions keep or rewrite the story line. Ignores anyone but the owner. | **Live** (story step since 3 Dec) |
 | Content Engine · Media Server (`OB4FHohps9OJxdh5`) | Public `GET /webhook/content-media?f=<key>` that serves stored images, so Instagram and WhatsApp can fetch them. | **Live** |
-| Content Engine · Story Picture (`s7xDECpwJp1SUwaH`) | Sub-workflow (1 Dec 2026). Turns a post's picture into a 1080×1920 story picture: the picture on the client's `story_bg_color`, the post's `story_text` under it (cut at a word with "…" past 60 characters) and `story_footer` at the bottom. Stores it in `content_media` as `<post_id>-story-<millis>.jpg`, deletes the post's earlier story picture, saves `story_media_url` on the post. Skips clients with `stories_enabled` off and posts without a picture. Tested with square and 4:5 pictures, quotes, an empty line and a long line. Not yet called by anything: phase 2 of `docs/superpowers/plans/2026-12-01-content-engine-stories.md`. | Draft (sub-workflow) |
+| Content Engine · Story Picture (`s7xDECpwJp1SUwaH`) | Sub-workflow (1 Dec 2026). Turns a post's picture into a 1080×1920 story picture: the picture on the client's `story_bg_color`, the post's `story_text` under it (cut at a word with "…" past 60 characters) and `story_footer` at the bottom. Stores it in `content_media` as `<post_id>-story-<millis>.jpg`, deletes the post's earlier story picture, saves `story_media_url` on the post. Skips clients with `stories_enabled` off and posts without a picture. Tested with square and 4:5 pictures, quotes, an empty line and a long line. Called by Render & Preview since 3 Dec. | **Live** (sub-workflow) |
 | Content Engine · Admin, manual only (`dzGhNoPcVXjO4KAI`) | Claude's helper for changing or deleting rows in the three Content Engine tables (the n8n tools can't edit a row). Run from the n8n tools only; **never publish** it. | Draft, never publish |
 | Content Engine · Story Picture Test, manual only (`NV65LvOB8U11Ys7z`) | Draws a test picture, stores a test post and runs Story Picture; check the result with `scripts/content-engine/check_story_picture.py`. No export (test tool). **Never publish**; delete the `storytest-*` rows afterwards. | Draft, never publish |
 
@@ -54,6 +54,14 @@ Post statuses: `drafting` → `awaiting_approval` → `publishing` →
 refused; tapping Approve again retries) and `preview_failed` (image or
 WhatsApp step failed; the error is in the row).
 
+Story statuses (`story_status`): empty (no story: stories off, or no
+picture) → `picture_ready` → `publishing` → `published` (`story_ig_id`
+saved), or `picture_failed` (Story Picture errored; the post goes out
+without a story) and `failed` (Instagram refused the story; the error is
+in `error` as "Story: …"; tap Approve on the preview again to retry the
+story only). A story stuck at `publishing` (run died mid-way) is not
+retried by a tap; fix it with the Admin helper.
+
 ## What was tested
 
 - Media Server: live URL returns the stored JPEG; unknown keys and
@@ -68,11 +76,26 @@ WhatsApp step failed; the error is in the row).
   Edit sets `awaiting_edit`; the owner's typed note makes Claude revise
   the draft and ask for a new picture when requested.
 
-Not yet tested, because they need the accounts below: the WhatsApp
-template send, the Instagram publish, and the photo-to-post path
-(download and crop).
+- 3 Dec, live: first post published after a tap on Approve
+  (https://www.instagram.com/p/Dgf8pSyG9cU/); the template preview was
+  refused with 131049 until Miras wrote "Hi" (see
+  `docs/changes/2026-12-03-content-engine-first-post.md`).
+- 3 Dec, live (Plan Post run by hand): Claude wrote `story_text`, Story
+  Picture made a 1080×1920 story picture (check script PASS, looked at),
+  and the preview went out as an **interactive message**, logged
+  `delivered` in `wa_messages` (draft `azolute-20261203-34nkqw`).
+
+Not yet tested: the story publish on Instagram and the "Published" reply
+with the story picture (they run on Miras's next Approve tap), the
+story retry, the template fallback with the story line, and the
+photo-to-post path (download and crop).
 
 ## Go-live checklist
+
+> **3 Dec 2026:** items 2–5 are done for the test number, with Header Auth
+> credentials instead of the node-specific ones (the nodes are now HTTP
+> Requests). Item 1 waits on Gemini billing; item 6 is done except Plan Post.
+> See `docs/changes/2026-12-03-content-engine-wired.md`.
 
 1. **Gemini.** Create an API key in Google AI Studio. In n8n add a
    *Google Gemini (PaLM) API* credential, then select it on **Generate
@@ -102,9 +125,12 @@ template send, the Instagram publish, and the photo-to-post path
      or Skip.`
    - Buttons: three Quick Replies, in this order: `Approve`, `Edit`, `Skip`.
 
-   Meta must approve it before previews can send. The template is needed
-   because Plan Post messages the owner unprompted; WhatsApp blocks free
-   messages outside the 24-hour window. The caption in the preview is
+   Meta must approve it before previews can send. The template is only the
+   fallback since 3 Dec: when the owner wrote to the number in the last
+   23 hours, Render & Preview sends a free interactive message instead
+   (no template, no marketing limit). Outside that window WhatsApp blocks
+   free messages, so the template goes; if Meta files it as Marketing,
+   Indian numbers can hit 131049 and get nothing. The caption in the preview is
    flattened to one paragraph (templates reject line breaks); Instagram
    gets the full caption with its line breaks.
 4. **Instagram.** The Instagram account must be a professional account
@@ -140,10 +166,6 @@ clients' assets is the simple path.
 - YouTube uploads of owner clips (title, description, tags, thumbnail).
 - The monthly content calendar approved in the same flow.
 - The performance line in the owner's report.
-- Stories, phase 2: Claude writing `story_text`, Render & Preview calling
-  Story Picture, Owner Replies publishing the story (plan:
-  `docs/superpowers/plans/2026-12-01-content-engine-stories.md`; after the
-  test run's first post).
 - Pro tier: AI video Reels/Shorts and the monthly themed campaign (reels
   paused by Miras on 1 Dec; notes in `docs/december-2026.md` item 6).
 - An n8n error workflow that alerts on failed runs.
