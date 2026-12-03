@@ -22,7 +22,10 @@ happens.
 ## In one paragraph
 
 Azolute (Miras's AI automation studio) has two working engines on n8n: the
-**WhatsApp booking desk** (live at a Berlin café, Toasty Turtle Cafe, today on
+**WhatsApp booking desk** (**correction, 1 Dec, from Miras: not implemented at
+the café.** Toasty Turtle Cafe has not paid the advance; only a WhatsApp alert
+to the owner runs there. The café is a prospect, not a client or a proof;
+the research's "founding client where the desk already runs" is not true yet.) (today on
 Twilio) and the **Content Engine** (Claude drafts Instagram posts, the owner
 approves on WhatsApp). The research says: stop pricing like an Indian
 freelancer, sell those two engines to independent cafés, restaurants and bars
@@ -32,7 +35,9 @@ WhatsApp number is ready to move from Twilio to Meta's Cloud API through a new
 **WhatsApp Hub** on n8n: everything is built and tested, but nothing is
 switched on until Miras does the runbook steps. **app.azolute.one is paused**
 until about ten clients (Miras, 24 Nov, to follow the research's build order).
-Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
+**Since 1 Dec the way to find customers is an inbound showcase, India and
+the Gulf first** (see the top of `docs/december-2026.md`); Germany waits for
+proof. Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
 **Content Engine test on Azolute's own Instagram** (n8n side ready; waiting for
 Miras's Meta and Gemini setup, `docs/your-steps.md` section 0), and a **German
 Booking Desk page** built and kept off the live site until launch in late
@@ -266,6 +271,9 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
    the AVV (`docs/legal/avv-booking-desk-de.md`) and the German guest notices
    (`docs/legal/ai-notice-texts-de.md`) are drafted for the lawyer; the price
    card is done (`docs/sales/azolute-preisliste-de.pdf`). All 1 Dec.
+   Also drafted on 1 Dec: the Booking Desk service agreement, the
+   founding-client addendum and the direct-debit mandate (`docs/legal/`,
+   summary `vertrag-summary-en.md`), to be signed by 29 Jan.
 5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
 

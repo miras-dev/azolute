@@ -79,6 +79,39 @@ Google's December/January price rises don't apply.
 - Left as they are: the hero line "replies on WhatsApp" and the FAQ "Will the
   AI say something wrong…".
 
+- **Founding-client agreement drafted (item 2):** `docs/legal/dienstleistungsvertrag-buchungsdesk-de.md`
+  (the standard Booking Desk contract), `gruendungskunden-zusatz-de.md`
+  (the founding rate, case study and naming, three introductions) and
+  `sepa-lastschriftmandat-de.md`, each with a Word copy
+  (`bash docs/legal/build-docx.sh`) and the English summary
+  `vertrag-summary-en.md`. No client name in the repo. The PR with the plans
+  page fix (#4) was merged and deployed on 1 Dec.
+
+## Correction from Miras, 1 Dec: the café is not a client
+
+The booking desk is **not implemented** at Toasty Turtle Cafe: the café has not
+paid the advance, and only the WhatsApp alert to the owner runs there. Earlier
+docs (START-HERE, the market research's "founding client where the booking desk
+already runs") overstated it, and this chat repeated that. Consequences: no
+case study, introductions or 1 Feb invoice can be counted on; nothing is built
+for the café until it pays (the deal rules); the German page's line "läuft
+bereits in einem Berliner Café" stays blocked by launch gate 1. Miras's
+direction instead: showcase what Azolute can do (the problem owners face, the
+solution) so businesses contact us.
+
+Decided the same day: **India and the Gulf first** for the showcase (Miras's
+network, English, the India and Gulf price cards). See "Direction since 1 Dec"
+in `docs/december-2026.md`.
+
+**A mistake fixed:** `docs/sales/preisliste-de.html` (the price card's source)
+went live at azolute.one/docs/sales/… when PR #4 merged, because the deploy
+uploads every `.html` in the repo, not only the site's pages. It held only
+public prices and nothing linked to it. The source is now `preisliste-de.tpl`,
+so the next deploy deletes the live copy, and `tests/no-html-in-docs.test.mjs`
+fails if a working `.html` file appears under `docs/`, `tests/` or `scripts/`.
+(`.claude/CLAUDE.md` says "docs/ is not uploaded": true for assets, not for
+`.html`.)
+
 ## Still to do
 
 **Miras** (all in `docs/your-steps.md`): the Content Engine test setup;

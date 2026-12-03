@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Azolute Preisliste Deutschland</title>
-<!-- Source of docs/sales/azolute-preisliste-de.pdf. Rebuild: node docs/sales/build-preisliste.cjs
+<!-- Source of docs/sales/azolute-preisliste-de.pdf (kept as .tpl: every .html in the repo is deployed). Rebuild: node docs/sales/build-preisliste.cjs
      Prices: docs/azolute-market-research-2026.md (German card) and ecosystem.html. -->
 <style>
 @font-face { font-family: "Inter"; font-weight: 400; src: url("../../fonts/inter-400.woff2") format("woff2"); }

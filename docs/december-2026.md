@@ -10,12 +10,28 @@ Your step-by-step guide, with links: `docs/your-steps.md`.
 Owner: **M** = Miras (needs your accounts, a signature or a live call),
 **C** = Claude (can be done from a chat), **M+C** = Claude prepares, Miras acts.
 
+## Direction since 1 Dec (Miras)
+
+The café is not a client (it hasn't paid the advance; nothing but an owner
+alert runs there). **How we find customers now: an inbound showcase.** Show the
+problem owners face and the solution, so businesses contact us; **India and the
+Gulf first** (Miras's own network, where there is trust), in English, at the
+India and Gulf price cards. What we sell and the prices don't change. Germany
+(the page, the contracts, the letters) waits for proof.
+
+| # | Item | Owner | Status |
+|---|---|---|---|
+| S1 | Content Engine live on Azolute's Instagram (item 5b): the daily problem-and-solution posts | M setup, then C | waiting for Miras's setup |
+| S2 | A demo venue, labelled as a demo, and recordings of the real flow (booking in, owner taps, guest told) for reels and the website | C (design first) | to do |
+| S3 | Where it's seen: Miras's network in India and the Gulf, WhatsApp status, LinkedIn, Google Business Profile | M+C | to do |
+| S4 | Three or four problems for one kind of owner; built things shown as available, the rest as "we build this for you", priced from the cards | C | to do |
+
 ## Hard deadlines
 
 | # | Item | Owner | By | Status |
 |---|---|---|---|---|
 | 1 | Check the billing currency of the Meta account behind the Azolute number (+91). Meta stops delivering messages from Indian accounts not billed in INR from 1 Jan 2027. If it isn't INR, switch it. | M | 31 Dec | to do |
-| 2 | Founding-client agreement (€149/month for 12 months, no setup fee, for a case study, a Google review and three introductions), so the first euro invoice goes out on 1 Feb | M+C | 29 Jan | to do |
+| 2 | Founding-client agreement (€149/month for 12 months, no setup fee, for a case study, a Google review and three introductions), so the first euro invoice goes out on 1 Feb | M+C | 29 Jan | **drafted 1 Dec**: service agreement, founding addendum and direct-debit mandate in `docs/legal/` (summary `vertrag-summary-en.md`); Miras fills the blanks, then the lawyer, then both sign **On hold (1 Dec):** the café hasn't paid the advance and nothing but the owner alert runs there; no work for the café until it pays. |
 | 3 | Decide who owns the café's WhatsApp sending: the café's own number and Meta account (the research's advice) or the Azolute number (today) | M | before the café's paid plan | to do |
 
 ## Product
@@ -36,7 +52,7 @@ Owner: **M** = Miras (needs your accounts, a signature or a live call),
 | 8 | One-page Booking Desk site in German on azolute.one | C, then M to launch | **built 24 Nov**, off the live site until the Impressum is complete (late Jan): `docs/de-launch-checklist.md` |
 | 9 | Data processing agreement (AVV) with technical measures and a sub-processor list; a German lawyer checks it | M+C | **drafted 1 Dec**: `docs/legal/avv-booking-desk-de.md` (+ `.docx` for the lawyer, English summary `docs/legal/avv-summary-en.md`); Miras fills six blanks, then the lawyer |
 | 10 | AI disclosure text for the guest messages and the site | C | **drafted 1 Dec**: `docs/legal/ai-notice-texts-de.md` (four German WhatsApp templates, the booking-form opt-in line, the content rule); submit to Meta after the number-ownership decision |
-| 11 | German price card (from the market research) as a one-page PDF | C | **done 1 Dec**: `docs/sales/azolute-preisliste-de.pdf` (source `preisliste-de.html`, rebuild with `node docs/sales/build-preisliste.cjs`) |
+| 11 | German price card (from the market research) as a one-page PDF | C | **done 1 Dec**: `docs/sales/azolute-preisliste-de.pdf` (source `preisliste-de.tpl`, rebuild with `node docs/sales/build-preisliste.cjs`) |
 
 ## Business setup
 
