@@ -1,6 +1,8 @@
-# Start here: where Azolute stands (1 December 2026)
+# Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. On 1 Dec 2026 the German page branch was
+Read this first in any new chat. On 3 Dec 2026 Meta's new MCP servers were
+checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
+servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
 itself the product: `docs/changes/2026-12-01-german-page-merge-and-chat-wording.md`.
 Later that day Miras paused reels, chose stories as a story version of each
@@ -186,6 +188,31 @@ Notes from the 24 Nov check:
   (Meta calls), the Inbox Key header credential on the four Inbox API
   webhooks, and SMTP.
 
+### Meta's MCP servers (checked 3 Dec 2026; not connected)
+
+Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
+
+- Meta hosts official MCP servers that Claude signs in to with Miras's
+  Facebook login. Two matter here, both in beta: **WhatsApp Business Tools**
+  (`https://mcp.facebook.com/whatsapp_business_tools`: templates, account and
+  phone number ids, webhooks, number registration, business verification) and
+  **Meta Social Technologies** (`https://mcp.facebook.com/devtools`: create
+  the Meta app, webhooks and a real test event, app review status, docs
+  search). The Ads server isn't needed.
+- **A setup helper only.** n8n is not a supported client; the Hub and the
+  Content Engine keep calling Meta's API with the token as built. No
+  Instagram tools; the system user token and the n8n credentials stay
+  Miras's steps.
+- **If a chat has these tools** (names start `whatsapp_biz_` or `devtools_`):
+  they reach every business Miras administers, including the live number
+  that sends the café's bookings. Read freely; ask Miras before any write
+  (send, create, delete, webhook change) and prefer the test account. Then
+  record in that change log what worked.
+- **If it doesn't:** Miras adds the two addresses at
+  <https://claude.ai/customize/connectors> and starts a new chat. Not yet
+  known: whether his account is in Meta's rollout, whether a cloud chat is
+  accepted as a client, and whether the free test number works with it.
+
 ### Other repos in this work
 
 - **Café:** `miras-dev/toasty`, branch `claude/whatsapp-meta` (Apps Script with
@@ -210,7 +237,9 @@ Notes from the 24 Nov check:
 
 1. Content Engine test setup (Gemini key, Meta app with its test number,
    `content_review` template, token, Instagram id, four n8n credentials); then
-   3–4 days of daily posts and a decision on reels and clients.
+   3–4 days of daily posts and a decision on reels and clients. Optional
+   shortcut before step 0.4: connect Meta's two MCP servers so Claude makes
+   the template and reads the ids (see "Meta's MCP servers" above).
 2. Check the Azolute WhatsApp account's Meta billing currency before
    31 December (Meta reportedly stops Indian numbers not billed in INR from
    1 Jan 2027).
