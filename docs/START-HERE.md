@@ -1,6 +1,11 @@
 # Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. On 3 Dec 2026 Meta's new MCP servers were
+Read this first in any new chat. **Latest (3 Dec 2026):** Miras set up the
+Meta side (Page, `@azolute.ai`, the "Azolute WA" app, a system user token in
+n8n as "Header Auth account"); Claude checked it read-only from n8n and found
+the live WhatsApp account **billed in USD through Twilio's line of credit**.
+Rupee plan, Twilio ticket and what's still missing for the Content Engine:
+`docs/changes/2026-12-03-meta-token-check-and-inr.md`. Earlier on 3 Dec Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
@@ -235,14 +240,21 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
 
 **Miras, December 2026** (step by step, with links: `docs/your-steps.md`)
 
-1. Content Engine test setup (Gemini key, Meta app with its test number,
-   `content_review` template, token, Instagram id, four n8n credentials); then
+1. Content Engine test setup. Done 3 Dec: Page, Instagram (id read), the
+   app, the token. Still to do: Gemini key; the test number's two ids; the
+   four **named** n8n credentials (only a generic "Header Auth account"
+   exists; add `business_management` to the token if it's made again);
+   `content_review` on the **test** account (the live one has a Marketing
+   copy made through Twilio); then
    3–4 days of daily posts and a decision on reels and clients. Optional
    shortcut before step 0.4: connect Meta's two MCP servers so Claude makes
    the template and reads the ids (see "Meta's MCP servers" above).
-2. Check the Azolute WhatsApp account's Meta billing currency before
-   31 December (Meta reportedly stops Indian numbers not billed in INR from
-   1 Jan 2027).
+2. **Rupee billing, hard deadline 31 Dec.** Checked 3 Dec: USD, on
+   Twilio's line of credit. Meta's page confirms the rule (Sold-To India →
+   INR by 31 Dec). By 5 Dec: read the Sold-To in Billing Hub and send the
+   Twilio ticket; decide by 12 Dec; if Twilio can't confirm, cutover then
+   Meta's currency migration by 23 Dec
+   (`docs/changes/2026-12-03-meta-token-check-and-inr.md`).
 3. The WhatsApp cutover (`docs/whatsapp-cutover-runbook.md`); the test setup
    above already covers most of Part A.
 4. Decide who owns the café's WhatsApp sending before the café's paid plan
