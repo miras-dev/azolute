@@ -2,19 +2,6 @@
   "name": "Content Engine · Owner Replies",
   "nodes": [
     {
-      "id": "from-whatsapp-hub",
-      "name": "From WhatsApp Hub",
-      "type": "n8n-nodes-base.executeWorkflowTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        0,
-        0
-      ],
-      "parameters": {
-        "inputSource": "passthrough"
-      }
-    },
-    {
       "id": "caf21a55-6982-4248-93f6-81ce124b69cc",
       "name": "Read Message",
       "type": "n8n-nodes-base.set",
@@ -432,35 +419,6 @@
       }
     },
     {
-      "id": "286df6d7-3da6-43ea-8c52-d91ec8283974",
-      "name": "Create Instagram Container",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        2020,
-        40
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ image_url: $('Get Post To Publish').first().json.media_url, caption: $('Get Post To Publish').first().json.caption, alt_text: ($('Get Post To Publish').first().json.alt_text || '').slice(0, 1000) }) }}"
-      },
-      "executeOnce": true,
-      "onError": "continueErrorOutput",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "KntllNiiNdmBg38E",
-          "name": "Instagram (Content Engine)"
-        }
-      }
-    },
-    {
       "id": "39bba167-7cc5-44ae-a4ad-8f31d95ba2c9",
       "name": "Let Instagram Fetch The Image",
       "type": "n8n-nodes-base.wait",
@@ -475,63 +433,6 @@
         "unit": "seconds"
       },
       "webhookId": "a279000c-ba9b-4ff5-9a64-5a22c24cf75c"
-    },
-    {
-      "id": "40eb69a3-0626-4063-9f2d-23ac602f4630",
-      "name": "Publish On Instagram",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        2460,
-        40
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media_publish",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ creation_id: $('Create Instagram Container').first().json.id }) }}"
-      },
-      "executeOnce": true,
-      "onError": "continueErrorOutput",
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "KntllNiiNdmBg38E",
-          "name": "Instagram (Content Engine)"
-        }
-      }
-    },
-    {
-      "id": "b9d059d4-05a2-4f64-8f09-8eb96497863a",
-      "name": "Get Post Link",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        2680,
-        40
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Publish On Instagram').first().json.id }}?fields=permalink",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {}
-      },
-      "executeOnce": true,
-      "onError": "continueRegularOutput",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "KntllNiiNdmBg38E",
-          "name": "Instagram (Content Engine)"
-        }
-      }
     },
     {
       "id": "044f902d-37ae-41df-a54b-856bc3a3e103",
@@ -626,8 +527,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        3120,
-        40
+        3340,
+        200
       ],
       "parameters": {
         "resource": "row",
@@ -651,34 +552,6 @@
       },
       "executeOnce": true,
       "alwaysOutputData": true
-    },
-    {
-      "id": "9bf3e6a4-3f4f-4ad0-8d21-c03031cbcf47",
-      "name": "Tell Owner: Published",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        3340,
-        40
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'Published on Instagram ✅\\n' + ($('Get Post Link').first().json.permalink || '') } }) }}"
-      },
-      "executeOnce": true,
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "YhSPNNFX0TY8Nypf",
-          "name": "WhatsApp API (Hub)"
-        }
-      }
     },
     {
       "id": "0f2853c8-c63a-495d-93e1-77a1aee83d5d",
@@ -739,33 +612,6 @@
       "executeOnce": true
     },
     {
-      "id": "c093c226-1371-4379-8415-43bede0399f5",
-      "name": "Tell Owner: Already Handled",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        1800,
-        260
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'That post is already ' + String($('Get Post To Publish').first().json.status || 'handled').replace('_', ' ') + ', so I left it as it is.' } }) }}"
-      },
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "YhSPNNFX0TY8Nypf",
-          "name": "WhatsApp API (Hub)"
-        }
-      }
-    },
-    {
       "id": "c8c3a932-8b9b-431c-a875-10291c52b85b",
       "name": "Mark Awaiting Edit",
       "type": "n8n-nodes-base.dataTable",
@@ -814,34 +660,6 @@
               "canBeUsedToMatch": true
             }
           ]
-        }
-      }
-    },
-    {
-      "id": "b344a5d7-4ded-4a66-bdd2-26208ff22bb0",
-      "name": "Ask What To Change",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        1580,
-        420
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"What should change? Reply in your own words, for example:\\n\\u2022 shorter, and mention clinics\\n\\u2022 friendlier first line\\n\\u2022 new picture: a calendar filling up\\n\\nI'll send a fresh preview.\" } }) }}"
-      },
-      "executeOnce": true,
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "YhSPNNFX0TY8Nypf",
-          "name": "WhatsApp API (Hub)"
         }
       }
     },
@@ -930,34 +748,6 @@
       "alwaysOutputData": true
     },
     {
-      "id": "ba9a3d28-0a3a-4452-9d64-20495bd082f5",
-      "name": "Tell Owner: Skipped",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        1800,
-        600
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"Skipped. Nothing was posted. The next draft arrives on the usual schedule.\" } }) }}"
-      },
-      "executeOnce": true,
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "YhSPNNFX0TY8Nypf",
-          "name": "WhatsApp API (Hub)"
-        }
-      }
-    },
-    {
       "id": "7d8304c9-777d-4aa1-9a99-c3a0b1f43da0",
       "name": "Find Draft Being Edited",
       "type": "n8n-nodes-base.dataTable",
@@ -1042,12 +832,12 @@
       "parameters": {
         "promptType": "define",
         "hasOutputParser": true,
-        "text": "=Current topic: {{ $json.topic }}\n\nCurrent caption:\n{{ $json.caption }}\n\nCurrent image description: {{ $json.image_prompt || '(owner photo, cannot be redrawn)' }}\n\nCurrent alt text: {{ $json.alt_text }}\n\nThe owner's change request:\n{{ $('Work Out Action').first().json.text }}",
+        "text": "=Current topic: {{ $json.topic }}\n\nCurrent caption:\n{{ $json.caption }}\n\nCurrent image description: {{ $json.image_prompt || '(owner photo, cannot be redrawn)' }}\n\nCurrent alt text: {{ $json.alt_text }}\n\nCurrent story line: {{ $json.story_text || '(none yet)' }}\n\nThe owner's change request:\n{{ $('Work Out Action').first().json.text }}",
         "messages": {
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=You revise a social post draft for {{ $('Get Client').first().json.brand_name }} exactly as the owner asks, keeping everything they did not ask to change. Make each requested change clearly visible: if they ask for shorter, cut the caption by at least a third; if they ask for a different tone or focus, rewrite the affected lines rather than swapping single words.\n\nVoice: {{ $('Get Client').first().json.brand_voice }}\n\nKeep these rules: no promised results or numbers presented as fact, no invented clients, quotes or statistics, hashtags at the end including {{ $('Get Client').first().json.base_hashtags }}, 8 hashtags at most, caption under 1,000 characters.\n\nSet new_image to true only if the owner asks for a different picture or visual. Then rewrite image_prompt as a scene description only (objects, arrangement, mood), with no colours, art style, text or faces, and write alt_text for the new picture. Otherwise return image_prompt and alt_text unchanged. If the post uses the owner's own photo (image description says so), new_image must be false."
+              "message": "=You revise a social post draft for {{ $('Get Client').first().json.brand_name }} exactly as the owner asks, keeping everything they did not ask to change. Make each requested change clearly visible: if they ask for shorter, cut the caption by at least a third; if they ask for a different tone or focus, rewrite the affected lines rather than swapping single words.\n\nVoice: {{ $('Get Client').first().json.brand_voice }}\n\nKeep these rules: no promised results or numbers presented as fact, no invented clients, quotes or statistics, hashtags at the end including {{ $('Get Client').first().json.base_hashtags }}, 8 hashtags at most, caption under 1,000 characters.\n\nSet new_image to true only if the owner asks for a different picture or visual. Then rewrite image_prompt as a scene description only (objects, arrangement, mood), with no colours, art style, text or faces, and write alt_text for the new picture. Otherwise return image_prompt and alt_text unchanged. If the post uses the owner's own photo (image description says so), new_image must be false.\n\nstory_text is the one line printed on the Instagram story: at most 60 characters, no hashtags. Keep it unless the owner's change affects it or they ask for a new one; if there is none yet, write one that fits the revised post."
             }
           ]
         }
@@ -1090,7 +880,7 @@
       ],
       "parameters": {
         "schemaType": "manual",
-        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": { \"type\": \"string\" },\n    \"caption\": { \"type\": \"string\" },\n    \"image_prompt\": { \"type\": \"string\" },\n    \"alt_text\": { \"type\": \"string\", \"description\": \"One plain sentence describing the image as it will be after this revision\" },\n    \"new_image\": { \"type\": \"boolean\", \"description\": \"true only if the owner asked for a different picture\" }\n  },\n  \"required\": [\"topic\", \"caption\", \"image_prompt\", \"alt_text\", \"new_image\"]\n}"
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": { \"type\": \"string\" },\n    \"caption\": { \"type\": \"string\" },\n    \"image_prompt\": { \"type\": \"string\" },\n    \"alt_text\": { \"type\": \"string\", \"description\": \"One plain sentence describing the image as it will be after this revision\" },\n    \"new_image\": { \"type\": \"boolean\", \"description\": \"true only if the owner asked for a different picture\" },\n    \"story_text\": { \"type\": \"string\", \"description\": \"One line for the Instagram story, at most 60 characters, no hashtags\" }\n  },\n  \"required\": [\"topic\", \"caption\", \"image_prompt\", \"alt_text\", \"new_image\", \"story_text\"]\n}"
       }
     },
     {
@@ -1123,14 +913,6 @@
         },
         "columns": {
           "mappingMode": "defineBelow",
-          "value": {
-            "topic": "={{ $json.output.topic }}",
-            "caption": "={{ $json.output.caption }}",
-            "image_prompt": "={{ $('Find Draft Being Edited').first().json.source === 'owner_photo' ? '' : $json.output.image_prompt }}",
-            "owner_note": "={{ $('Work Out Action').first().json.text }}",
-            "status": "drafting",
-            "alt_text": "={{ $json.output.alt_text }}"
-          },
           "schema": [
             {
               "canBeUsedToMatch": true,
@@ -1185,8 +967,26 @@
               "id": "alt_text",
               "required": false,
               "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_text",
+              "id": "story_text",
+              "required": false,
+              "type": "string"
             }
-          ]
+          ],
+          "value": {
+            "alt_text": "={{ $json.output.alt_text }}",
+            "caption": "={{ $json.output.caption }}",
+            "image_prompt": "={{ $('Find Draft Being Edited').first().json.source === 'owner_photo' ? '' : $json.output.image_prompt }}",
+            "owner_note": "={{ $('Work Out Action').first().json.text }}",
+            "status": "drafting",
+            "story_text": "={{ String($json.output.story_text || '').replace(/#\\S+/g, '').replace(/\\s+/g, ' ').trim().slice(0, 60) }}",
+            "topic": "={{ $json.output.topic }}"
+          }
         }
       }
     },
@@ -1243,56 +1043,6 @@
       "executeOnce": true
     },
     {
-      "id": "56cfef01-8f23-4e02-a0af-8b71d8953717",
-      "name": "Tell Owner: How It Works",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        1800,
-        1180
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {},
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"This number runs your social posts.\\n\\n\\u2022 Drafts arrive on a set schedule with Approve / Edit / Skip.\\n\\u2022 To post your own picture, send the photo here with a short note as its caption (what it shows, anything to mention).\\n\\u2022 To change a draft, tap Edit first, then type what to change.\" } }) }}"
-      },
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "YhSPNNFX0TY8Nypf",
-          "name": "WhatsApp API (Hub)"
-        }
-      }
-    },
-    {
-      "id": "d7ae9211-23ea-475c-9e48-6f2bca4232af",
-      "name": "Get Photo Link",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        1360,
-        1400
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Work Out Action').first().json.image_id }}",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {}
-      },
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "YhSPNNFX0TY8Nypf",
-          "name": "WhatsApp API (Hub)"
-        }
-      }
-    },
-    {
       "id": "b2b7a7cd-358b-47fc-808a-ccecba40dffd",
       "name": "Download Photo",
       "type": "n8n-nodes-base.httpRequest",
@@ -1302,18 +1052,18 @@
         1400
       ],
       "parameters": {
-        "method": "GET",
-        "url": "={{ $json.url }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
+        "method": "GET",
         "options": {
           "response": {
             "response": {
-              "responseFormat": "file",
-              "outputPropertyName": "data"
+              "outputPropertyName": "data",
+              "responseFormat": "file"
             }
           }
-        }
+        },
+        "url": "={{ $json.url }}"
       },
       "credentials": {
         "httpHeaderAuth": {
@@ -1404,7 +1154,7 @@
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=You write Instagram captions for {{ $('Get Client').first().json.brand_name }} from a photo the owner sent.\n\nVoice: {{ $('Get Client').first().json.brand_voice }}\n\nDescribe only what is really in the photo and in the owner's note. Do not invent products, prices, people, clients, quotes or results. Hook first (under 80 characters), 40 to 120 words, one soft call to action, then a blank line and hashtags including {{ $('Get Client').first().json.base_hashtags }}, 8 at most. Under 1,000 characters. topic: a 3-8 word label. alt_text: one plain sentence describing the photo."
+              "message": "=You write Instagram captions for {{ $('Get Client').first().json.brand_name }} from a photo the owner sent.\n\nVoice: {{ $('Get Client').first().json.brand_voice }}\n\nDescribe only what is really in the photo and in the owner's note. Do not invent products, prices, people, clients, quotes or results. Hook first (under 80 characters), 40 to 120 words, one soft call to action, then a blank line and hashtags including {{ $('Get Client').first().json.base_hashtags }}, 8 at most. Under 1,000 characters. topic: a 3-8 word label. alt_text: one plain sentence describing the photo. story_text: one line printed on the Instagram story, at most 60 characters, no hashtags."
             },
             {
               "type": "HumanMessagePromptTemplate",
@@ -1453,7 +1203,7 @@
       ],
       "parameters": {
         "schemaType": "manual",
-        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": { \"type\": \"string\" },\n    \"caption\": { \"type\": \"string\" },\n    \"alt_text\": { \"type\": \"string\" }\n  },\n  \"required\": [\"topic\", \"caption\", \"alt_text\"]\n}"
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": { \"type\": \"string\" },\n    \"caption\": { \"type\": \"string\" },\n    \"alt_text\": { \"type\": \"string\" },\n    \"story_text\": { \"type\": \"string\", \"description\": \"One line for the Instagram story, at most 60 characters, no hashtags\" }\n  },\n  \"required\": [\"topic\", \"caption\", \"alt_text\", \"story_text\"]\n}"
       }
     },
     {
@@ -1476,100 +1226,110 @@
         },
         "columns": {
           "mappingMode": "defineBelow",
-          "value": {
-            "client_key": "={{ $('Get Client').first().json.client_key }}",
-            "post_id": "={{ $('Get Client').first().json.client_key }}-{{ $now.toFormat('yyyyLLdd') }}-p{{ $execution.id }}",
-            "platform": "instagram",
-            "source": "owner_photo",
-            "status": "drafting",
-            "topic": "={{ $json.output.topic }}",
-            "caption": "={{ $json.output.caption }}",
-            "alt_text": "={{ $json.output.alt_text }}",
-            "owner_note": "={{ $('Work Out Action').first().json.image_note }}"
-          },
           "schema": [
             {
-              "id": "client_key",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "client_key",
+              "id": "client_key",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "post_id",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "post_id",
+              "id": "post_id",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "platform",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "platform",
+              "id": "platform",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "source",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "source",
+              "id": "source",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "status",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "status",
+              "id": "status",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "topic",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "topic",
+              "id": "topic",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "caption",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "caption",
+              "id": "caption",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "alt_text",
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
               "displayName": "alt_text",
+              "id": "alt_text",
               "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             },
             {
-              "id": "owner_note",
-              "displayName": "owner_note",
-              "required": false,
+              "canBeUsedToMatch": true,
               "defaultMatch": false,
               "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "displayName": "owner_note",
+              "id": "owner_note",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_text",
+              "id": "story_text",
+              "required": false,
+              "type": "string"
             }
-          ]
+          ],
+          "value": {
+            "alt_text": "={{ $json.output.alt_text }}",
+            "caption": "={{ $json.output.caption }}",
+            "client_key": "={{ $('Get Client').first().json.client_key }}",
+            "owner_note": "={{ $('Work Out Action').first().json.image_note }}",
+            "platform": "instagram",
+            "post_id": "={{ $('Get Client').first().json.client_key }}-{{ $now.toFormat('yyyyLLdd') }}-p{{ $execution.id }}",
+            "source": "owner_photo",
+            "status": "drafting",
+            "story_text": "={{ String($json.output.story_text || '').replace(/#\\S+/g, '').replace(/\\s+/g, ' ').trim().slice(0, 60) }}",
+            "topic": "={{ $json.output.topic }}"
+          }
         }
       }
     },
@@ -1750,24 +1510,53 @@
       "executeOnce": true
     },
     {
-      "id": "5d12e265-ac64-45ae-9e4c-0f85432af544",
-      "name": "Tell Owner: Publish Failed",
+      "id": "2d19ed8b-1ec2-4bd5-afa1-ad83555a7287",
+      "name": "Sticky Note cdb22c95",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ],
+      "parameters": {
+        "content": "## Content Engine · Owner Replies\nCalled by the **WhatsApp Hub** for each message from a client's `owner_whatsapp` (the Hub owns the Meta webhook and logs every message). Only the owner's messages are acted on. Template buttons and interactive-message buttons both arrive as `approve:/edit:/skip:<post_id>`.\n\n- **Approve** → publish to Instagram (container → wait → publish → link). Then, if the client has stories on and the story picture is ready, the **story** goes up the same way; the owner gets the story picture with the post link. Pictures are deleted after.\n- A **story failure never undoes the post**: `story_status` = failed, the story picture is kept, and tapping **Approve again** on that published post retries only the story.\n- **Edit** → asks what to change; the owner's next text is the edit note.\n- **Skip** → marks skipped, deletes the pictures.\n- **Text** while a draft is being edited → Claude revises it (and the story line), new picture only if asked, fresh preview sent.\n- **Photo** → cropped to 4:5, Claude writes the caption and story line, preview sent.",
+        "color": 5,
+        "width": 760,
+        "height": 380
+      }
+    },
+    {
+      "id": "2fe76ae4-f313-408f-acd0-880ecc205c0a",
+      "name": "From WhatsApp Hub",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "c7fba297-0fe3-4ee2-a8ec-787acc3c43a0",
+      "name": "Tell Owner: Published",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        2900,
-        260
+        3560,
+        200
       ],
       "parameters": {
-        "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
         "authentication": "genericCredentialType",
+        "contentType": "json",
         "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'Published on Instagram ✅\\n' + ($('Get Post Link').first().json.permalink || '') } }) }}",
+        "method": "POST",
         "options": {},
         "sendBody": true,
-        "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"Instagram didn't accept this post, so nothing went out.\\nReason: \" + String($('Mark Publish Failed').first().json.error || 'unknown').slice(0, 300) + '\\n\\nTap Approve on the preview again to retry.' } }) }}"
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
       },
       "executeOnce": true,
       "credentials": {
@@ -1778,19 +1567,700 @@
       }
     },
     {
-      "id": "2d19ed8b-1ec2-4bd5-afa1-ad83555a7287",
-      "name": "Sticky Note cdb22c95",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
+      "id": "8548a440-7cc7-4090-9d5c-2f34105da547",
+      "name": "Tell Owner: Already Handled",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
-        0,
-        80
+        2020,
+        420
       ],
       "parameters": {
-        "content": "## Content Engine · Owner Replies\nCalled by the **WhatsApp Hub** for each message from a client's `owner_whatsapp` (the Hub owns the Meta webhook and logs every message). Only the owner's messages are acted on.\n\n- **Approve** → publish to Instagram (container → wait → publish → link), then delete the stored image.\n- **Edit** → asks what to change; the owner's next text is the edit note.\n- **Skip** → marks skipped, deletes the image.\n- **Text** while a draft is being edited → Claude revises it (new picture only if asked) and a fresh preview is sent.\n- **Photo** → cropped to 4:5, Claude writes the caption from the photo and note, preview sent.",
-        "color": 5,
-        "width": 760,
-        "height": 380
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'That post is already ' + String($('Get Post To Publish').first().json.status || 'handled').replace('_', ' ') + ', so I left it as it is.' } }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "eaf90778-01ba-4915-befa-65a6c61e7449",
+      "name": "Ask What To Change",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1580,
+        420
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"What should change? Reply in your own words, for example:\\n• shorter, and mention clinics\\n• friendlier first line\\n• new picture: a calendar filling up\\n\\nI'll send a fresh preview.\" } }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "2cf10b4b-5711-4b34-8974-1ca8521d7580",
+      "name": "Tell Owner: Skipped",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1800,
+        600
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"Skipped. Nothing was posted. The next draft arrives on the usual schedule.\" } }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "1d738fb2-ddf1-4a70-81e2-35ed74628d46",
+      "name": "Tell Owner: How It Works",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1800,
+        1180
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"This number runs your social posts.\\n\\n• Drafts arrive on a set schedule with Approve / Edit / Skip.\\n• To post your own picture, send the photo here with a short note as its caption (what it shows, anything to mention).\\n• To change a draft, tap Edit first, then type what to change.\" } }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "288e0d71-38e1-4595-8018-73a51488b66c",
+      "name": "Tell Owner: Publish Failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2900,
+        260
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"Instagram didn't accept this post, so nothing went out.\\nReason: \" + String($('Mark Publish Failed').first().json.error || 'unknown').slice(0, 300) + '\\n\\nTap Approve on the preview again to retry.' } }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "5c219fab-1b66-41f4-9885-b66e81777d82",
+      "name": "Get Photo Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1360,
+        1400
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "GET",
+        "options": {},
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Work Out Action').first().json.image_id }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "ed520d2e-c115-4720-9ec8-5ca83870c710",
+      "name": "Create Instagram Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2020,
+        40
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ image_url: $('Get Post To Publish').first().json.media_url, caption: $('Get Post To Publish').first().json.caption, alt_text: ($('Get Post To Publish').first().json.alt_text || '').slice(0, 1000) }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media"
+      },
+      "onError": "continueErrorOutput",
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
+    },
+    {
+      "id": "49bc476d-990d-4895-95d9-b27fc44c00e8",
+      "name": "Publish On Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2460,
+        40
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ creation_id: $('Create Instagram Container').first().json.id }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media_publish"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
+    },
+    {
+      "id": "cb106052-9d20-4fd8-b8bd-fb47d37a9162",
+      "name": "Get Post Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2680,
+        40
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "GET",
+        "options": {},
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Publish On Instagram').first().json.id }}?fields=permalink"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
+    },
+    {
+      "id": "011ff1a3-79e5-43cd-8112-1f749ebc2f7c",
+      "name": "Story Wanted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3120,
+        40
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "sw",
+              "leftValue": "={{ (() => { const p = $('Get Post To Publish').first().json; return $('Get Client').first().json.stories_enabled === true && p.story_status === 'picture_ready' && !!p.story_media_url; })() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          }
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "d07c49e0-bd19-4bc6-9936-1012eb848921",
+      "name": "Retry The Story?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1800,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "rs",
+              "leftValue": "={{ (() => { const p = $('Get Post To Publish').first().json; return $('Get Client').first().json.stories_enabled === true && p.status === 'published' && p.story_status === 'failed' && !!p.story_media_url; })() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          }
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "22aa6432-82f0-4373-9e62-afea9c2a9681",
+      "name": "Mark Story Publishing",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3340,
+        -220
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_status",
+              "id": "story_status",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "story_status": "publishing"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_posts",
+          "mode": "list",
+          "value": "RGzZbSzf1Ho4U9Ml"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Get Post To Publish').first().json.post_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "a4f4a5a7-39b6-4e38-b0f2-5568cdc0ea0b",
+      "name": "Create Story Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3560,
+        -220
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ image_url: $('Get Post To Publish').first().json.story_media_url, media_type: 'STORIES' }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media"
+      },
+      "onError": "continueErrorOutput",
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
+    },
+    {
+      "id": "0e9aded5-42c6-4ebd-bc22-e50ed3ce0f68",
+      "name": "Let Instagram Fetch The Story",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3780,
+        -220
+      ],
+      "parameters": {
+        "amount": 8,
+        "resume": "timeInterval",
+        "unit": "seconds"
+      },
+      "webhookId": "1d273a9e-1f9e-4e1f-8d46-ceda4c01620f"
+    },
+    {
+      "id": "5ffb1bcc-29de-48d5-9a1e-f1936c1ed654",
+      "name": "Publish Story",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4000,
+        -220
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ creation_id: $('Create Story Container').first().json.id }) }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media_publish"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
+    },
+    {
+      "id": "0206a3c8-3f82-4009-beb0-824acd265dd2",
+      "name": "Mark Story Published",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4220,
+        -220
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_status",
+              "id": "story_status",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_ig_id",
+              "id": "story_ig_id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "story_ig_id": "={{ $('Publish Story').first().json.id }}",
+            "story_status": "published"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_posts",
+          "mode": "list",
+          "value": "RGzZbSzf1Ho4U9Ml"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Get Post To Publish').first().json.post_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "60ce4260-871e-4a52-b4d6-95148808a7dc",
+      "name": "Tell Owner: Published With Story",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4440,
+        -220
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ (() => { const p = $('Get Post To Publish').first().json; let link = ''; try { link = $('Get Post Link').first().json.permalink || ''; } catch (e) {} link = link || p.permalink || ''; const retry = p.status === 'published'; const caption = retry ? 'Story is up on Instagram ✅\\nPost: ' + link : 'Published on Instagram ✅\\n' + link + '\\nStory is up too.'; return JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'image', image: { link: p.story_media_url, caption: caption } }); })() }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "3d8bf21b-4aff-4e8d-a7bc-a3585c9d9b87",
+      "name": "Let WhatsApp Fetch The Story",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4660,
+        -220
+      ],
+      "parameters": {
+        "amount": 20,
+        "resume": "timeInterval",
+        "unit": "seconds"
+      },
+      "webhookId": "294e5e98-7160-4709-82c2-f5b7b943dcf0"
+    },
+    {
+      "id": "ac14397e-f5be-42e3-8856-017084c1ac95",
+      "name": "Delete Post And Story Pictures",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4880,
+        -220
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_media",
+          "mode": "list",
+          "value": "NrQdF12IGWYP5nca"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Get Post To Publish').first().json.post_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "deleteRows",
+        "resource": "row"
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "9ee62238-b29f-430e-b7c0-ac899a687032",
+      "name": "Mark Story Failed",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4220,
+        -20
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_status",
+              "id": "story_status",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error",
+              "id": "error",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "error": "={{ 'Story: ' + String($json.error?.message || $json.error?.description || $json.error || $json.message || 'Unknown error').slice(0, 480) }}",
+            "story_status": "failed"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_posts",
+          "mode": "list",
+          "value": "RGzZbSzf1Ho4U9Ml"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Get Post To Publish').first().json.post_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "671ff2df-2819-4a30-99bb-8cde6df80a18",
+      "name": "Delete Post Picture Only",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4440,
+        -20
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_media",
+          "mode": "list",
+          "value": "NrQdF12IGWYP5nca"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Get Post To Publish').first().json.post_id }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "media_key",
+              "keyValue": "={{ $('Get Post To Publish').first().json.media_file || '__none__' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "deleteRows",
+        "resource": "row"
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "b7437545-82b0-42a1-b7f5-c2b890711722",
+      "name": "Tell Owner: Story Failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4660,
+        -20
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ (() => { const p = $('Get Post To Publish').first().json; let link = ''; try { link = $('Get Post Link').first().json.permalink || ''; } catch (e) {} link = link || p.permalink || ''; const reason = String($('Mark Story Failed').first().json.error || 'unknown').replace(/^Story: /, '').slice(0, 300); return JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'The post is live on Instagram ✅\\n' + link + \"\\n\\nThe story didn't go up.\\nReason: \" + reason + '\\n\\nTap Approve on the preview again to retry the story (the post stays as it is).' } }); })() }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages"
+      },
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
       }
     }
   ],
@@ -1900,120 +2370,7 @@
         ],
         [
           {
-            "node": "Tell Owner: Already Handled",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Mark Publishing": {
-      "main": [
-        [
-          {
-            "node": "Create Instagram Container",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Create Instagram Container": {
-      "main": [
-        [
-          {
-            "node": "Let Instagram Fetch The Image",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Mark Publish Failed",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Let Instagram Fetch The Image": {
-      "main": [
-        [
-          {
-            "node": "Publish On Instagram",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Publish On Instagram": {
-      "main": [
-        [
-          {
-            "node": "Get Post Link",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Mark Publish Failed",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Post Link": {
-      "main": [
-        [
-          {
-            "node": "Mark Published",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Mark Published": {
-      "main": [
-        [
-          {
-            "node": "Delete Published Image",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Delete Published Image": {
-      "main": [
-        [
-          {
-            "node": "Tell Owner: Published",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Mark Publish Failed": {
-      "main": [
-        [
-          {
-            "node": "Tell Owner: Publish Failed",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Mark Awaiting Edit": {
-      "main": [
-        [
-          {
-            "node": "Ask What To Change",
+            "node": "Retry The Story?",
             "type": "main",
             "index": 0
           }
@@ -2025,17 +2382,6 @@
         [
           {
             "node": "Delete Skipped Image",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Delete Skipped Image": {
-      "main": [
-        [
-          {
-            "node": "Tell Owner: Skipped",
             "type": "main",
             "index": 0
           }
@@ -2109,17 +2455,6 @@
         [
           {
             "node": "Send Revised Preview",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Photo Link": {
-      "main": [
-        [
-          {
-            "node": "Download Photo",
             "type": "main",
             "index": 0
           }
@@ -2241,6 +2576,290 @@
         [
           {
             "node": "Read Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Publishing": {
+      "main": [
+        [
+          {
+            "node": "Create Instagram Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Instagram Container": {
+      "main": [
+        [
+          {
+            "node": "Let Instagram Fetch The Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Publish Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Let Instagram Fetch The Image": {
+      "main": [
+        [
+          {
+            "node": "Publish On Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish On Instagram": {
+      "main": [
+        [
+          {
+            "node": "Get Post Link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Publish Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Post Link": {
+      "main": [
+        [
+          {
+            "node": "Mark Published",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Published Image": {
+      "main": [
+        [
+          {
+            "node": "Tell Owner: Published",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Publish Failed": {
+      "main": [
+        [
+          {
+            "node": "Tell Owner: Publish Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Awaiting Edit": {
+      "main": [
+        [
+          {
+            "node": "Ask What To Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Skipped Image": {
+      "main": [
+        [
+          {
+            "node": "Tell Owner: Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Photo Link": {
+      "main": [
+        [
+          {
+            "node": "Download Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Published": {
+      "main": [
+        [
+          {
+            "node": "Story Wanted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Story Wanted?": {
+      "main": [
+        [
+          {
+            "node": "Mark Story Publishing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Published Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retry The Story?": {
+      "main": [
+        [
+          {
+            "node": "Mark Story Publishing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tell Owner: Already Handled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Story Publishing": {
+      "main": [
+        [
+          {
+            "node": "Create Story Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Story Container": {
+      "main": [
+        [
+          {
+            "node": "Let Instagram Fetch The Story",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Story Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Let Instagram Fetch The Story": {
+      "main": [
+        [
+          {
+            "node": "Publish Story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Story": {
+      "main": [
+        [
+          {
+            "node": "Mark Story Published",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Story Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Story Published": {
+      "main": [
+        [
+          {
+            "node": "Tell Owner: Published With Story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tell Owner: Published With Story": {
+      "main": [
+        [
+          {
+            "node": "Let WhatsApp Fetch The Story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Let WhatsApp Fetch The Story": {
+      "main": [
+        [
+          {
+            "node": "Delete Post And Story Pictures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Story Failed": {
+      "main": [
+        [
+          {
+            "node": "Delete Post Picture Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Post Picture Only": {
+      "main": [
+        [
+          {
+            "node": "Tell Owner: Story Failed",
             "type": "main",
             "index": 0
           }

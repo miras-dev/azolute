@@ -1,18 +1,20 @@
 # Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. **Latest (3 Dec 2026, evening):** the
-Content Engine is wired to Meta's test number. Credentials are in, the nodes
-were rewired to Miras's Header Auth credentials, and `content_review` is
-approved on the test account. Render & Preview, Owner Replies and the
-WhatsApp Hub are **published**; Plan Post is still off. The first draft
-stopped at the picture because the Gemini key's project has no billing
-(free tier, quota 0). Once Miras turns billing on, run the first post:
-`docs/changes/2026-12-03-content-engine-wired.md`. **Earlier on 3 Dec:** Miras set up the
-Meta side (Page, `@azolute.ai`, the "Azolute WA" app, a system user token in
-n8n as "Header Auth account"); Claude checked it read-only from n8n and found
-the live WhatsApp account **billed in USD through Twilio's line of credit**.
-Rupee plan, Twilio ticket and what's still missing for the Content Engine:
-`docs/changes/2026-12-03-meta-token-check-and-inr.md`. Earlier on 3 Dec Meta's new MCP servers were
+Read this first in any new chat. **On 3 Dec 2026 (evening) the Content Engine
+published its first post** after Gemini billing reached Tier 1
+(`docs/changes/2026-12-03-content-engine-first-post.md`). **The same night
+stories and interactive previews went live:** inside the owner's 24-hour
+window the preview is a free interactive message (Meta's marketing limit,
+131049, only hits the template outside it), and Approve now publishes the post
+and then its story. Tested with Miras's Approve tap (post and story live);
+reels stay paused: `docs/changes/2026-12-03-stories-and-interactive-previews.md`.
+**Earlier on 3 Dec:** Miras set up the Meta side (Page, `@azolute.ai`, the
+"Azolute WA" app, a system user token in n8n) and Claude wired the Content
+Engine to Meta's test number (`docs/changes/2026-12-03-content-engine-wired.md`);
+the live WhatsApp account turned out to be **billed in USD through Twilio's
+line of credit**, with the rupee plan and Twilio ticket in
+`docs/changes/2026-12-03-meta-token-check-and-inr.md`.
+Also on 3 Dec Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
@@ -50,8 +52,9 @@ until about ten clients (Miras, 24 Nov, to follow the research's build order).
 **Since 1 Dec the way to find customers is an inbound showcase, India and
 the Gulf first** (see the top of `docs/december-2026.md`); Germany waits for
 proof. Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
-**Content Engine test on Azolute's own Instagram** (n8n side ready; waiting for
-Miras's Meta and Gemini setup, `docs/your-steps.md` section 0), and a **German
+**Content Engine test on Azolute's own Instagram** (running since 3 Dec: first
+post live, stories and interactive previews built the same night; log in
+`docs/content-engine-test-log.md`), and a **German
 Booking Desk page** built and kept off the live site until launch in late
 January (`docs/de-launch-checklist.md`). The website
 (`ecosystem.html`) and its chat assistant were moved to the new prices on
