@@ -55,13 +55,15 @@ behind it. How we built it."), Story Picture made a 1080×1920 JPEG
 (`check_story_picture.py` PASS; looked at: picture, line and footer all in
 place), and the post row shows `story_status` = `picture_ready`.
 
-**Not tested yet:** the story publish itself, the "Published" reply with the
-picture, the failure message and the retry. They run on Miras's next Approve
-tap; the Instagram story publish could not be tested without publishing.
+**Tested with Miras's tap (22:10 Berlin):** the interactive preview's Approve
+button reached n8n; post `azolute-20261203-34nkqw` published
+(https://www.instagram.com/p/DggEHrrGyBo/), the story published (Instagram id
+`18113684630221753`), the "Published" reply arrived with the story picture, and
+both pictures were deleted afterwards. **Still untested:** the failure message
+and the story-only retry, and the template fallback outside the window.
 
-Possible snag to look at on the first real story: the footer line sits at
-y = 1820 of 1920, under the area where Instagram shows the reply bar, so it may
-be hidden. If so, move it up to about 1660 in Story Picture's Draw Story node.
+Footer position (y = 1820 of 1920): checked on the first real story, Miras
+says it is visible. No change needed.
 
 ## Exports
 
@@ -88,5 +90,4 @@ reel step is built.
 
 - Check `content_review`'s category in WhatsApp Manager; if Marketing, add a
   Utility-worded template for previews outside the 24-hour window.
-- Watch the first real story (post link, footer position, both pictures
-  deleted afterwards).
+- Day 2: the 10:00 Berlin run on 4 Dec, with no one starting it.
