@@ -1,0 +1,13 @@
+Don't skip this Claude skill: frontend-design has 1.2 million installs on skills.sh.
+
+It's Anthropic's skill for making pages and app screens that don't look like a template. It works best when you brief it like a designer: the subject, who it's for, and the one job the page has to do.
+
+Number two is skill-creator (over 450,000 installs), the skill that builds new skills for you.
+
+The PowerPoint, PDF, Word and Excel skills are already built into the Claude app. Turn on "Code execution and file creation" in Settings > Capabilities and Claude uses them by itself.
+
+Install counts from skills.sh, checked 3 December 2026. Skills can run code, so add them only from sources you trust.
+
+Save this and follow for more practical AI tips
+
+#Azolute #AITools #ClaudeAI #AITips #ClaudeSkills #AgentSkills #Productivity

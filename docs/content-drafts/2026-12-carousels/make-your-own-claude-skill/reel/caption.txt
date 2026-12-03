@@ -1,0 +1,16 @@
+Stop pasting the same prompt into Claude. Save it once as a skill.
+
+The five steps in the reel, with where to click:
+1. Pick a task you keep explaining. Write down what a good result looks like.
+2. Settings > Capabilities: turn on "Code execution and file creation". Then Customize > Skills: switch on skill-creator.
+3. Type: "Use skill-creator to make a skill for [your task]." Answer its questions.
+4. Test it on two real requests. Highlight anything off in the skill file and click Edit with Claude.
+5. Ask for the skill as a ZIP, then Customize > Skills > + > Create skill > Upload a skill.
+
+Tip: after a chat that went well, just say "turn this into a skill."
+
+Only upload skills you've read: skills can run code.
+
+Save this and follow for more practical AI tips
+
+#Azolute #AITools #ClaudeAI #AITips #ClaudeSkills #PromptTips #Workflow

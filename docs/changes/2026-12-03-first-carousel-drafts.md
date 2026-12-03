@@ -34,6 +34,23 @@ leaves empty space for the sticker; frame 5 points back to the carousel
 The story skill wants a face or a hand in frame 1; we kept the geometric look
 because the brand rules say no faces.
 
+## Reel versions (added the same night)
+
+Each post also has `<slug>/reel/`: `reel.mp4` (1080×1920, 30 fps, H.264,
+silent AAC track, about 30–36 s), `cover.jpg`, `caption.txt` and
+`script.md` (three hooks scored with the ig-reel skill's `hookscore.py`,
+the voiceover script, its `beats.py` timing, the ig-human score, and every
+on-screen card with its time). Faceless motion text with burned-in
+captions; Miras adds music from Instagram's library or records the
+voiceover. Built with `scripts/carousels/build_dec2026_reels.py` and
+`render_reel.mjs` (steps a `render(t)` page frame by frame into ffmpeg).
+Reels are still paused in the Content Engine; these are manual drafts
+Miras asked for. Winning hooks: "Don't skip this Claude skill: 1.2M
+installs." (83.2), "Stop pasting the same prompt into Claude. Make it a
+skill." (83.2), "Claude Design's old site closes December 14. Move your
+projects before then." (79.4). The highest scorer for reel 1 (94.8) was
+dropped because it wasn't true.
+
 ## How they're built
 
 `scripts/carousels/build_dec2026.py` writes one HTML file per slide to a
@@ -44,6 +61,8 @@ runs past the slide. To change a slide: edit the copy in the Python file, then
 
     python3 scripts/carousels/build_dec2026.py /tmp/carousel-html
     python3 scripts/carousels/build_dec2026_stories.py /tmp/carousel-html
+    python3 scripts/carousels/build_dec2026_reels.py /tmp/reel-html
+    node scripts/carousels/render_reel.mjs /tmp/reel-html docs/content-drafts/2026-12-carousels
     node scripts/carousels/render.mjs /tmp/carousel-html docs/content-drafts/2026-12-carousels
 
 Brand: background `#07070d`, cards `#10101c`, text `#f2f2f8` / `#a7a7bb`,
