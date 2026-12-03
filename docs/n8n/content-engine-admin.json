@@ -29,7 +29,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const b = $input.first().json.body || {};\nif (!['settings', 'posts', 'media'].includes(b.table)) throw new Error('Unknown table: use settings, posts or media');\nif (!['update', 'delete'].includes(b.action)) throw new Error('Unknown action: use update or delete');\nconst col = String(b.match_column || '').trim();\nconst val = String(b.match_value ?? '').trim();\nif (!/^[a-z][a-z0-9_]*$/.test(col) || !val) throw new Error('match_column and match_value are both required');\nconst cond = b.match_condition || 'eq';\nif (cond === 'like') {\n  if (b.action !== 'delete' || val.startsWith('%') || val.replace(/%/g, '').length < 6) throw new Error('like is only for deleting by a prefix of 6 or more characters');\n} else if (cond !== 'eq') {\n  throw new Error('Only eq, or like for a delete by prefix');\n}\nif (b.action === 'update' && (!b.fields || typeof b.fields !== 'object' || Array.isArray(b.fields) || !Object.keys(b.fields).length)) throw new Error('fields are required for an update');\nreturn [{ json: { body: { ...b, match_column: col, match_value: val, match_condition: cond } } }];"
+        "jsCode": "const b = $input.first().json.body || {};\nif (!['settings', 'posts', 'media', 'hub'].includes(b.table)) throw new Error('Unknown table: use settings, posts, media or hub');\nif (!['update', 'delete'].includes(b.action)) throw new Error('Unknown action: use update or delete');\nif (b.table === 'hub' && b.action !== 'update') throw new Error('hub_settings rows can only be updated');\nconst col = String(b.match_column || '').trim();\nconst val = String(b.match_value ?? '').trim();\nif (!/^[a-z][a-z0-9_]*$/.test(col) || !val) throw new Error('match_column and match_value are both required');\nconst cond = b.match_condition || 'eq';\nif (cond === 'like') {\n  if (b.action !== 'delete' || val.startsWith('%') || val.replace(/%/g, '').length < 6) throw new Error('like is only for deleting by a prefix of 6 or more characters');\n} else if (cond !== 'eq') {\n  throw new Error('Only eq, or like for a delete by prefix');\n}\nif (b.action === 'update' && (!b.fields || typeof b.fields !== 'object' || Array.isArray(b.fields) || !Object.keys(b.fields).length)) throw new Error('fields are required for an update');\nreturn [{ json: { body: { ...b, match_column: col, match_value: val, match_condition: cond } } }];"
       }
     },
     {
@@ -120,7 +120,7 @@
         "dataTableId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ ({ settings: 'FgcxxifTQHm8YADN', posts: 'RGzZbSzf1Ho4U9Ml', media: 'NrQdF12IGWYP5nca' })[$('Check Request').first().json.body.table] }}"
+          "value": "={{ ({ settings: 'FgcxxifTQHm8YADN', posts: 'RGzZbSzf1Ho4U9Ml', media: 'NrQdF12IGWYP5nca', hub: 'SzK9AOIHvuDsOEGi' })[$('Check Request').first().json.body.table] }}"
         },
         "matchType": "allConditions",
         "filters": {

@@ -1,6 +1,13 @@
 # Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. **Latest (3 Dec 2026):** Miras set up the
+Read this first in any new chat. **Latest (3 Dec 2026, evening):** the
+Content Engine is wired to Meta's test number. Credentials are in, the nodes
+were rewired to Miras's Header Auth credentials, and `content_review` is
+approved on the test account. Render & Preview, Owner Replies and the
+WhatsApp Hub are **published**; Plan Post is still off. The first draft
+stopped at the picture because the Gemini key's project has no billing
+(free tier, quota 0). Once Miras turns billing on, run the first post:
+`docs/changes/2026-12-03-content-engine-wired.md`. **Earlier on 3 Dec:** Miras set up the
 Meta side (Page, `@azolute.ai`, the "Azolute WA" app, a system user token in
 n8n as "Header Auth account"); Claude checked it read-only from n8n and found
 the live WhatsApp account **billed in USD through Twilio's line of credit**.
@@ -154,14 +161,14 @@ State checked live on 24 Nov 2026:
 
 | Workflow | Id | Active | Git export |
 |---|---|---|---|
-| WhatsApp Hub | `IorCSvwB305dpU5g` | no (built, tested) | `docs/n8n/whatsapp-hub.json` (24 Nov) |
+| WhatsApp Hub | `IorCSvwB305dpU5g` | **yes since 3 Dec** (test number only; the live number's webhooks still go to Twilio) | `docs/n8n/whatsapp-hub.json` (3 Dec) |
 | WhatsApp Hub · Inbox API | `BuatfauT1gooTQ9q` | no (built, tested) | `docs/n8n/whatsapp-hub-inbox-api.json` (24 Nov) |
 | WhatsApp Hub · Alerts | `M8FOdndi0Jfx2Qv6` | **yes** (only acts on failures) | `docs/n8n/whatsapp-hub-alerts.json` (24 Nov) |
-| Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | no; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (matches the latest version) |
+| Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | **yes since 3 Dec**; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (3 Dec) |
 | Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri; call to action per client since 1 Dec) | `docs/n8n/content-engine-plan-post.json` (1 Dec) |
 | Content Engine · Story Picture | `s7xDECpwJp1SUwaH` | no (sub-workflow, built and tested 1 Dec; not called yet) | `docs/n8n/content-engine-story-picture.json` |
 | Content Engine · Admin (manual only) | `dzGhNoPcVXjO4KAI` | no, **never publish** (Claude's row-edit helper) | `docs/n8n/content-engine-admin.json` |
-| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow; image model `gemini-3.1-flash-lite-image` since 24 Nov) | `docs/n8n/content-engine-render-preview.json` |
+| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | **yes since 3 Dec** (sub-workflow; image model `gemini-3.1-flash-lite-image`) | `docs/n8n/content-engine-render-preview.json` |
 | Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 | Content Engine · Media Server | `OB4FHohps9OJxdh5` | **yes** | `docs/n8n/content-engine-media-server.json` |
 | Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 1 Dec) |

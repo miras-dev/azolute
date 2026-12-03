@@ -20,7 +20,13 @@
           ]
         }
       },
-      "webhookId": "ce920caf-d54a-4ae1-abce-e37d0d1581fd"
+      "webhookId": "ce920caf-d54a-4ae1-abce-e37d0d1581fd",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "1NIWuRyiYJEYoLvs",
+          "name": "WhatsApp OAuth account"
+        }
+      }
     },
     {
       "id": "c3e3eff0-87f2-4075-b5e8-eb46891f9f13",
@@ -465,16 +471,22 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "=https://graph.facebook.com/{{ $('Load Hub Settings').first().json.graph_version || 'v23.0' }}/{{ $('Build Decision').item.json.phone_number_id }}/messages",
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "whatsAppApi",
+        "url": "=https://graph.facebook.com/{{ $('Load Hub Settings').first().json.graph_version || 'v27.0' }}/{{ $('Build Decision').item.json.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('Build Decision').item.json.from, type: 'text', text: { body: $('Ask The Café').item.json.ownerText }, biz_opaque_callback_data: 'hub' }) }}",
-        "options": {}
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "b1b2f72e-be50-4a4a-adff-0f289a234992",
@@ -1330,15 +1342,21 @@
         -160
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
+        "authentication": "genericCredentialType",
         "contentType": "json",
         "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('Build Decision').item.json.from, type: 'text', text: { body: $('Café Refusal').item.json.ownerText }, biz_opaque_callback_data: 'hub' }) }}",
         "method": "POST",
-        "nodeCredentialType": "whatsAppApi",
         "options": {},
         "sendBody": true,
         "specifyBody": "json",
-        "url": "=https://graph.facebook.com/{{ $('Load Hub Settings').first().json.graph_version || 'v23.0' }}/{{ $('Build Decision').item.json.phone_number_id }}/messages"
+        "url": "=https://graph.facebook.com/{{ $('Load Hub Settings').first().json.graph_version || 'v27.0' }}/{{ $('Build Decision').item.json.phone_number_id }}/messages",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
       }
     },
     {
