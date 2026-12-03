@@ -1,6 +1,13 @@
 # Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. On 3 Dec 2026 Meta's new MCP servers were
+Read this first in any new chat. **Late on 3 Dec 2026 Azolute's Instagram
+changed direction:** free-knowledge posts about AI tools (Claude skills
+first), a hook on every post, story and reel, alerts for big news, and a plan
+for Canva layouts with Gemini pictures and per-client style guides:
+`docs/changes/2026-12-03-content-engine-quality-and-free-knowledge.md` and the
+draft plan `docs/superpowers/specs/2026-12-03-content-engine-quality-design.md`
+(waiting for Miras's approval). Azolute's settings and Plan Post's writing
+rules were switched live that night. On 3 Dec 2026 Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
@@ -252,10 +259,13 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
 
 **Build (Claude), December 2026** (the full list: `docs/december-2026.md`)
 
-1. Run the Content Engine test once Miras's setup is in; keep
-   `docs/content-engine-test-log.md`. Posts now show Azolute's skills, sell
-   nothing and end with "DM us for more info" and "follow the page"
-   (Miras, 1 Dec; `content_settings.call_to_action`).
+1. Run the Content Engine test; keep `docs/content-engine-test-log.md`.
+   Since 3 Dec night, Azolute's posts give free knowledge about AI tools
+   (Claude skills first), open with a strong hook, sell nothing and end with
+   "save and follow" (Miras, 3 Dec). Next, once Miras approves the plan
+   (`docs/superpowers/specs/2026-12-03-content-engine-quality-design.md`):
+   the Canva test before 29 Dec, the trend radar with big-news alerts, the
+   research skill, Canva templates.
 2. Stories: a story version of every approved post
    (`docs/superpowers/specs/2026-12-01-content-engine-stories-design.md`,
    plan in `docs/superpowers/plans/2026-12-01-content-engine-stories.md`);

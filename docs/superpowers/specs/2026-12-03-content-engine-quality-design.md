@@ -1,6 +1,6 @@
 # Content Engine quality: style guides from real accounts, Canva templates, Gemini pictures
 
-Date: 3 December 2026. Status: draft for Miras's approval.
+Date: 3 December 2026. Status: draft for Miras's approval. Azolute's direction changed the same day (see "Azolute's own account: free knowledge").
 
 ## Why
 
@@ -266,14 +266,17 @@ over after its test, so the approval flow that runs today is never broken
 mid-build (Claude's call).
 
 1. The Canva test (before 29 Dec).
-2. The research skill, then its first run on Azolute (needs Miras's
+2. The trend radar (Part 5) with the big-news previews, writing into
+   today's Plan Post, so Azolute's posts get real facts before the redesign.
+3. The research skill, then its first run on Azolute (reference accounts:
+   AI and tech education creators) (needs Miras's
    screenshots or browser) → Azolute's style guide.
-3. Azolute's Canva templates.
-4. Plan Post: post types, style guide, check pass.
-5. Render & Preview through Canva with the fallback; Owner Replies carousels.
-6. A 3–4 day run on Azolute's Instagram, logged in
+4. Azolute's Canva templates.
+5. Plan Post: post types, style guide, check pass.
+6. Render & Preview through Canva with the fallback; Owner Replies carousels.
+7. A 3–4 day run on Azolute's Instagram, logged in
    `docs/content-engine-test-log.md`.
-7. The first client's onboarding with the skill.
+8. The first client's onboarding with the skill.
 
 ## How we'll know it worked
 
@@ -282,14 +285,74 @@ mid-build (Claude's call).
 - Miras approves most posts without Edit, and doesn't call them AI-written.
 - Over two weeks no two posts in a row share a post type or layout.
 
+## Azolute's own account: free knowledge (Miras, 3 Dec, later the same day)
+
+Azolute's posts stop inviting customers. The goal is **followers and reach**
+by giving useful knowledge away for free; customers follow from seeing what
+we know. The reader is anyone curious about AI tools, not only business
+owners; English.
+
+- **Topics:** what is trending in AI and software that ordinary people can
+  use. First: Claude skills (the most popular ones, why people use them, how
+  to get the best out of them), then tech and software news explained simply.
+  Be **earlier** than other creators.
+- **Look:** Azolute's palette on everything, so the account is recognisable.
+- **Hooks everywhere:** every post, carousel cover, story and (once unpaused)
+  reel opens with a hook that makes people read or watch the whole thing,
+  and the content pays it off.
+
+**Done the same evening (interim, before the rebuild):** Azolute's
+`content_settings` row moved to free-knowledge themes, audience, voice,
+hashtags and a "save and follow" ending; Plan Post's writing rules now put
+the hook first (shapes to rotate, specific, paid off, a second line that
+keeps people reading), teach one thing, ban hype and AI filler, and forbid
+counts, dates or features that weren't given; Owner Replies' Edit and photo
+prompts keep the same hook rules. Published, so the 10:00 run on 4 Dec uses
+them. Daily posting continues during the rebuild (answers the earlier
+question 3).
+
+### Part 5: the trend radar (Azolute)
+
+Without fresh facts, Claude can only write evergreen tips from what it
+already knows, and must not claim anything is new or popular. The radar
+supplies the facts.
+
+- **Sources (public, no scraping):** GitHub's search API (repositories with
+  skills, by stars, and which gained the most stars in the last days),
+  the skills.sh chart (install counts), Anthropic's news and release notes,
+  other AI companies' blogs and changelogs (RSS), Hacker News (Algolia API).
+- **Each run:** fetch, drop what was already covered (`content_posts` and a
+  new `radar_items` table), score each new item for size (stars gained per
+  day, points on Hacker News, an official launch) and fit for a
+  non-developer reader.
+- **Daily post:** Plan Post gets the best fresh items as a facts block.
+  Claude writes only from those facts, and the check pass compares every
+  number and claim in the draft with them.
+- **Big news, any time of day (Miras, 3 Dec: "message me whenever something
+  big appears"):** the radar runs several times a day (every 2–3 hours,
+  08:00–22:00 Berlin; Claude's call). When an item passes a "big" threshold,
+  it drafts a post at once and sends the usual WhatsApp preview, marked as
+  breaking news, so Miras can approve it within the hour. At most two extra
+  posts a day, so the account doesn't flood (Claude's call).
+- **Safety:** a skill or tool is only recommended if it comes from a
+  well-known source or is widely used; posts that recommend installing one
+  carry a short safety tip. Posts must not look like they come from
+  Anthropic or another company: our palette, no third-party logos.
+
+### Hooks in the check pass
+
+The check pass (Part 3) grades the hook first: is it specific, does it name
+the tool, task or result, would the reader need the rest, does the post pay
+it off, is it a different hook shape from the last three posts? A draft
+whose hook fails is rewritten before anything else. Carousel covers, story
+lines and reel openings are graded the same way.
+
 ## Open for Miras
 
-1. **Azolute's reader:** independent cafés, restaurants and bars in Berlin
-   (the 2027 plan), or small businesses broadly? And the language: German,
-   English or both? This sets Azolute's topic bank and reference accounts.
-2. **Clients' pictures:** do clients send their own photos regularly (their
+1. **Clients' pictures:** do clients send their own photos regularly (their
    food, room, team), with the engine adding the headline, or does the engine
-   make every picture? This sets how many post types use the photo template.
+   make every picture? Until answered, an owner's photo becomes a post when
+   it is sent, as today, and no photo library is built.
 
 ## Left to the builder
 
