@@ -1,3 +1,7 @@
 # Local working folders (research notes and draft reports), not part of the site.
 research_notes/
 reports/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
