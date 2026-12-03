@@ -204,8 +204,8 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
   Instagram tools; the system user token and the n8n credentials stay
   Miras's steps.
 - **If a chat has these tools** (names start `whatsapp_biz_` or `devtools_`):
-  they reach every business Miras administers, including the live number
-  that sends the café's bookings. Read freely; ask Miras before any write
+  they reach every business Miras administers, including the live Azolute
+  number that messages the café. Read freely; ask Miras before any write
   (send, create, delete, webhook change) and prefer the test account. Then
   record in that change log what worked.
 - **If it doesn't:** Miras adds the two addresses at

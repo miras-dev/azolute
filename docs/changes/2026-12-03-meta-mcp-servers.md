@@ -74,7 +74,7 @@ Meta Social Technologies (tool names start `devtools_`):
 - Both useful servers are in beta and rolling out per account. If the account
   isn't included, sign-in answers "It looks like this app isn't available".
 - Signing in gives access to **every business Miras administers**, including
-  the live number that sends the café's booking messages. The tools can send
+  the live Azolute number that messages the café. The tools can send
   messages and delete templates. Ask before any write on a live account, and
   prefer the test account.
 - The WhatsApp server needs: admin of the business, a WhatsApp-enabled app
