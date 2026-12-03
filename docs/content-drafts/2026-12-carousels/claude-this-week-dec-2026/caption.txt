@@ -1,0 +1,11 @@
+Do you use Claude Design or Sonnet 4.6? Two deadlines land this month: December 8 and December 14.
+
+Claude Design: open each project you own and choose Move to Claude, or download it as a ZIP. Move to Claude is reaching paid plans in stages, so if you don't see it yet, take the ZIP. Chats and comments don't come along either way, so copy anything you need from them first.
+
+Sonnet 4.6: from December 8 it leaves the model menu in chat and Cowork on Free, Pro, Max and Ultra. Old chats move to Sonnet 5.5 or your default model as you continue them. Claude Code, Team, Enterprise and the API aren't affected.
+
+Apple Watch: if Claude doesn't appear on your watch, install it from the Watch app on your iPhone. On Enterprise plans it stays off until an owner turns it on.
+
+Save this and follow for more practical AI tips
+
+#Azolute #AITools #ClaudeAI #AITips #TechNews #AppleWatch #ClaudeDesign

@@ -1,0 +1,13 @@
+1.2 million installs: the most-installed skill in Anthropic's official repo is for design, not documents.
+
+Skills are folders of instructions that Claude loads only when a task matches. You don't have to call them by name: describe the job and Claude picks the right one, or type / in the message box to choose one yourself.
+
+Where to find them: in the Claude app, open Customize > Skills. The PowerPoint, Word, Excel and PDF skills come built in once "Code execution and file creation" is on in Settings > Capabilities. Anything that isn't in your list, like frontend-design, is in Anthropic's public GitHub repo (anthropics/skills) and can be uploaded as a ZIP.
+
+Install counts are from skills.sh, the open skills directory, checked on 3 December 2026.
+
+Safety: skills can run code. Read a skill's SKILL.md before you turn it on, and add skills only from sources you trust.
+
+Save this and follow for more practical AI tips
+
+#Azolute #AITools #ClaudeAI #AITips #ClaudeSkills #AgentSkills #Productivity

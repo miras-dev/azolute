@@ -1,0 +1,13 @@
+Most people paste the same long prompt into Claude every week. Save it once as a skill instead.
+
+What makes a skill load at the right moment is its description: one line that says what it does and when to use it. Until a task matches, that line is all Claude sees, so make it specific ("client recap emails after a meeting", not "emails").
+
+Good first skills: a report format you keep correcting, a checklist you run before sending something, the way you reply to customers.
+
+Not everything needs a skill. Rules for every chat belong in your profile preferences or project instructions, and a one-off task only needs a clear message.
+
+On a Mac with Cowork? You can also record your screen while you do the task, and Claude proposes the skill from the recording (Pro, Max, Ultra and Team plans).
+
+Save this and follow for more practical AI tips
+
+#Azolute #AITools #ClaudeAI #AITips #ClaudeSkills #PromptTips #Workflow
