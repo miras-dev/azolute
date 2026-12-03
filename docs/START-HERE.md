@@ -1,6 +1,18 @@
 # Start here: where Azolute stands (3 December 2026)
 
-Read this first in any new chat. On 3 Dec 2026 Meta's new MCP servers were
+Read this first in any new chat. **Latest (3 Dec 2026, evening):** the
+Content Engine is wired to Meta's test number. Credentials are in, the nodes
+were rewired to Miras's Header Auth credentials, and `content_review` is
+approved on the test account. Render & Preview, Owner Replies and the
+WhatsApp Hub are **published**; Plan Post is still off. The first draft
+stopped at the picture because the Gemini key's project has no billing
+(free tier, quota 0). Once Miras turns billing on, run the first post:
+`docs/changes/2026-12-03-content-engine-wired.md`. **Earlier on 3 Dec:** Miras set up the
+Meta side (Page, `@azolute.ai`, the "Azolute WA" app, a system user token in
+n8n as "Header Auth account"); Claude checked it read-only from n8n and found
+the live WhatsApp account **billed in USD through Twilio's line of credit**.
+Rupee plan, Twilio ticket and what's still missing for the Content Engine:
+`docs/changes/2026-12-03-meta-token-check-and-inr.md`. Earlier on 3 Dec Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
 merged (page kept off the live site) and the website chat stopped calling
@@ -154,14 +166,14 @@ State checked live on 24 Nov 2026:
 
 | Workflow | Id | Active | Git export |
 |---|---|---|---|
-| WhatsApp Hub | `IorCSvwB305dpU5g` | no (built, tested) | `docs/n8n/whatsapp-hub.json` (24 Nov) |
+| WhatsApp Hub | `IorCSvwB305dpU5g` | **yes since 3 Dec** (test number only; the live number's webhooks still go to Twilio) | `docs/n8n/whatsapp-hub.json` (3 Dec) |
 | WhatsApp Hub · Inbox API | `BuatfauT1gooTQ9q` | no (built, tested) | `docs/n8n/whatsapp-hub-inbox-api.json` (24 Nov) |
 | WhatsApp Hub · Alerts | `M8FOdndi0Jfx2Qv6` | **yes** (only acts on failures) | `docs/n8n/whatsapp-hub-alerts.json` (24 Nov) |
-| Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | no; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (matches the latest version) |
+| Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | **yes since 3 Dec**; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (3 Dec) |
 | Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri; call to action per client since 1 Dec) | `docs/n8n/content-engine-plan-post.json` (1 Dec) |
 | Content Engine · Story Picture | `s7xDECpwJp1SUwaH` | no (sub-workflow, built and tested 1 Dec; not called yet) | `docs/n8n/content-engine-story-picture.json` |
 | Content Engine · Admin (manual only) | `dzGhNoPcVXjO4KAI` | no, **never publish** (Claude's row-edit helper) | `docs/n8n/content-engine-admin.json` |
-| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | no (sub-workflow; image model `gemini-3.1-flash-lite-image` since 24 Nov) | `docs/n8n/content-engine-render-preview.json` |
+| Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | **yes since 3 Dec** (sub-workflow; image model `gemini-3.1-flash-lite-image`) | `docs/n8n/content-engine-render-preview.json` |
 | Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |
 | Content Engine · Media Server | `OB4FHohps9OJxdh5` | **yes** | `docs/n8n/content-engine-media-server.json` |
 | Azolute Site Chat | `BNbSX6whgbJNrmA7` | **yes** | `docs/n8n/azolute-site-chat.json` (matches live, 1 Dec) |
@@ -240,14 +252,21 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
 
 **Miras, December 2026** (step by step, with links: `docs/your-steps.md`)
 
-1. Content Engine test setup (Gemini key, Meta app with its test number,
-   `content_review` template, token, Instagram id, four n8n credentials); then
+1. Content Engine test setup. Done 3 Dec: Page, Instagram (id read), the
+   app, the token. Still to do: Gemini key; the test number's two ids; the
+   four **named** n8n credentials (only a generic "Header Auth account"
+   exists; add `business_management` to the token if it's made again);
+   `content_review` on the **test** account (the live one has a Marketing
+   copy made through Twilio); then
    3–4 days of daily posts and a decision on reels and clients. Optional
    shortcut before step 0.4: connect Meta's two MCP servers so Claude makes
    the template and reads the ids (see "Meta's MCP servers" above).
-2. Check the Azolute WhatsApp account's Meta billing currency before
-   31 December (Meta reportedly stops Indian numbers not billed in INR from
-   1 Jan 2027).
+2. **Rupee billing, hard deadline 31 Dec.** Checked 3 Dec: USD, on
+   Twilio's line of credit. Meta's page confirms the rule (Sold-To India →
+   INR by 31 Dec). By 5 Dec: read the Sold-To in Billing Hub and send the
+   Twilio ticket; decide by 12 Dec; if Twilio can't confirm, cutover then
+   Meta's currency migration by 23 Dec
+   (`docs/changes/2026-12-03-meta-token-check-and-inr.md`).
 3. The WhatsApp cutover (`docs/whatsapp-cutover-runbook.md`); the test setup
    above already covers most of Part A.
 4. Decide who owns the café's WhatsApp sending before the café's paid plan

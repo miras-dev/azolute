@@ -198,6 +198,13 @@ touched.
 
 ## 1. Rupee billing for the Azolute WhatsApp number: before 31 December
 
+> **Checked 3 Dec 2026:** the account is in **USD**, paid through **Twilio's
+> line of credit** (the "Billed by Twilio" row below). Meta's own page now
+> confirms the rule: accounts whose Billing Hub **Sold-To country is India**
+> must be in INR by 31 Dec. Next steps with dates, and the text for Twilio:
+> `docs/changes/2026-12-03-meta-token-check-and-inr.md` and the pending list.
+> Don't start Meta's currency migration while Twilio still bills the number.
+
 **Why:** several billing guides report that from 1 January 2027 Meta stops
 delivering messages from Indian WhatsApp Business accounts that are not billed
 in rupees (INR). The Azolute number (+91 94003 34868) is Indian, and it sends

@@ -18,7 +18,16 @@ and on rolling it out to clients.
   Server's public image link, waits 8 seconds, publishes, then fetches the
   post link and tells Miras.
 
-## Still waiting for Miras (`docs/your-steps.md`, section 0)
+## 3 Dec 2026: wired, waiting on Gemini billing
+
+Credentials in, nodes rewired to them, settings filled, `content_review`
+approved on the test account, Render & Preview, Owner Replies and the Hub
+published. First draft written at 18:56 UTC, stopped at the picture: the
+Gemini key's project is on the free tier (quota 0 for the image model).
+Detail: `docs/changes/2026-12-03-content-engine-wired.md`. Plan Post is
+switched on after the first post reaches Instagram.
+
+## Still waiting for Miras (`docs/your-steps.md`, section 0) (as of 1 Dec; see above)
 
 The four n8n credentials (`Gemini (Content Engine)`, `WhatsApp API (Hub)`,
 `WhatsApp App (Hub)`, `Instagram (Content Engine)`), the three ids, and the

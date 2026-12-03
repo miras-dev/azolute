@@ -176,7 +176,13 @@
         }
       },
       "executeOnce": true,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uXLyphK0ZJtds94W",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
     },
     {
       "id": "fd1676b3-3e63-4922-bed3-ec3390890d07",
@@ -427,86 +433,32 @@
       }
     },
     {
-      "id": "cebc6b65-4d1e-45e0-909f-af96b4ab3900",
+      "id": "39da8967-59bd-4247-bced-35a327d96680",
       "name": "Send Preview To Owner",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         2440,
         300
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "sendTemplate",
-        "phoneNumberId": "={{ $('Get Settings').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Settings').first().json.owner_whatsapp }}",
-        "template": "={{ $('Get Settings').first().json.wa_template_name }}|{{ $('Get Settings').first().json.wa_template_lang }}",
-        "components": {
-          "component": [
-            {
-              "type": "header",
-              "headerParameters": {
-                "parameter": [
-                  {
-                    "type": "image",
-                    "imageLink": "={{ $json.media_url }}"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "body",
-              "bodyParameters": {
-                "parameter": [
-                  {
-                    "type": "text",
-                    "text": "={{ String($json.topic || 'New post').replace(/\\s+/g, ' ').trim().slice(0, 60) }}"
-                  },
-                  {
-                    "type": "text",
-                    "text": "={{ (() => { const c = String($json.caption || '').replace(/\\s*\\n+\\s*/g, ' / ').replace(/\\s{2,}/g, ' ').trim(); return c.length > 850 ? c.slice(0, 850) + '…' : c; })() }}"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "button",
-              "sub_type": "quick_reply",
-              "index": 0,
-              "buttonParameters": {
-                "parameter": {
-                  "type": "payload",
-                  "payload": "=approve:{{ $json.post_id }}"
-                }
-              }
-            },
-            {
-              "type": "button",
-              "sub_type": "quick_reply",
-              "index": 1,
-              "buttonParameters": {
-                "parameter": {
-                  "type": "payload",
-                  "payload": "=edit:{{ $json.post_id }}"
-                }
-              }
-            },
-            {
-              "type": "button",
-              "sub_type": "quick_reply",
-              "index": 2,
-              "buttonParameters": {
-                "parameter": {
-                  "type": "payload",
-                  "payload": "=skip:{{ $json.post_id }}"
-                }
-              }
-            }
-          ]
-        }
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Settings').first().json.graph_version || 'v27.0' }}/{{ $('Get Settings').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Settings').first().json.owner_whatsapp), type: 'template', template: { name: $('Get Settings').first().json.wa_template_name, language: { code: $('Get Settings').first().json.wa_template_lang }, components: [ { type: 'header', parameters: [ { type: 'image', image: { link: $json.media_url } } ] }, { type: 'body', parameters: [ { type: 'text', text: String($json.topic || 'New post').replace(/\\s+/g, ' ').trim().slice(0, 60) }, { type: 'text', text: (() => { const c = String($json.caption || '').replace(/\\s*\\n+\\s*/g, ' / ').replace(/\\s{2,}/g, ' ').trim(); return c.length > 850 ? c.slice(0, 850) + '…' : c; })() } ] }, { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [ { type: 'payload', payload: 'approve:' + $json.post_id } ] }, { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [ { type: 'payload', payload: 'edit:' + $json.post_id } ] }, { type: 'button', sub_type: 'quick_reply', index: '2', parameters: [ { type: 'payload', payload: 'skip:' + $json.post_id } ] } ] } }) }}",
+        "options": {}
       },
       "onError": "continueErrorOutput",
-      "webhookId": "629d2706-897b-404b-8916-594bbb379fd1"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "75b4bd83-e3cf-4082-abf1-874ed95af93f",

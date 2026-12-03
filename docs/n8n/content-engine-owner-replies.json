@@ -434,39 +434,31 @@
     {
       "id": "286df6d7-3da6-43ea-8c52-d91ec8283974",
       "name": "Create Instagram Container",
-      "type": "n8n-nodes-base.facebookGraphApi",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         2020,
         40
       ],
       "parameters": {
-        "hostUrl": "graph.facebook.com",
-        "httpRequestMethod": "POST",
-        "graphApiVersion": "={{ $('Get Client').first().json.graph_version || 'v25.0' }}",
-        "node": "={{ $('Get Client').first().json.ig_user_id }}",
-        "edge": "media",
-        "options": {
-          "queryParameters": {
-            "parameter": [
-              {
-                "name": "image_url",
-                "value": "={{ $('Get Post To Publish').first().json.media_url }}"
-              },
-              {
-                "name": "caption",
-                "value": "={{ $('Get Post To Publish').first().json.caption }}"
-              },
-              {
-                "name": "alt_text",
-                "value": "={{ ($('Get Post To Publish').first().json.alt_text || '').slice(0, 1000) }}"
-              }
-            ]
-          }
-        }
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ image_url: $('Get Post To Publish').first().json.media_url, caption: $('Get Post To Publish').first().json.caption, alt_text: ($('Get Post To Publish').first().json.alt_text || '').slice(0, 1000) }) }}"
       },
       "executeOnce": true,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
     },
     {
       "id": "39bba167-7cc5-44ae-a4ad-8f31d95ba2c9",
@@ -487,61 +479,59 @@
     {
       "id": "40eb69a3-0626-4063-9f2d-23ac602f4630",
       "name": "Publish On Instagram",
-      "type": "n8n-nodes-base.facebookGraphApi",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         2460,
         40
       ],
       "parameters": {
-        "hostUrl": "graph.facebook.com",
-        "httpRequestMethod": "POST",
-        "graphApiVersion": "={{ $('Get Client').first().json.graph_version || 'v25.0' }}",
-        "node": "={{ $('Get Client').first().json.ig_user_id }}",
-        "edge": "media_publish",
-        "options": {
-          "queryParameters": {
-            "parameter": [
-              {
-                "name": "creation_id",
-                "value": "={{ $('Create Instagram Container').first().json.id }}"
-              }
-            ]
-          }
-        }
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.ig_user_id }}/media_publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ creation_id: $('Create Instagram Container').first().json.id }) }}"
       },
       "executeOnce": true,
+      "onError": "continueErrorOutput",
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
-      "onError": "continueErrorOutput"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
     },
     {
       "id": "b9d059d4-05a2-4f64-8f09-8eb96497863a",
       "name": "Get Post Link",
-      "type": "n8n-nodes-base.facebookGraphApi",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         2680,
         40
       ],
       "parameters": {
-        "hostUrl": "graph.facebook.com",
-        "httpRequestMethod": "GET",
-        "graphApiVersion": "={{ $('Get Client').first().json.graph_version || 'v25.0' }}",
-        "node": "={{ $('Publish On Instagram').first().json.id }}",
-        "options": {
-          "fields": {
-            "field": [
-              {
-                "name": "permalink"
-              }
-            ]
-          }
-        }
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Publish On Instagram').first().json.id }}?fields=permalink",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
       },
       "executeOnce": true,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KntllNiiNdmBg38E",
+          "name": "Instagram (Content Engine)"
+        }
+      }
     },
     {
       "id": "044f902d-37ae-41df-a54b-856bc3a3e103",
@@ -665,22 +655,30 @@
     {
       "id": "9bf3e6a4-3f4f-4ad0-8d21-c03031cbcf47",
       "name": "Tell Owner: Published",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         3340,
         40
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "messageType": "text",
-        "phoneNumberId": "={{ $('Get Client').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Client').first().json.owner_whatsapp }}",
-        "textBody": "=Published on Instagram ✅\n{{ $('Get Post Link').first().json.permalink || '' }}"
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'Published on Instagram ✅\\n' + ($('Get Post Link').first().json.permalink || '') } }) }}"
       },
       "executeOnce": true,
-      "webhookId": "11babec6-4954-4de8-a0d6-c5ef5628937c"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "0f2853c8-c63a-495d-93e1-77a1aee83d5d",
@@ -743,21 +741,29 @@
     {
       "id": "c093c226-1371-4379-8415-43bede0399f5",
       "name": "Tell Owner: Already Handled",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         1800,
         260
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "messageType": "text",
-        "phoneNumberId": "={{ $('Get Client').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Client').first().json.owner_whatsapp }}",
-        "textBody": "=That post is already {{ String($('Get Post To Publish').first().json.status || 'handled').replace('_', ' ') }}, so I left it as it is."
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: 'That post is already ' + String($('Get Post To Publish').first().json.status || 'handled').replace('_', ' ') + ', so I left it as it is.' } }) }}"
       },
-      "webhookId": "7224a4be-a8e0-4bf1-b5f2-d26acf86ce20"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "c8c3a932-8b9b-431c-a875-10291c52b85b",
@@ -814,22 +820,30 @@
     {
       "id": "b344a5d7-4ded-4a66-bdd2-26208ff22bb0",
       "name": "Ask What To Change",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         1580,
         420
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "messageType": "text",
-        "phoneNumberId": "={{ $('Get Client').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Client').first().json.owner_whatsapp }}",
-        "textBody": "What should change? Reply in your own words, for example:\n• shorter, and mention clinics\n• friendlier first line\n• new picture: a calendar filling up\n\nI'll send a fresh preview."
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"What should change? Reply in your own words, for example:\\n\\u2022 shorter, and mention clinics\\n\\u2022 friendlier first line\\n\\u2022 new picture: a calendar filling up\\n\\nI'll send a fresh preview.\" } }) }}"
       },
       "executeOnce": true,
-      "webhookId": "961dd68a-ae74-4529-9afc-ea010afdf3c1"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "e1aa3e5c-2846-4af5-a941-e427fc285b92",
@@ -918,22 +932,30 @@
     {
       "id": "ba9a3d28-0a3a-4452-9d64-20495bd082f5",
       "name": "Tell Owner: Skipped",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         1800,
         600
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "messageType": "text",
-        "phoneNumberId": "={{ $('Get Client').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Client').first().json.owner_whatsapp }}",
-        "textBody": "Skipped. Nothing was posted. The next draft arrives on the usual schedule."
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"Skipped. Nothing was posted. The next draft arrives on the usual schedule.\" } }) }}"
       },
       "executeOnce": true,
-      "webhookId": "be5ce81a-a97d-4cb8-83cf-873a195e5a3f"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "7d8304c9-777d-4aa1-9a99-c3a0b1f43da0",
@@ -1223,37 +1245,52 @@
     {
       "id": "56cfef01-8f23-4e02-a0af-8b71d8953717",
       "name": "Tell Owner: How It Works",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         1800,
         1180
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "messageType": "text",
-        "phoneNumberId": "={{ $('Get Client').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Client').first().json.owner_whatsapp }}",
-        "textBody": "This number runs your social posts.\n\n• Drafts arrive Mon, Wed and Fri with Approve / Edit / Skip.\n• To post your own picture, send the photo here with a short note as its caption (what it shows, anything to mention).\n• To change a draft, tap Edit first, then type what to change."
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"This number runs your social posts.\\n\\n\\u2022 Drafts arrive on a set schedule with Approve / Edit / Skip.\\n\\u2022 To post your own picture, send the photo here with a short note as its caption (what it shows, anything to mention).\\n\\u2022 To change a draft, tap Edit first, then type what to change.\" } }) }}"
       },
-      "webhookId": "5f31ff53-f663-4c11-af48-2253f4f25036"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "d7ae9211-23ea-475c-9e48-6f2bca4232af",
       "name": "Get Photo Link",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         1360,
         1400
       ],
       "parameters": {
-        "resource": "media",
-        "operation": "mediaUrlGet",
-        "mediaGetId": "={{ $('Work Out Action').first().json.image_id }}"
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Work Out Action').first().json.image_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
       },
-      "webhookId": "17210566-b5e5-4d9a-8bd1-851e848b29d2"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "b2b7a7cd-358b-47fc-808a-ccecba40dffd",
@@ -1267,8 +1304,8 @@
       "parameters": {
         "method": "GET",
         "url": "={{ $json.url }}",
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "whatsAppApi",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "options": {
           "response": {
             "response": {
@@ -1276,6 +1313,12 @@
               "outputPropertyName": "data"
             }
           }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
         }
       }
     },
@@ -1709,22 +1752,30 @@
     {
       "id": "5d12e265-ac64-45ae-9e4c-0f85432af544",
       "name": "Tell Owner: Publish Failed",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         2900,
         260
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "messageType": "text",
-        "phoneNumberId": "={{ $('Get Client').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Client').first().json.owner_whatsapp }}",
-        "textBody": "=Instagram didn't accept this post, so nothing went out.\nReason: {{ String($('Mark Publish Failed').first().json.error || 'unknown').slice(0, 300) }}\n\nTap Approve on the preview again to retry."
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Get Client').first().json.graph_version || 'v27.0' }}/{{ $('Get Client').first().json.wa_phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: String($('Get Client').first().json.owner_whatsapp), type: 'text', text: { body: \"Instagram didn't accept this post, so nothing went out.\\nReason: \" + String($('Mark Publish Failed').first().json.error || 'unknown').slice(0, 300) + '\\n\\nTap Approve on the preview again to retry.' } }) }}"
       },
       "executeOnce": true,
-      "webhookId": "4af9b33e-6f6c-4ef2-9ee0-32cd673495e7"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
     },
     {
       "id": "2d19ed8b-1ec2-4bd5-afa1-ad83555a7287",

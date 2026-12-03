@@ -30,7 +30,7 @@ India and Gulf price cards. What we sell and the prices don't change. Germany
 
 | # | Item | Owner | By | Status |
 |---|---|---|---|---|
-| 1 | Check the billing currency of the Meta account behind the Azolute number (+91). Meta stops delivering messages from Indian accounts not billed in INR from 1 Jan 2027. If it isn't INR, switch it. | M | 31 Dec | to do |
+| 1 | Check the billing currency of the Meta account behind the Azolute number (+91). Meta stops delivering messages from Indian accounts not billed in INR from 1 Jan 2027. If it isn't INR, switch it. | M | 31 Dec | **checked 3 Dec: USD, paid on Twilio's line of credit.** Plan with dates: `docs/changes/2026-12-03-meta-token-check-and-inr.md` (Sold-To check and Twilio ticket by 5 Dec, decide by 12 Dec, cutover then INR migration by 23 Dec) |
 | 2 | Founding-client agreement (€149/month for 12 months, no setup fee, for a case study, a Google review and three introductions), so the first euro invoice goes out on 1 Feb | M+C | 29 Jan | **drafted 1 Dec**: service agreement, founding addendum and direct-debit mandate in `docs/legal/` (summary `vertrag-summary-en.md`); Miras fills the blanks, then the lawyer, then both sign **On hold (1 Dec):** the café hasn't paid the advance and nothing but the owner alert runs there; no work for the café until it pays. |
 | 3 | Decide who owns the café's WhatsApp sending: the café's own number and Meta account (the research's advice) or the Azolute number (today) | M | before the café's paid plan | to do |
 

@@ -74,6 +74,11 @@ template send, the Instagram publish, and the photo-to-post path
 
 ## Go-live checklist
 
+> **3 Dec 2026:** items 2–5 are done for the test number, with Header Auth
+> credentials instead of the node-specific ones (the nodes are now HTTP
+> Requests). Item 1 waits on Gemini billing; item 6 is done except Plan Post.
+> See `docs/changes/2026-12-03-content-engine-wired.md`.
+
 1. **Gemini.** Create an API key in Google AI Studio. In n8n add a
    *Google Gemini (PaLM) API* credential, then select it on **Generate
    Image** in Render & Preview. Model: `gemini-3.1-flash-lite-image`
