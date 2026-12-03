@@ -195,6 +195,45 @@ touched.
 
 ---
 
+## 0b. Canva test: before 29 December
+
+Canva Teams ends on 29 Dec. These steps let Claude test whether n8n can fill
+Canva templates on its own (plan: `docs/superpowers/plans/2026-12-03-canva-test.md`).
+About 30 minutes. Never paste the client secret into a chat.
+
+1. **Two-step login.** Canva → Settings → Login & security → turn on two-step
+   verification. Canva's API needs it.
+2. **Create the app.** Open <https://www.canva.com/developers/integrations/connect-api>
+   → Create an integration → **Public** → name `Azolute Content Engine`.
+   Under Scopes tick exactly: `asset:read`, `asset:write`,
+   `brandtemplate:meta:read`, `brandtemplate:content:read`,
+   `design:meta:read`, `design:content:read`, `design:content:write`.
+   Copy the client ID; generate the client secret.
+3. **Add the Canva login in n8n.** n8n → Credentials → Create → *OAuth2 API*:
+   - Name: `Canva (Content Engine)`
+   - Grant Type: **PKCE**
+   - Authorization URL: `https://www.canva.com/api/oauth/authorize`
+   - Access Token URL: `https://api.canva.com/rest/v1/oauth/token`
+   - Client ID and Client Secret: from step 2
+   - Scope: `asset:read asset:write brandtemplate:meta:read brandtemplate:content:read design:meta:read design:content:read design:content:write`
+   - Authentication: **Header**
+   Copy the **OAuth Redirect URL** n8n shows.
+4. **Allow n8n in Canva.** In the integration → Authentication → Redirect
+   URLs → paste that URL → Save. Back in n8n click **Connect my account** and
+   allow. If Canva refuses because the app isn't reviewed, screenshot the
+   message and send it to Claude: that is the test's main answer.
+5. **The test post.** In Canva make a 1080×1350 design: background
+   `#07070d`, violet `#7c3aed`, a big headline at the top, a smaller line
+   under it, a picture frame filling the lower part, `azolute.one` small at
+   the bottom. Apps → **Bulk Create** → **Labels**: label the headline
+   `headline`, the small line `subline`, the picture frame `picture`. Then
+   Share → **Brand template**, and send Claude the link.
+6. **If Canva offers a Pro trial** on a second email of yours, tell Claude:
+   the test is repeated there before 29 Dec.
+
+Claude then sets the credential and template on the test workflow
+(`Content Engine · Canva Test (manual only)`), runs it and reports back.
+
 ## 1. Rupee billing for the Azolute WhatsApp number: before 31 December
 
 **Why:** several billing guides report that from 1 January 2027 Meta stops
