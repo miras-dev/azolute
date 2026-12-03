@@ -1,9 +1,13 @@
 # Start here: where Azolute stands (3 December 2026)
 
 Read this first in any new chat. **On 3 Dec 2026 (evening) the Content Engine
-published its first post** after Gemini billing reached Tier 1; Meta's
-marketing limit (131049) blocks the preview template outside the 24-hour
-window, so that's the next fix: `docs/changes/2026-12-03-content-engine-first-post.md`.
+published its first post** after Gemini billing reached Tier 1
+(`docs/changes/2026-12-03-content-engine-first-post.md`). **The same night
+stories and interactive previews went live:** inside the owner's 24-hour
+window the preview is a free interactive message (Meta's marketing limit,
+131049, only hits the template outside it), and Approve now publishes the post
+and then its story. Tested up to Miras's next Approve tap; reels stay paused:
+`docs/changes/2026-12-03-stories-and-interactive-previews.md`.
 Also on 3 Dec Meta's new MCP servers were
 checked: useful for WhatsApp setup, not connected yet (see "Meta's MCP
 servers" below). On 1 Dec 2026 the German page branch was
@@ -37,8 +41,9 @@ WhatsApp number is ready to move from Twilio to Meta's Cloud API through a new
 switched on until Miras does the runbook steps. **app.azolute.one is paused**
 until about ten clients (Miras, 24 Nov, to follow the research's build order).
 Now: the **December list** (`docs/december-2026.md`), starting with a 3–4 day
-**Content Engine test on Azolute's own Instagram** (n8n side ready; waiting for
-Miras's Meta and Gemini setup, `docs/your-steps.md` section 0), and a **German
+**Content Engine test on Azolute's own Instagram** (running since 3 Dec: first
+post live, stories and interactive previews built the same night; log in
+`docs/content-engine-test-log.md`), and a **German
 Booking Desk page** built and kept off the live site until launch in late
 January (`docs/de-launch-checklist.md`). The website
 (`ecosystem.html`) and its chat assistant were moved to the new prices on

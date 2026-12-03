@@ -176,7 +176,13 @@
         }
       },
       "executeOnce": true,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uXLyphK0ZJtds94W",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
     },
     {
       "id": "fd1676b3-3e63-4922-bed3-ec3390890d07",
@@ -375,8 +381,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2680,
-        460
+        3780,
+        520
       ],
       "parameters": {
         "resource": "row",
@@ -427,94 +433,12 @@
       }
     },
     {
-      "id": "cebc6b65-4d1e-45e0-909f-af96b4ab3900",
-      "name": "Send Preview To Owner",
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
-      "position": [
-        2440,
-        300
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "sendTemplate",
-        "phoneNumberId": "={{ $('Get Settings').first().json.wa_phone_number_id }}",
-        "recipientPhoneNumber": "={{ $('Get Settings').first().json.owner_whatsapp }}",
-        "template": "={{ $('Get Settings').first().json.wa_template_name }}|{{ $('Get Settings').first().json.wa_template_lang }}",
-        "components": {
-          "component": [
-            {
-              "type": "header",
-              "headerParameters": {
-                "parameter": [
-                  {
-                    "type": "image",
-                    "imageLink": "={{ $json.media_url }}"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "body",
-              "bodyParameters": {
-                "parameter": [
-                  {
-                    "type": "text",
-                    "text": "={{ String($json.topic || 'New post').replace(/\\s+/g, ' ').trim().slice(0, 60) }}"
-                  },
-                  {
-                    "type": "text",
-                    "text": "={{ (() => { const c = String($json.caption || '').replace(/\\s*\\n+\\s*/g, ' / ').replace(/\\s{2,}/g, ' ').trim(); return c.length > 850 ? c.slice(0, 850) + '…' : c; })() }}"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "button",
-              "sub_type": "quick_reply",
-              "index": 0,
-              "buttonParameters": {
-                "parameter": {
-                  "type": "payload",
-                  "payload": "=approve:{{ $json.post_id }}"
-                }
-              }
-            },
-            {
-              "type": "button",
-              "sub_type": "quick_reply",
-              "index": 1,
-              "buttonParameters": {
-                "parameter": {
-                  "type": "payload",
-                  "payload": "=edit:{{ $json.post_id }}"
-                }
-              }
-            },
-            {
-              "type": "button",
-              "sub_type": "quick_reply",
-              "index": 2,
-              "buttonParameters": {
-                "parameter": {
-                  "type": "payload",
-                  "payload": "=skip:{{ $json.post_id }}"
-                }
-              }
-            }
-          ]
-        }
-      },
-      "onError": "continueErrorOutput",
-      "webhookId": "629d2706-897b-404b-8916-594bbb379fd1"
-    },
-    {
       "id": "75b4bd83-e3cf-4082-abf1-874ed95af93f",
       "name": "Mark Awaiting Approval",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2680,
+        3780,
         220
       ],
       "parameters": {
@@ -575,10 +499,238 @@
         -120
       ],
       "parameters": {
-        "content": "## Content Engine · Render & Preview\nCalled by **Plan Post** and **Owner Replies** with a `post_id`.\n\n1. Loads the post and its client settings.\n2. If the post has no image yet (or an edit asked for a new one), Gemini draws it, it becomes a 1080×1080 JPEG and is stored in `content_media`, served by the Media Server.\n3. Sends the owner the `content_review` WhatsApp template: image + caption + **Approve / Edit / Skip** (button payloads carry the post id).\n\nFailures set the post to `preview_failed` with the error text.",
+        "content": "## Content Engine · Render & Preview\nCalled by **Plan Post** and **Owner Replies** with a `post_id`.\n\n1. Loads the post and its client settings.\n2. If the post has no image yet (or an edit asked for a new one), Gemini draws it, it becomes a 1080×1080 JPEG and is stored in `content_media`, served by the Media Server.\n3. **Story Picture** makes the 1080×1920 story picture every time (so the story line stays current after a caption-only edit). If it fails, `story_status` = picture_failed and the preview still goes.\n4. If the owner wrote to the number in the last 23 hours, the preview goes as a free **interactive message** (image, caption, story line, Approve / Edit / Skip). Otherwise, or if that send errors, the `content_review` template (Meta may refuse it outside the window as Marketing, error 131049).\n\nFailures set the post to `preview_failed` with the error text.",
         "color": 5,
         "width": 640,
         "height": 300
+      }
+    },
+    {
+      "id": "39da8967-59bd-4247-bced-35a327d96680",
+      "name": "Send Preview To Owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3540,
+        400
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ (() => { const p = $('Reload Post').first().json; const s = $('Get Settings').first().json; const flat = (t) => String(t || '').replace(/\\s*\\n+\\s*/g, ' / ').replace(/\\s{2,}/g, ' ').trim(); const st = flat(p.story_text); const tail = (s.stories_enabled === true && st) ? ' / Story: ' + st : ''; let c = flat(p.caption); const room = 850 - tail.length; if (c.length > room) c = c.slice(0, room) + '…'; c = c + tail; return JSON.stringify({ messaging_product: 'whatsapp', to: String(s.owner_whatsapp), type: 'template', template: { name: s.wa_template_name, language: { code: s.wa_template_lang }, components: [ { type: 'header', parameters: [ { type: 'image', image: { link: p.media_url } } ] }, { type: 'body', parameters: [ { type: 'text', text: String(p.topic || 'New post').replace(/\\s+/g, ' ').trim().slice(0, 60) }, { type: 'text', text: c } ] }, { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [ { type: 'payload', payload: 'approve:' + p.post_id } ] }, { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [ { type: 'payload', payload: 'edit:' + p.post_id } ] }, { type: 'button', sub_type: 'quick_reply', index: '2', parameters: [ { type: 'payload', payload: 'skip:' + p.post_id } ] } ] } }); })() }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Settings').first().json.graph_version || 'v27.0' }}/{{ $('Get Settings').first().json.wa_phone_number_id }}/messages"
+      },
+      "onError": "continueErrorOutput",
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
+      }
+    },
+    {
+      "id": "666940d3-aa6c-440f-90bf-d595ca573599",
+      "name": "Make Story Picture",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2440,
+        300
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "cachedResultName": "Content Engine · Story Picture",
+          "mode": "id",
+          "value": "s7xDECpwJp1SUwaH"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "post_id",
+              "id": "post_id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "post_id": "={{ $('Render Request').first().json.post_id }}"
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "76c2136b-7a8c-492f-9bdb-6e1b75720505",
+      "name": "Mark Story Picture Failed",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2660,
+        500
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "story_status",
+              "id": "story_status",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "story_status": "picture_failed"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "content_posts",
+          "mode": "list",
+          "value": "RGzZbSzf1Ho4U9Ml"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "post_id",
+              "keyValue": "={{ $('Render Request').first().json.post_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "114e3029-cd0f-497b-8d7e-0eb58d9d56e8",
+      "name": "Find Owner's Last Message",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2880,
+        300
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "wa_messages",
+          "mode": "list",
+          "value": "Cql2asOYThN8DQAY"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "direction",
+              "keyValue": "in"
+            },
+            {
+              "condition": "eq",
+              "keyName": "contact",
+              "keyValue": "={{ String($('Get Settings').first().json.owner_whatsapp || '').replace(/\\D/g, '') || '__none__' }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "phone_number_id",
+              "keyValue": "={{ String($('Get Settings').first().json.wa_phone_number_id || '__none__') }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "matchType": "allConditions",
+        "operation": "get",
+        "orderBy": true,
+        "orderByColumn": "createdAt",
+        "orderByDirection": "DESC",
+        "resource": "row"
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "7545a804-a08b-4ca1-ac70-75b22dafe75e",
+      "name": "Chat Window Open?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3100,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "w1",
+              "leftValue": "={{ (() => { const t = $json.at || $json.createdAt; if (!t) return false; const ms = new Date(t).getTime(); return Number.isFinite(ms) && (Date.now() - ms) < 23 * 3600 * 1000; })() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "43e32a29-7fae-441a-9075-4df77ffa791a",
+      "name": "Send Interactive Preview",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3320,
+        200
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ (() => { const p = $('Reload Post').first().json; const s = $('Get Settings').first().json; let body = String(p.topic || 'New post').trim() + '\\n\\n' + String(p.caption || '').trim(); const st = String(p.story_text || '').trim(); if (s.stories_enabled === true && st) body += '\\n\\nStory: ' + st; if (body.length > 1024) body = body.slice(0, 1023) + '…'; return JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: String(s.owner_whatsapp), type: 'interactive', interactive: { type: 'button', header: { type: 'image', image: { link: p.media_url } }, body: { text: body }, action: { buttons: [ { type: 'reply', reply: { id: 'approve:' + p.post_id, title: 'Approve' } }, { type: 'reply', reply: { id: 'edit:' + p.post_id, title: 'Edit' } }, { type: 'reply', reply: { id: 'skip:' + p.post_id, title: 'Skip' } } ] } } }); })() }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://graph.facebook.com/{{ $('Get Settings').first().json.graph_version || 'v27.0' }}/{{ $('Get Settings').first().json.wa_phone_number_id }}/messages"
+      },
+      "onError": "continueErrorOutput",
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YhSPNNFX0TY8Nypf",
+          "name": "WhatsApp API (Hub)"
+        }
       }
     }
   ],
@@ -707,17 +859,6 @@
         ]
       ]
     },
-    "Reload Post": {
-      "main": [
-        [
-          {
-            "node": "Send Preview To Owner",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Send Preview To Owner": {
       "main": [
         [
@@ -730,6 +871,93 @@
         [
           {
             "node": "Mark Preview Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reload Post": {
+      "main": [
+        [
+          {
+            "node": "Make Story Picture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Story Picture": {
+      "main": [
+        [
+          {
+            "node": "Find Owner's Last Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Story Picture Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Story Picture Failed": {
+      "main": [
+        [
+          {
+            "node": "Find Owner's Last Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Owner's Last Message": {
+      "main": [
+        [
+          {
+            "node": "Chat Window Open?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Window Open?": {
+      "main": [
+        [
+          {
+            "node": "Send Interactive Preview",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Preview To Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Interactive Preview": {
+      "main": [
+        [
+          {
+            "node": "Mark Awaiting Approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Preview To Owner",
             "type": "main",
             "index": 0
           }

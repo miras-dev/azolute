@@ -46,6 +46,7 @@ The four n8n credentials (`Gemini (Content Engine)`, `WhatsApp API (Hub)`,
 | Day | Date | Drafted at 10:00? | Preview arrived? | Miras's tap | Published? | Notes (failures, edits, image quality) |
 |---|---|---|---|---|---|---|
 | 1 | 3 Dec (manual, 21:04 Berlin) | yes | 1st: no, Meta refused it (131049); 2nd: yes, after Miras wrote "Hi" | Approve | yes: https://www.instagram.com/p/Dgf8pSyG9cU/ | Gemini refused pictures (free tier) until the key's project showed Tier 1. Preview template refused by Meta's marketing limit outside the 24-hour window. Picture quality on brand. Plan Post published at 21:06 for the daily 10:00 run. |
+| 1b | 3 Dec (manual, 22:07 Berlin) | yes, with story line | yes, as an interactive message (delivered) | waiting | not yet | First run with stories: story picture 1080×1920 made and checked; Approve should publish the post and then the story (`azolute-20261203-34nkqw`). |
 | 2 | | | | | | |
 | 3 | | | | | | |
 | 4 | | | | | | |
