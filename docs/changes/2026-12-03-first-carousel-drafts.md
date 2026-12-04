@@ -109,3 +109,7 @@ What the API can't do, and what that changed:
 - **No music.** The reels went up with their silent audio track. Instagram's
   library music can only be added in the app, before posting.
 - Stories disappear after 24 hours (about 00:10–00:23 UTC on 5 Dec).
+- The three reels went live at 00:09 without sound. Miras chose to delete
+  them and post them again from the Instagram app with library music.
+  Instagram's API can't delete posts, so he deletes them in the app; the
+  reposts use the same `reel.mp4`, `cover.jpg` and `caption.txt`.
