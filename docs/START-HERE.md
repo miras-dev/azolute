@@ -12,6 +12,11 @@ Details and how to run it:
 `docs/changes/2026-12-04-claude-designed-posts-and-plan-post-paused.md`. First one
 sent 4 Dec 06:49 UTC: "Prompt, project or skill" (`azolute-20261204-60y3ee`).
 
+**Also 4 Dec: lighter chat setup.** The Azolute cloud environment now installs
+only the `claude-api` and `ui-ux-pro-max` plugins (claude-mem, superpowers and
+four skill bundles dropped), and unrelated connectors were turned off, so new
+chats start with less context used: `docs/changes/2026-12-04-lighter-chat-setup.md`.
+
 **3 Dec 2026, night: three Instagram
 carousel drafts** for `@azolute.ai` (Claude skills, skill-creator step by
 step, this week in Claude), each with a 5-frame story and a ~30 s reel version, in
