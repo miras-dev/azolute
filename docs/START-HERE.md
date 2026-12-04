@@ -1,13 +1,22 @@
 # Start here: where Azolute stands (4 December 2026)
 
-Read this first in any new chat. **Newest (4 Dec 2026, morning): Plan Post is paused, and Azolute's posts are
+Read this first in any new chat. **Newest (4 Dec 2026, late morning): reels can
+now go out with music from the API.** `@azolute.ai` was reconnected to Zernio
+through Facebook Login, which opens Instagram's licensed music catalog
+(trending tracks included). The "Prompt, project or skill" reel went live with
+"Happy Days" at 08:38 UTC: https://www.instagram.com/reel/DghStr8nDYL/. How to do
+it again, and what still can't be done (drafts in the Instagram app, story
+stickers): `docs/changes/2026-12-04-reels-with-music-through-zernio.md`.
+
+**Earlier on 4 Dec (morning): Plan Post is paused, and Azolute's posts are
 designed by Claude until the Canva step is built.** The daily 10:00 Berlin run
 still made the old flat Gemini illustrations, so Miras skipped it. **Don't run
 Plan Post for Azolute, by schedule or by hand.** Design the post and story in the
 carousel look (`scripts/carousels/build_engine_post.py`), render them, and send them for
 approval with the manual-only workflow **Send Prepared Post** (`4QemLCurpCpgPhik`,
 never publish). Approve, Edit and Skip work as before. Reels:
-`scripts/carousels/build_engine_reel.py`, sent to Miras as files to post with music.
+`scripts/carousels/build_engine_reel.py`; since late morning Claude posts them with a
+trending track through Zernio (see above) instead of sending files.
 Details and how to run it:
 `docs/changes/2026-12-04-claude-designed-posts-and-plan-post-paused.md`. First one
 sent 4 Dec 06:49 UTC: "Prompt, project or skill" (`azolute-20261204-60y3ee`).
@@ -17,7 +26,8 @@ carousel drafts** for `@azolute.ai` (Claude skills, skill-creator step by
 step, this week in Claude), each with a 5-frame story and a ~30 s reel version, in
 `docs/content-drafts/2026-12-carousels/`. **Posted to Instagram through Zernio
 on 4 Dec 2026, 00:00–00:23 UTC** (stories without stickers, reels without
-music: the API can't add either; post IDs in
+music: the API can't add stickers, and music only through a Facebook Login
+connection, added later on 4 Dec; post IDs in
 `docs/changes/2026-12-03-first-carousel-drafts.md`). **Late on 3 Dec 2026 Azolute's Instagram
 changed direction:** free-knowledge posts about AI tools (Claude skills
 first), a hook on every post, story and reel, alerts for big news, and a plan

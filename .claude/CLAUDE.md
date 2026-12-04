@@ -18,6 +18,8 @@ app.azolute.one build stand, and what comes next.
   (paused; it makes the old flat Gemini pictures). Until the Canva step is
   built, Claude designs each post and story in the carousel look
   (`scripts/carousels/build_engine_post.py`) and sends it for approval with the
-  manual-only n8n workflow Send Prepared Post. Reels go to Miras as files to
-  post with music. See
+  manual-only n8n workflow Send Prepared Post. See
   `docs/changes/2026-12-04-claude-designed-posts-and-plan-post-paused.md`.
+  Reels go out through Zernio with a trending track from Instagram's catalog
+  (`@azolute.ai` is connected through Facebook Login since 4 Dec):
+  `docs/changes/2026-12-04-reels-with-music-through-zernio.md`.
