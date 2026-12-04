@@ -79,3 +79,33 @@ logos.
   skills, so no plan list is given for skills.
 - Not verified: whether claude.ai offers a one-click save after skill-creator
   finishes; post 2 tells people to ask for a ZIP and upload it (documented).
+
+## Posted to Instagram (4 Dec 2026, 00:00–00:32 UTC)
+
+Miras asked for everything to go out at once, after connecting `@azolute.ai`
+to Zernio. Posted through Zernio's API (presigned upload, then
+`posts_create_post`), a few minutes apart so the feed and stories keep their
+order:
+
+| UTC | What | Zernio post ID |
+|---|---|---|
+| 00:00 | Carousel: claude-skills-most-installed (9 slides) | 6b1202add6a7b14b0f6166b0 |
+| 00:05 | Carousel: make-your-own-claude-skill (9 slides) | 6b12032ad4817304af0608fa |
+| 00:08 | Carousel: claude-this-week-dec-2026 (8 slides) | 6b12033caa8853fa95156fcd |
+| 00:11 | Reel: claude-skills-most-installed, cover.jpg as cover | 6b120341aa8853fa95156fe6 |
+| 00:14 | Reel: make-your-own-claude-skill | 6b120348883f6b00d8d28f59 |
+| 00:17 | Reel: claude-this-week-dec-2026 | 6b1203511971c19f6d69877b |
+| 00:19–00:23 | Story 1, frames 1–5 | 6b12035c…, 6b12035f…, 6b120364…, 6b120379…, 6b12037d… |
+| 00:24–00:28 | Story 2, frames 1–5 | 6b120388…, 6b12038d…, 6b1203bc…, 6b1203c0…, 6b1203c5… |
+| 00:29–00:32 | Story 3, frames 1, 2, 3, 5 | 6b1203cd…, 6b1203d1…, 6b1203d6…, 6b1203da… |
+
+What the API can't do, and what that changed:
+
+- **No stickers.** Instagram's API publishes a story image with no quiz,
+  question box or countdown. Story 1 frame 4 (quiz) and story 2 frame 4
+  (question) went up with their empty sticker space. Story 3 frame 4 says
+  "Tap the countdown", which makes no sense without one, so it was **not
+  posted**.
+- **No music.** The reels went up with their silent audio track. Instagram's
+  library music can only be added in the app, before posting.
+- Stories disappear after 24 hours (about 00:20 UTC on 5 Dec).

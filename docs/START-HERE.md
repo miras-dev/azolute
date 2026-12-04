@@ -2,9 +2,11 @@
 
 Read this first in any new chat. **Newest (3 Dec 2026, night): three Instagram
 carousel drafts** for `@azolute.ai` (Claude skills, skill-creator step by
-step, this week in Claude), each with a 5-frame story and a ~30 s reel version, wait for Miras's review in
-`docs/content-drafts/2026-12-carousels/`; not published
-(`docs/changes/2026-12-03-first-carousel-drafts.md`). **Late on 3 Dec 2026 Azolute's Instagram
+step, this week in Claude), each with a 5-frame story and a ~30 s reel version, in
+`docs/content-drafts/2026-12-carousels/`. **Posted to Instagram through Zernio
+on 4 Dec 2026, 00:00–00:32 UTC** (stories without stickers, reels without
+music: the API can't add either; post IDs in
+`docs/changes/2026-12-03-first-carousel-drafts.md`). **Late on 3 Dec 2026 Azolute's Instagram
 changed direction:** free-knowledge posts about AI tools (Claude skills
 first), a hook on every post, story and reel, alerts for big news, and a plan
 for Canva layouts with Gemini pictures and per-client style guides:
