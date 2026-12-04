@@ -1,5 +1,7 @@
 // Render <html-dir>/<slug>/reel.html to <out-dir>/<slug>/reel/reel.mp4 (1080x1920, 30 fps, H.264 + silent AAC)
 // plus cover.jpg (the hook frame). Steps the page's render(t) frame by frame, so timing is exact.
+// Frames are captured as PNG at 2x (2160x3840) and scaled down with Lanczos, so text edges stay crisp,
+// then encoded at ~8 Mbps BT.709: a low-bitrate source turns blurry once Instagram re-encodes it.
 // Usage: node scripts/carousels/render_reel.mjs <html-dir> <out-dir> [slug]
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -12,7 +14,7 @@ const [htmlDir, outDir, only] = process.argv.slice(2);
 const FPS = 30;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
 for (const slug of fs.readdirSync(htmlDir).sort()) {
   const src = path.join(htmlDir, slug, 'reel.html');
   if (!fs.existsSync(src) || (only && only !== slug)) continue;
@@ -36,15 +38,18 @@ for (const slug of fs.readdirSync(htmlDir).sort()) {
     return out;
   });
   const out = path.join(dst, 'reel.mp4');
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-',
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-',
     '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest',
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-crf', '18', '-preset', 'medium', '-r', String(FPS),
+    '-vf', 'scale=1080:1920:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
+    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-tune', 'animation',
+    '-b:v', '8M', '-maxrate', '10M', '-bufsize', '16M', '-g', String(FPS * 2), '-r', String(FPS),
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < frames; i++) {
     await page.evaluate((t) => render(t), i / FPS);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
+    const buf = await page.screenshot({ type: 'png' });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-    if (i === 15) fs.writeFileSync(path.join(dst, 'cover.jpg'), await page.screenshot({ type: 'jpeg', quality: 90 }));
+    if (i === 15) fs.writeFileSync(path.join(dst, 'cover.jpg'), await page.screenshot({ type: 'jpeg', quality: 95, scale: 'css' }));
   }
   ff.stdin.end();
   await new Promise((r) => ff.on('close', r));
