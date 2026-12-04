@@ -1,0 +1,21 @@
+Prompt, project or skill? One question decides.
+
+Pick wrong and you'll retype the same instructions every week.
+
+Ask yourself: what do I repeat?
+
+1. Prompt. A one-off ask in a chat. You'll need it once, so just ask.
+
+2. Project. Your files and instructions in one place, for a topic you work on for weeks, like a client or a thesis.
+
+3. Skill. A folder with an instruction file (SKILL.md) that Claude reads when a task matches. Use it for a method you repeat on any topic.
+
+Example: you send a client recap every Friday. Same 4 headings, a different client each week. That's a skill.
+
+The part I see people miss: they aren't rivals. A project holds what you know. A skill holds how you work.
+
+Skills can include code, so only add ones from sources you trust (like Anthropic's skills repo on GitHub) and read them first.
+
+Save this for later and follow for more practical AI tips.
+
+#Azolute #AITools #ClaudeAI #AITips #ClaudeSkills #AIBasics

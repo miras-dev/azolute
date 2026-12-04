@@ -14,3 +14,10 @@ app.azolute.one build stand, and what comes next.
 - Never commit `research_notes/`, `reports/`, secrets or client deal terms.
 - After a session's work, add a change log in `docs/changes/` and update
   `docs/START-HERE.md`.
+- Azolute's Instagram (since 4 Dec 2026): don't run Content Engine · Plan Post
+  (paused; it makes the old flat Gemini pictures). Until the Canva step is
+  built, Claude designs each post and story in the carousel look
+  (`scripts/carousels/build_engine_post.py`) and sends it for approval with the
+  manual-only n8n workflow Send Prepared Post. Reels go to Miras as files to
+  post with music. See
+  `docs/changes/2026-12-04-claude-designed-posts-and-plan-post-paused.md`.

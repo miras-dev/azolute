@@ -1,6 +1,18 @@
-# Start here: where Azolute stands (3 December 2026)
+# Start here: where Azolute stands (4 December 2026)
 
-Read this first in any new chat. **Newest (3 Dec 2026, night): three Instagram
+Read this first in any new chat. **Newest (4 Dec 2026, morning): Plan Post is paused, and Azolute's posts are
+designed by Claude until the Canva step is built.** The daily 10:00 Berlin run
+still made the old flat Gemini illustrations, so Miras skipped it. **Don't run
+Plan Post for Azolute, by schedule or by hand.** Design the post and story in the
+carousel look (`scripts/carousels/build_engine_post.py`), render them, and send them for
+approval with the manual-only workflow **Send Prepared Post** (`4QemLCurpCpgPhik`,
+never publish). Approve, Edit and Skip work as before. Reels:
+`scripts/carousels/build_engine_reel.py`, sent to Miras as files to post with music.
+Details and how to run it:
+`docs/changes/2026-12-04-claude-designed-posts-and-plan-post-paused.md`. First one
+sent 4 Dec 06:49 UTC: "Prompt, project or skill" (`azolute-20261204-60y3ee`).
+
+**3 Dec 2026, night: three Instagram
 carousel drafts** for `@azolute.ai` (Claude skills, skill-creator step by
 step, this week in Claude), each with a 5-frame story and a ~30 s reel version, in
 `docs/content-drafts/2026-12-carousels/`. **Posted to Instagram through Zernio
@@ -188,8 +200,9 @@ State checked live on 24 Nov 2026:
 | WhatsApp Hub · Inbox API | `BuatfauT1gooTQ9q` | no (built, tested) | `docs/n8n/whatsapp-hub-inbox-api.json` (24 Nov) |
 | WhatsApp Hub · Alerts | `M8FOdndi0Jfx2Qv6` | **yes** (only acts on failures) | `docs/n8n/whatsapp-hub-alerts.json` (24 Nov) |
 | Content Engine · Owner Replies | `7b7LKdOUEbPPUctx` | **yes since 3 Dec**; called by the Hub | `docs/n8n/content-engine-owner-replies.json` (3 Dec) |
-| Content Engine · Plan Post | `dJQEkHIlElhTMr14` | no (every day 10:00 Berlin for the test run; was Mon/Wed/Fri; call to action per client since 1 Dec) | `docs/n8n/content-engine-plan-post.json` (1 Dec) |
+| Content Engine · Plan Post | `dJQEkHIlElhTMr14` | **no, paused 4 Dec** (ran every day 10:00 Berlin; makes old-style flat pictures, so don't run it for Azolute until the Canva step is in) | `docs/n8n/content-engine-plan-post.json` (1 Dec) |
 | Content Engine · Story Picture | `s7xDECpwJp1SUwaH` | no (sub-workflow, built and tested 1 Dec; not called yet) | `docs/n8n/content-engine-story-picture.json` |
+| Content Engine · Send Prepared Post (manual only) | `4QemLCurpCpgPhik` | no, **never publish** (built 4 Dec; sends a Claude-designed post for approval) | `docs/n8n/content-engine-send-prepared-post.json` (4 Dec) |
 | Content Engine · Admin (manual only) | `dzGhNoPcVXjO4KAI` | no, **never publish** (Claude's row-edit helper) | `docs/n8n/content-engine-admin.json` |
 | Content Engine · Render & Preview | `7MMg2MhNJJQfXw3A` | **yes since 3 Dec** (sub-workflow; image model `gemini-3.1-flash-lite-image`) | `docs/n8n/content-engine-render-preview.json` |
 | Azolute · Rückruf (DE) | `g6aCvYQvXV608TYn` | no (publish at the German launch) | `docs/n8n/azolute-rueckruf-de.json` |

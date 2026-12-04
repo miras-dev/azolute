@@ -1,0 +1,19 @@
+Don't make a Claude project for a task you repeat. Make it a skill.
+
+Ask one thing: what do I repeat?
+
+Once? A prompt. Just ask in a chat.
+
+6 weeks on one topic, like a thesis or a launch? A project, so your files and instructions stay in one place.
+
+Same method on any topic? A skill.
+
+Say you write a client recap every Friday with the same 4 headings and a different client each time: that's a folder with a SKILL.md file, and Claude opens it by itself when the task comes up.
+
+Project: what you know. Skill: how you work.
+
+Skills can run code, so I only add ones I've read, like the ones in Anthropic's skills repo on GitHub.
+
+Save this and follow for more practical AI tips.
+
+#Azolute #AITools #ClaudeAI #AITips #ClaudeSkills #AIBasics
