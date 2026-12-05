@@ -135,7 +135,7 @@
 .az-chat-ava svg { width: 19px; height: 19px; }
 
 .az-chat-title {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 600;
     font-size: 0.95rem;
     line-height: 1.2;
@@ -358,7 +358,7 @@
 }
 
 .contact-form label {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.03em;
@@ -466,10 +466,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 0.74rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--accent-soft);
 }

@@ -27,7 +27,7 @@ function init(canvas) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x07070d, 9, isSmall ? 26 : 34);
+    scene.fog = new THREE.Fog(0x0b0b12, 9, isSmall ? 26 : 34);
 
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 120);
     const CAM_START = 8, CAM_END = -50;

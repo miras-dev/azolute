@@ -1,6 +1,18 @@
-# Start here: where Azolute stands (4 December 2026)
+# Start here: where Azolute stands (5 December 2026)
 
-Read this first in any new chat. **Newest (4 Dec 2026, late morning): reels can
+Read this first in any new chat. **Newest (5 Dec 2026): Azolute has a new
+brand, "Autopilot".** The A is the aircraft on a cockpit attitude indicator,
+flying level over the horizon: your business on autopilot, you stay the
+captain. The logo files are in `img/brand/` (plus new favicons), the 35-slide
+brand guidelines are a Claude artifact in Miras's account, and the website is
+already restyled in the new brand (logo, Panchang headings, Inter text, Night
+background, a branded link preview) on `claude/inspiring-archimedes-6e837m`.
+**Not live until that branch is merged to `main`.** Panchang's licence forbids
+publishing its files and this repo is public: never commit them, the site loads
+Panchang from Fontshare. Details, the colours and type scale, and what's left:
+`docs/changes/2026-12-05-autopilot-brand-and-website.md`.
+
+**4 Dec 2026, late morning: reels can
 now go out with music from the API.** `@azolute.ai` was reconnected to Zernio
 through Facebook Login, which opens Instagram's licensed music catalog
 (trending tracks included). The "Prompt, project or skill" reel went live with
@@ -140,6 +152,15 @@ Docs updated to these prices: `docs/azolute-ecosystem-offer.md` (v2),
 `docs/app-azolute-one-plan.md`. The website is below.
 
 ## The website (azolute.one), as of 24 Nov 2026
+
+**Brand (5 Dec, on `claude/inspiring-archimedes-6e837m`, not merged yet):**
+the header and footer show the Autopilot lockup; headings, prices and big
+numbers are Panchang (from Fontshare's CSS), everything else Inter (Google
+Fonts); highlighted words are solid Glow `#A78BFA`; the background is Night
+`#0b0b12`. All eight pages load `css/azolute.css`, `css/demo.css`, the
+favicons and (home) `js/landing.js` as `?v=20261205-brand`; bump it again
+with the next change. The link preview is `img/brand/azolute-og-1200x630.jpg`.
+Details: `docs/changes/2026-12-05-autopilot-brand-and-website.md`.
 
 Detail: `docs/changes/2026-11-24-website-pricing.md`. All live (deploys
 succeeded).
@@ -320,6 +341,9 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
    starts.
 5. Business set-up: Udyam registration; shortlist a Steuerberater and get IT
    liability quotes.
+6. **The new brand** (5 Dec): look through the guidelines deck and the restyled
+   website (screenshots in the chat), then say whether to merge
+   `claude/inspiring-archimedes-6e837m` to `main`, which puts it live.
 
 **Build (Claude), December 2026** (the full list: `docs/december-2026.md`)
 
@@ -347,6 +371,10 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
    summary `vertrag-summary-en.md`), to be signed by 29 Jan.
 5. Once the server's EU location is confirmed, add "EU hosting" to the website's Booking Desk
    card and the Site Chat facts.
+6. Brand follow-ups, once Miras agrees (none started): the horizon hero with the
+   instrument on the home page (as in the guide); the German pages in the new
+   brand before their launch; the Instagram profile picture and the carousel
+   look (`scripts/carousels/build_engine_post.py`) in the new logo, fonts and palette.
 
 **Q1 2027:** German business set-up (Gewerbe, ELSTER, VAT choice, insurance,
 Impressum); founding-client agreement and first euro invoice on 1 February;
@@ -364,6 +392,10 @@ Profile, letters, LinkedIn; 90-day review in early April.
   often run at once).
 - Never commit `research_notes/`, `reports/`, secrets or client deal terms.
   This repo is the public edition.
+- Never commit the Panchang font files (TTF, OTF, WOFF, WOFF2): its ITF Free
+  Font License forbids making them available in a public repository or
+  converting them. The site loads Panchang from Fontshare; the logo files are
+  outlines and need no font.
 - Change logs live in `docs/changes/` (one file per day and topic); add one
   for each session's work and update this file.
 
