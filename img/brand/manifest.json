@@ -1,0 +1,35 @@
+{
+ "files": [
+  "azolute-symbol.svg",
+  "azolute-symbol-instrument.svg",
+  "azolute-symbol-one-colour-white.svg",
+  "azolute-symbol-one-colour-black.svg",
+  "azolute-symbol-one-colour-violet.svg",
+  "azolute-app-icon.svg",
+  "azolute-app-icon-rounded.svg",
+  "azolute-app-icon-maskable.svg",
+  "azolute-wordmark-white.svg",
+  "azolute-wordmark-black.svg",
+  "azolute-wordmark-violet.svg",
+  "azolute-logo-horizontal-on-dark.svg",
+  "azolute-logo-horizontal-on-light.svg",
+  "azolute-logo-horizontal-one-colour-white.svg",
+  "azolute-logo-horizontal-one-colour-black.svg",
+  "azolute-logo-stacked-on-dark.svg",
+  "azolute-logo-stacked-on-light.svg",
+  "azolute-logo-stacked-one-colour-white.svg",
+  "azolute-logo-stacked-one-colour-black.svg"
+ ],
+ "wordmark_bounds": [
+  -12,
+  -696.0,
+  7733.0,
+  14.0
+ ],
+ "cap": 682,
+ "horizontal_w": 634.7246660149885,
+ "stacked": [
+  261.1950146627566,
+  147.0
+ ]
+}
