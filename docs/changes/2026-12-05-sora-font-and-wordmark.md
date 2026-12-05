@@ -1,7 +1,7 @@
 # 5 Dec 2026 (afternoon): Sora replaces Panchang on the website and in the logo
 
 Branch: `claude/instagram-autopilot-brand` (from `claude/inspiring-archimedes-6e837m`).
-**Not merged yet:** a push to `main` deploys the website, so it waits for Miras.
+**Merged to `main` and live on 5 Dec 2026** at Miras's go-ahead (fast-forward).
 
 ## Why
 
@@ -37,6 +37,19 @@ the wordmark** in it, keeping the A symbol.
 Checked with Playwright on a local server at 1440 and 390 px: Sora loads on
 every page, no heading is wider than its box, and no page scrolls sideways.
 
+## The brand guidelines deck (updated, version 15)
+
+https://claude.ai/artifact/M8KPe8qS23h9TdbFW6RL14 now uses Sora for every
+heading (the deck's shared styles and its font list), names Sora on the
+Colour and Type chapter, Typefaces, Type Scale, Website and closing slides,
+and shows the new wordmark everywhere: every horizontal and stacked logo
+picture was replaced with the new PNGs, resized to the new proportions, and the
+Clear Space drawing was redrawn with the Sora wordmark. The Social Media
+mock-ups, the business card back and the window sticker were re-rendered in
+Sora; the Website slide now shows the rebuilt link preview. The four social
+mock-ups in `docs/brand/guide-mocks/` and their HTML in its README were
+switched to Sora as well.
+
 ## Licence
 
 Sora is under the SIL Open Font License 1.1, so the old Panchang rules (never
@@ -45,9 +58,6 @@ from Google Fonts like Inter; self-hosting later is allowed.
 
 ## Still to do
 
-- The **brand guidelines deck** (Claude artifact
-  https://claude.ai/artifact/M8KPe8qS23h9TdbFW6RL14) still shows Panchang on
-  every slide and the old wordmark: update it to Sora.
 - **Instagram:** the profile picture (the symbol only, so not affected) and the
   post, story and reel builders should use Sora. This continues in this chat.
 - German pages (`de/`, not live) are still on Space Grotesk.

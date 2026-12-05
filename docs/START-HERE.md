@@ -4,8 +4,8 @@ Read this first in any new chat. **Newest (5 Dec 2026, afternoon): the
 heading font is now Sora, not Panchang.** Miras didn't like Panchang; Sora
 (Google Fonts, SIL Open Font License, so its files may be committed) now sets
 the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the
-A symbol is unchanged), and the link preview was rebuilt. Branch
-`claude/instagram-autopilot-brand`; waits for Miras's go-ahead to merge.
+A symbol is unchanged), and the link preview was rebuilt: **live on `main`
+since 5 Dec**. The brand guidelines deck is updated to Sora too.
 Details: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. Wherever the docs
 below say Panchang, read Sora.
 

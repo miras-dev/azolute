@@ -8,9 +8,9 @@ described in `docs/changes/2026-12-05-autopilot-brand-and-website.md`.
 
 > **Font change, 5 Dec 2026 (afternoon):** Miras replaced Panchang with
 > **Sora** (Google Fonts, SIL Open Font License) for headings and the logo's
-> wordmark: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. These mock-ups
-> still show Panchang; read "Panchang" below as "Sora" (Bold for hooks,
-> SemiBold or Medium for subheads). Sora is narrower, so hooks can be larger.
+> wordmark: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. The pictures
+> and the HTML below were re-rendered in Sora (Bold for hooks, SemiBold for
+> subheads); where the text still says Panchang, read Sora.
 
 | File | What it shows |
 |---|---|
@@ -48,14 +48,12 @@ is uploaded to the live website.
 
 ```html
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_BOLD_FILE'); font-weight: 700; }
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_MEDIUM_FILE'); font-weight: 500; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: transparent; }
-.P { font-family: 'Panchang', sans-serif; font-weight: 700; }
-.PM { font-family: 'Panchang', sans-serif; font-weight: 500; }
+.P { font-family: 'Sora', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.PM { font-family: 'Sora', sans-serif; font-weight: 600; }
 .I, body { font-family: 'Inter', sans-serif; }
 .abs { position: absolute; }
 </style></head><body><div style="width:540px;height:675px;position:relative;overflow:hidden"><div class="abs" style="left:0;top:0;width:540px;height:675px;background:#24194F"></div><div class="abs" style="left:0;top:0;width:540px;height:418px;background:#8050F0"></div>
@@ -69,14 +67,12 @@ html, body { background: transparent; }
 
 ```html
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_BOLD_FILE'); font-weight: 700; }
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_MEDIUM_FILE'); font-weight: 500; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: transparent; }
-.P { font-family: 'Panchang', sans-serif; font-weight: 700; }
-.PM { font-family: 'Panchang', sans-serif; font-weight: 500; }
+.P { font-family: 'Sora', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.PM { font-family: 'Sora', sans-serif; font-weight: 600; }
 .I, body { font-family: 'Inter', sans-serif; }
 .abs { position: absolute; }
 </style></head><body><div style="width:540px;height:675px;position:relative;overflow:hidden;background:#0B0B12">
@@ -93,14 +89,12 @@ html, body { background: transparent; }
 
 ```html
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_BOLD_FILE'); font-weight: 700; }
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_MEDIUM_FILE'); font-weight: 500; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: transparent; }
-.P { font-family: 'Panchang', sans-serif; font-weight: 700; }
-.PM { font-family: 'Panchang', sans-serif; font-weight: 500; }
+.P { font-family: 'Sora', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.PM { font-family: 'Sora', sans-serif; font-weight: 600; }
 .I, body { font-family: 'Inter', sans-serif; }
 .abs { position: absolute; }
 </style></head><body><div style="width:540px;height:675px;position:relative;overflow:hidden;background:#8050F0">
@@ -113,14 +107,12 @@ html, body { background: transparent; }
 
 ```html
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_BOLD_FILE'); font-weight: 700; }
-@font-face { font-family: 'Panchang'; src: url('PANCHANG_MEDIUM_FILE'); font-weight: 500; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: transparent; }
-.P { font-family: 'Panchang', sans-serif; font-weight: 700; }
-.PM { font-family: 'Panchang', sans-serif; font-weight: 500; }
+.P { font-family: 'Sora', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.PM { font-family: 'Sora', sans-serif; font-weight: 600; }
 .I, body { font-family: 'Inter', sans-serif; }
 .abs { position: absolute; }
 </style></head><body><div style="width:540px;height:960px;position:relative;overflow:hidden"><div class="abs" style="left:0;top:0;width:540px;height:960px;background:#24194F"></div><div class="abs" style="left:0;top:0;width:540px;height:595px;background:#8050F0"></div>
