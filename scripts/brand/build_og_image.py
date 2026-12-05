@@ -4,16 +4,16 @@ The horizon layout from the brand guide: Sky above 62 %, Ground below, the
 instrument on the line. Its disc is left out because it would match the page:
 only the ticks, the pointer, the A and a faint sky ring show.
 
-Panchang is not in this repo (its licence does not allow publishing the files):
-download it from fontshare.com and point AZ_PANCHANG_WOFF2 at Panchang-Bold.woff2
-from the package's Fonts/WEB/fonts folder. Inter must be installed locally.
+The headline is Sora Bold (SIL Open Font License; the heading font since 5 Dec 2026).
+Point AZ_SORA at Sora-Bold.ttf from Google Fonts. Inter must be installed locally.
 
-    AZ_PANCHANG_WOFF2=/path/to/Panchang-Bold.woff2 python3 scripts/brand/build_og_image.py
+    AZ_SORA=/path/to/Sora-Bold.ttf python3 scripts/brand/build_og_image.py
 
 Needs Pillow and Node with Playwright (PLAYWRIGHT_DIR, default /opt/node-tools/node_modules).
 The template lives in this .py file on purpose: every .html file in the repo is
 uploaded to the live site.
 """
+import json
 import os
 import re
 import subprocess
@@ -24,7 +24,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRAND = os.path.join(HERE, "..", "..", "img", "brand")
 OUT = os.path.join(BRAND, "azolute-og-1200x630.jpg")
-FONT = os.environ.get("AZ_PANCHANG_WOFF2", "Panchang-Bold.woff2")
+FONT = os.environ.get("AZ_SORA", "Sora-Bold.ttf")
 PLAYWRIGHT = os.environ.get("PLAYWRIGHT_DIR", "/opt/node-tools/node_modules")
 
 W, H = 1200, 630
@@ -52,17 +52,18 @@ def instrument():
 
 def page():
     logo_h = 42
-    logo = inline_svg("azolute-logo-horizontal-one-colour-white.svg", round(logo_h * 6.34725, 1), logo_h)
+    ratio = json.load(open(os.path.join(BRAND, "manifest.json")))["horizontal_w"] / 100
+    logo = inline_svg("azolute-logo-horizontal-one-colour-white.svg", round(logo_h * ratio, 1), logo_h)
     top = HORIZON - 0.62 * D
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face {{ font-family: Panchang; src: url('file://{os.path.abspath(FONT)}') format('woff2'); font-weight: 700; }}
+@font-face {{ font-family: Sora; src: url('file://{os.path.abspath(FONT)}'); font-weight: 700; }}
 * {{ margin: 0; box-sizing: border-box; }}
 body {{ width: {W}px; height: {H}px; position: relative; overflow: hidden; background: #24194F; font-family: Inter, Arial, sans-serif; }}
 .sky {{ position: absolute; left: 0; top: 0; width: {W}px; height: {HORIZON}px; background: #8050F0; }}
 .inst {{ position: absolute; left: {CX - D / 2}px; top: {top}px; width: {D}px; height: {D}px; }}
 .logo {{ position: absolute; left: 72px; top: 64px; }}
-h1 {{ position: absolute; left: 72px; bottom: {H - HORIZON + 56}px; width: 620px; font-family: Panchang; font-weight: 700;
-      font-size: 54px; line-height: 1.06; color: #fff; }}
+h1 {{ position: absolute; left: 72px; bottom: {H - HORIZON + 56}px; width: 620px; font-family: Sora; font-weight: 700;
+      font-size: 58px; line-height: 1.06; letter-spacing: -0.02em; color: #fff; }}
 p {{ position: absolute; left: 72px; top: {HORIZON + 46}px; width: 640px; font-size: 27px; line-height: 1.42; color: #C9C3E8; }}
 .url {{ position: absolute; left: 72px; bottom: 50px; font-size: 23px; font-weight: 600; color: #A78BFA; letter-spacing: 0.02em; }}
 </style></head><body>
@@ -77,7 +78,7 @@ p {{ position: absolute; left: 72px; top: {HORIZON + 46}px; width: 640px; font-s
 
 def main():
     if not os.path.exists(FONT):
-        raise SystemExit("Set AZ_PANCHANG_WOFF2 to Panchang-Bold.woff2 (see the docstring).")
+        raise SystemExit("Set AZ_SORA to Sora-Bold.ttf (see the docstring).")
     with tempfile.TemporaryDirectory() as tmp:
         html, png = os.path.join(tmp, "og.html"), os.path.join(tmp, "og.png")
         open(html, "w").write(page())

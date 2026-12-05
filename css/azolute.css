@@ -1,7 +1,7 @@
 /* ==========================================================================
    Azolute AI Technologies, site stylesheet
    Custom design system: dark theme, violet accent (#8050f0 from brand logo).
-   Brand (Dec 2026): Autopilot identity. Panchang for headings and numbers,
+   Brand (Dec 2026): Autopilot identity. Sora for headings and numbers,
    Inter for text, labels, buttons and navigation. Colours follow the brand
    palette: Night #0b0b12, Ground #24194f, Sky #8050f0, Glow #a78bfa.
    The guide is the Azolute Brand Identity Guidelines deck; logo files: img/brand/.
@@ -27,7 +27,7 @@
     --accent-glow: rgba(128, 80, 240, 0.35);
     --gradient: linear-gradient(120deg, #a78bfa 0%, #8050f0 100%);
 
-    --font-display: "Panchang", "Inter", system-ui, sans-serif;
+    --font-display: "Sora", "Inter", system-ui, sans-serif;
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --radius: 18px;
@@ -67,15 +67,15 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.1;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
     margin: 0 0 0.6em;
     text-wrap: balance;
 }
 
-/* brand type scale: Panchang is wide, so it keeps its own spacing (no negative tracking) */
-h1 { font-size: clamp(2.25rem, 1.48rem + 3.15vw, 4rem); line-height: 1.05; }
+/* brand type scale (Sora since 5 Dec 2026, replacing Panchang): slight negative tracking on big headings */
+h1 { font-size: clamp(2.25rem, 1.48rem + 3.15vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.75rem, 1.42rem + 1.35vw, 2.5rem); }
-h3 { font-size: clamp(1.25rem, 1.14rem + 0.45vw, 1.5rem); font-weight: 500; line-height: 1.25; }
+h3 { font-size: clamp(1.25rem, 1.14rem + 0.45vw, 1.5rem); font-weight: 600; line-height: 1.25; }
 h4 { font-size: 1.2rem; }
 
 p { margin: 0 0 1.2em; }

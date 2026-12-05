@@ -1,10 +1,11 @@
 """Azolute brand assets: clean standalone SVG masters for the Autopilot logo (plain paths, no masks).
 
-Writes every SVG in img/brand/. The wordmark is outlined from Panchang Bold (Indian Type Foundry,
-free for commercial use from fontshare.com). Download it and point AZ_PANCHANG at the .ttf:
+Writes every SVG in img/brand/. The wordmark is outlined from Sora Bold (SIL Open Font License;
+the brand's heading font since 5 Dec 2026, replacing Panchang). Get the static Sora-Bold.ttf from
+Google Fonts (fonts.googleapis.com/css2?family=Sora:wght@700 lists the .ttf) and point AZ_SORA at it:
 
     pip install fonttools uharfbuzz
-    AZ_PANCHANG=/path/to/Panchang-Bold.ttf python3 scripts/brand/build_logo_files.py
+    AZ_SORA=/path/to/Sora-Bold.ttf python3 scripts/brand/build_logo_files.py
     python3 scripts/brand/build_pngs.py        # PNG sizes, favicon.ico, apple-touch-icon.png
 
 Geometry (100-unit box): disc r50, horizon at 62, A tip 12, base 74, half-angle 22 deg, stroke 8.2,
@@ -20,7 +21,7 @@ import uharfbuzz as hb
 VIO, DEEP, BLK, WHT, SOFT = "#8050F0", "#24194F", "#0B0B12", "#FFFFFF", "#A78BFA"
 HZ, TIP, BASE, HALF, W = 62.0, 12.0, 74.0, 22.0, 8.2
 WING = (12.0, 46.75, 76.0, 6.5)            # x, y, width, height
-FONT = os.environ.get("AZ_PANCHANG", "Panchang-Bold.ttf")
+FONT = os.environ.get("AZ_SORA", "Sora-Bold.ttf")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "img", "brand")
 
 f = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")

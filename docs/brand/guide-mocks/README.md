@@ -6,6 +6,12 @@ and Messages" slides (the deck is a Claude artifact in Miras's account:
 https://claude.ai/artifact/M8KPe8qS23h9TdbFW6RL14#slide-32). The brand itself is
 described in `docs/changes/2026-12-05-autopilot-brand-and-website.md`.
 
+> **Font change, 5 Dec 2026 (afternoon):** Miras replaced Panchang with
+> **Sora** (Google Fonts, SIL Open Font License) for headings and the logo's
+> wordmark: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. These mock-ups
+> still show Panchang; read "Panchang" below as "Sora" (Bold for hooks,
+> SemiBold or Medium for subheads). Sora is narrower, so hooks can be larger.
+
 | File | What it shows |
 |---|---|
 | `post1-cover-on-the-horizon.png` | Cover post (1080×1350): Sky above the horizon at 62 %, Ground below. Label in Inter Semibold capitals at the top left, the hook in Panchang Bold above the line, a one-line promise in Inter (#C9C3E8) below it, the white one-colour symbol with @azolute.ai at the bottom left, "Swipe →" at the bottom right. |

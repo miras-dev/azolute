@@ -1,6 +1,15 @@
 # Start here: where Azolute stands (5 December 2026)
 
-Read this first in any new chat. **Newest (5 Dec 2026): Azolute has a new
+Read this first in any new chat. **Newest (5 Dec 2026, afternoon): the
+heading font is now Sora, not Panchang.** Miras didn't like Panchang; Sora
+(Google Fonts, SIL Open Font License, so its files may be committed) now sets
+the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the
+A symbol is unchanged), and the link preview was rebuilt. Branch
+`claude/instagram-autopilot-brand`; waits for Miras's go-ahead to merge.
+Details: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. Wherever the docs
+below say Panchang, read Sora.
+
+**Earlier on 5 Dec 2026: Azolute has a new
 brand, "Autopilot".** The A is the aircraft on a cockpit attitude indicator,
 flying level over the horizon: your business on autopilot, you stay the
 captain. The logo files are in `img/brand/` (plus new favicons), the 35-slide

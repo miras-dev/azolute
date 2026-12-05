@@ -21,15 +21,15 @@
   "azolute-logo-stacked-one-colour-black.svg"
  ],
  "wordmark_bounds": [
-  -12,
-  -696.0,
-  7733.0,
-  14.0
+  13,
+  -752,
+  5038.0,
+  19
  ],
- "cap": 682,
- "horizontal_w": 634.7246660149885,
+ "cap": 730,
+ "horizontal_w": 435.9360730593607,
  "stacked": [
-  261.1950146627566,
+  158.32191780821918,
   147.0
  ]
 }
