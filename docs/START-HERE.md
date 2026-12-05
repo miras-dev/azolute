@@ -5,9 +5,9 @@ brand, "Autopilot".** The A is the aircraft on a cockpit attitude indicator,
 flying level over the horizon: your business on autopilot, you stay the
 captain. The logo files are in `img/brand/` (plus new favicons), the 35-slide
 brand guidelines are a Claude artifact in Miras's account, and the website is
-already restyled in the new brand (logo, Panchang headings, Inter text, Night
-background, a branded link preview) on `claude/inspiring-archimedes-6e837m`.
-**Not live until that branch is merged to `main`.** Panchang's licence forbids
+restyled in the new brand (logo, Panchang headings, Inter text, Night
+background, a branded link preview): **merged to `main` and live since 5 Dec**
+(branch `claude/inspiring-archimedes-6e837m`). Panchang's licence forbids
 publishing its files and this repo is public: never commit them, the site loads
 Panchang from Fontshare. Details, the colours and type scale, and what's left:
 `docs/changes/2026-12-05-autopilot-brand-and-website.md`.
@@ -153,7 +153,7 @@ Docs updated to these prices: `docs/azolute-ecosystem-offer.md` (v2),
 
 ## The website (azolute.one), as of 24 Nov 2026
 
-**Brand (5 Dec, on `claude/inspiring-archimedes-6e837m`, not merged yet):**
+**Brand (live since 5 Dec 2026):**
 the header and footer show the Autopilot lockup; headings, prices and big
 numbers are Panchang (from Fontshare's CSS), everything else Inter (Google
 Fonts); highlighted words are solid Glow `#A78BFA`; the background is Night
@@ -341,9 +341,9 @@ Detail: `docs/changes/2026-12-03-meta-mcp-servers.md`.
    starts.
 5. Business set-up: Udyam registration; shortlist a Steuerberater and get IT
    liability quotes.
-6. **The new brand** (5 Dec): look through the guidelines deck and the restyled
-   website (screenshots in the chat), then say whether to merge
-   `claude/inspiring-archimedes-6e837m` to `main`, which puts it live.
+6. **The new brand** (5 Dec): the website is live in it (merged at Miras's
+   go-ahead). Still to do: look through the guidelines deck and correct its
+   placeholders, listed in `docs/changes/2026-12-05-autopilot-brand-and-website.md`.
 
 **Build (Claude), December 2026** (the full list: `docs/december-2026.md`)
 
@@ -413,3 +413,7 @@ On 1 Dec 2026 `claude/modest-carson-h77yr8` (the German page, the December
 list, Miras's steps, the image-model switch and the app pause) was merged
 into `main`. Its two conflicts were the image-model lines in the business
 plan and the offer: the new model was kept with `main`'s newer Veo wording.
+
+On 5 Dec 2026 `claude/inspiring-archimedes-6e837m` (the Autopilot brand: logo
+files, favicons, the restyled website and the link preview) was merged into
+`main` as a fast-forward. Every branch updated since 3 Dec was already in `main`.

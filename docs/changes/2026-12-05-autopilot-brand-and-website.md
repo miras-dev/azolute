@@ -1,7 +1,8 @@
 # 5 Dec 2026: the Autopilot brand, its guidelines, and the website in the new brand
 
-Branch: `claude/inspiring-archimedes-6e837m`. **Not merged and not live.** The
-website only changes when this branch is merged to `main` (that deploys).
+Branch: `claude/inspiring-archimedes-6e837m`, **merged to `main` on 5 Dec 2026**
+at Miras's go-ahead (a fast-forward: `main` had not moved). The push to `main`
+deploys it to azolute.one.
 
 ## The idea
 
