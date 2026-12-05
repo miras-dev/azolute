@@ -7,7 +7,10 @@ the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the
 A symbol is unchanged), and the link preview was rebuilt: **live on `main`
 since 5 Dec**. The brand guidelines deck is updated to Sora too.
 Details: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. Wherever the docs
-below say Panchang, read Sora.
+below say Panchang, read Sora. **Instagram in the new brand** (three profile
+picture options; posts, stories and reels restyled) is on branch
+`claude/instagram-autopilot-brand`, waiting for Miras's pick and yes:
+`docs/changes/2026-12-05-instagram-autopilot-look.md`.
 
 **Earlier on 5 Dec 2026: Azolute has a new
 brand, "Autopilot".** The A is the aircraft on a cockpit attitude indicator,
