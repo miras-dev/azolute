@@ -1,10 +1,23 @@
 # Azolute's direction: the forward-deployed engineer for owner-run businesses
 
 Written 7 December 2026 from Miras's direction in chat; **direction confirmed
-by Miras the same day** with his answers to the open questions (see "Miras's
+by Miras the same day** with answers to the open questions (see "Miras's
 answers" at the end). The offer, price cards, website, German page and build
 order are **not yet updated**: that is the next step. Until then they still
 follow the strategy of 24 Nov 2026 (`docs/changes/2026-11-24-strategy-and-pricing.md`).
+
+## Miras's model, clarified later on 7 Dec (this wins over anything below)
+
+- **Fully custom, no templates.** Azolute doesn't offer clients pre-built
+  templates, packages or systems. Each client gets what their business needs
+  to grow, built for them. The examples in this doc (café retention and the
+  rest) are illustrations of what Azolute can do, not products.
+- **Nothing is built before a client.** No revenue-check kit, platform, pages
+  or systems ahead of time. Miras tells owners what Azolute can do and
+  provide; once a client pays a **token advance**, building starts on what
+  that client wants.
+- **The brochure sells capabilities with examples.** Republished on 7 Dec in
+  that form (`stash/brochure/azolute-brochure.html`).
 
 ## What Miras said
 
@@ -63,11 +76,11 @@ The café retention idea is the "come back" row for cafés.
    coming; bringing back a quarter of them is worth about ₹X") and one
    proposed play. This is the FDE's embed, made short enough for a small
    business.
-2. **Agree one play.** One system, one target number, one fixed price in
-   writing (the deal rules from 24 Nov stay: quote from the cards, concede
-   scope, never price).
-3. **Deploy in about two weeks** on our shared stack (below), wired into the
-   tools the owner already uses.
+2. **A proposal in writing.** What we'll build for this business, the result
+   we aim for, and the price.
+3. **Token advance, then build.** Building starts only after the advance, and
+   the system is made for this client, wired into the tools the owner already
+   uses.
 4. **Run it and prove it.** The owner approves on WhatsApp with one tap; every
    offer and message is tracked; a monthly report shows customers won back and
    money brought in. (Vendasta's study, quoted in the research: regular
@@ -77,12 +90,11 @@ The café retention idea is the "come back" row for cafés.
    after two years and four products keep ~80%; a second module per client
    matters as much as new clients.
 
-## The shared stack: why this isn't a custom-dev agency
+## The parts custom builds tend to need (background, not packages)
 
-An FDE is only profitable when every deployment reuses the same platform.
-Without it, Azolute becomes an agency that rebuilds everything for every
-client, and the 35–52 hours a month of delivery time run out after a handful
-of clients. Every play sits on five layers:
+Nothing here is pre-built or sold as a package (see Miras's model at the
+top). This is only a map of the parts that revenue systems usually need, and
+of what already exists from earlier work:
 
 | Layer | What it does | Built today? |
 |---|---|---|
@@ -97,10 +109,8 @@ Content Engine is a "get found" play; the Booking Desk is capture and
 "convert". What's missing is the ledger and the proof, and those are what turn
 utilities into revenue.
 
-**The rule for building:** a play is built custom the first time, cleaned up
-into a template the second time, and from the third client on it's a product
-with a fixed price. The play library grows from real client work, not
-guesses.
+Every build is custom. What Azolute learns and writes along the way can make
+the next build faster, but clients are never sold a template.
 
 ## Wide offer, narrow message
 
@@ -122,8 +132,8 @@ quotes Vendasta: specialists in one vertical kept clients 34% better.
 
 - **Revenue check:** free at first (it's the sales call), later paid and
   credited against the setup fee.
-- **Each play:** one-time setup plus a monthly fee, from the market cards
-  (India, Gulf, Germany).
+- **Each build:** quoted per client in a written proposal, started with a
+  token advance; a monthly fee for running and improving it.
 - **Performance pricing** (a share of tracked revenue): only once tracking is
   proven with a few clients. Arguments over attribution can sour a
   relationship, so fixed fees plus a monthly proof report come first.
@@ -180,11 +190,8 @@ legal advice.
 
 ### Next steps
 
-1. **The revenue check:** the form, the one-page result, and where the answers
-   are stored (an n8n data table to start). It comes first because it is the
-   sales entry and the research at once.
-2. **Customer records and proof:** the build plan for the customer ledger and
-   the monthly revenue report, with café win-back as the first play.
-3. **German offer and price card:** the existing packages become plays,
-   retention plays are added, and the website and German page (still off the
-   live site) are reworked around revenue.
+Nothing is built until a client pays a token advance (Miras, 7 Dec). Until
+then: talk to owners with the brochure, run free revenue checks as
+conversations, and write each client's proposal. The website, German page
+and price cards still describe the older fixed packages; reword them when
+Miras asks.

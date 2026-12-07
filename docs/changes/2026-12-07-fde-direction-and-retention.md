@@ -38,3 +38,23 @@ dataset, and the German rules for retention messages (WhatsApp needs express
 opt-in under UWG § 7; email to existing customers under § 7(3); GDPR and the
 AVV). Next steps: revenue check, then customer records and proof, then the
 German offer.
+
+## Later still: fully custom, nothing built before a client, brochure rebuilt
+
+Miras: no pre-built templates or systems for clients; everything is custom to
+what the business needs to grow; nothing (systems or pages) is built before a
+client pays a token advance; Azolute tells owners what it can do, with
+examples. The direction doc now opens with this and no longer plans a shared
+stack, templates or a revenue-check kit.
+
+The brochure (same artifact, new version) was rebuilt around it: "your own
+engineer", a hero phone where a café owner approves a comeback offer to 14
+slipping regulars (labelled as an example), "who we are" as the engineer small
+businesses don't have, a café retention example with a made-up customer
+profile (labelled), five areas of help with examples (bring customers back,
+spend more, win new customers, get found, stop losing money) and "these are
+examples, not packages", how we work (free revenue check, proposal in writing,
+advance then build, run and report), who it's for (any owner-run business),
+rules (built for you first), the forward message and contact. Prices in €.
+The dated "coming next" product list and the Booking Desk as a product are
+gone.
