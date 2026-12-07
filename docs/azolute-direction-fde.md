@@ -1,9 +1,10 @@
 # Azolute's direction: the forward-deployed engineer for owner-run businesses
 
-Draft, 7 December 2026, from Miras's direction in chat. **Not yet adopted:**
-the strategy of 24 Nov 2026 (`docs/changes/2026-11-24-strategy-and-pricing.md`),
-the price cards, the website and the build order still follow the older plan
-until Miras confirms this one. What's still open is listed at the end.
+Written 7 December 2026 from Miras's direction in chat; **direction confirmed
+by Miras the same day** with his answers to the open questions (see "Miras's
+answers" at the end). The offer, price cards, website, German page and build
+order are **not yet updated**: that is the next step. Until then they still
+follow the strategy of 24 Nov 2026 (`docs/changes/2026-11-24-strategy-and-pricing.md`).
 
 ## What Miras said
 
@@ -144,12 +145,46 @@ quotes Vendasta: specialists in one vertical kept clients 34% better.
 5. **Docs:** `docs/azolute-ecosystem-offer.md`, `docs/azolute-business-plan.md`,
    `docs/azolute-sales-playbook.md` and the strategy notes, once Miras confirms.
 
-## Open questions for Miras
+## Miras's answers (7 Dec 2026) and what follows from them
 
-- Which two or three kinds of business, besides cafés, does your network
-  actually reach in India and the Gulf? That picks the second showcase.
-- Which billing systems do those businesses use? That decides the first
-  capture integrations.
-- Is the revenue check free or paid?
-- Does Germany stay the main market for 2027 (the research), or do India and
-  the Gulf lead (the direction since 1 Dec)?
+| Question | Answer | What it means |
+|---|---|---|
+| Which kinds of business, besides cafés? | **No limit** | We serve any owner-run business that wants more revenue. The message still needs a face: the free revenue checks decide it. Whichever kind of business books checks and turns into paying clients becomes the next showcase. Cafés and restaurants lead until then. |
+| Which billing systems? | **Not known yet** | The first version must not depend on one billing system. Start with capture that works anywhere (QR opt-in at the counter or table, receipts or bills sent digitally, a spreadsheet or CSV export the owner already has), and build an integration only once two or three clients use the same system. Every revenue check records which system the business uses. In Germany the usual names to expect in cafés are orderbird, Lightspeed, ready2order, SumUp and Vectron (to confirm in the checks). |
+| Revenue check free or paid? | **Free; it also gives us data** | The check is our sales call and our research. It must be a structured form, the same for every business, so the answers add up to a dataset: business type, size, where customers come from, which lever is weakest, the size of the leak, tools and billing system used. After about 20 checks this dataset picks the showcase, the integrations and the plays worth turning into products. |
+| Main market? | **Germany** | This overrides the 1 Dec note that put India and the Gulf first; they stay referral markets with their own cards. Germany has the strictest rules for the retention plays (below), so they are designed for Germany first and work everywhere else. |
+
+### German rules the retention plays must follow
+
+To check with the lawyer who reviews the AVV; this is the working design, not
+legal advice.
+
+- **WhatsApp offers need prior, express consent** from each customer (UWG § 7).
+  Consent is collected at the counter or table (QR, form or booking), recorded
+  with the time and wording, ideally confirmed by a second message (double
+  opt-in), and every message offers a way to stop.
+- **Email has one exception for existing customers** (UWG § 7(3)): a business
+  that got a customer's email address in connection with a sale may email them
+  offers for its own similar products, if the customer was told this when the
+  address was collected, didn't object, and every email offers an easy way to
+  opt out. Email is therefore the easiest retention channel in Germany;
+  WhatsApp needs explicit opt-in.
+- **Customer profiles from spend are personal data** (GDPR). The café is the
+  controller and Azolute the processor: the AVV covers it, the café's privacy
+  notice must mention it, and we keep only what the plays need.
+- **The free revenue check** uses numbers the owner gives us or totals from
+  their system, never customer lists, unless an AVV is already signed.
+- **Our own sales** still follow the research's rule: no cold email, WhatsApp
+  or LinkedIn messages to German businesses. The revenue check is offered
+  through warm introductions, content, letters, events and the website.
+
+### Next steps
+
+1. **The revenue check:** the form, the one-page result, and where the answers
+   are stored (an n8n data table to start). It comes first because it is the
+   sales entry and the research at once.
+2. **Customer records and proof:** the build plan for the customer ledger and
+   the monthly revenue report, with café win-back as the first play.
+3. **German offer and price card:** the existing packages become plays,
+   retention plays are added, and the website and German page (still off the
+   live site) are reworked around revenue.

@@ -26,3 +26,15 @@ What Claude did:
   would change if adopted.
 - **Not changed:** the strategy, price cards, website, brochure and build order.
   They wait for Miras to confirm the draft and answer its open questions.
+
+## Later the same day: Miras's answers
+
+Kinds of business: no limit. Billing systems: not known yet. Revenue check:
+free, and it gives us data. Main market: **Germany**. The direction doc now
+says the direction is confirmed and lists what each answer means: free
+revenue checks pick the showcase, capture that doesn't depend on a billing
+system comes first, the check is a structured form whose answers build a
+dataset, and the German rules for retention messages (WhatsApp needs express
+opt-in under UWG § 7; email to existing customers under § 7(3); GDPR and the
+AVV). Next steps: revenue check, then customer records and proof, then the
+German offer.
