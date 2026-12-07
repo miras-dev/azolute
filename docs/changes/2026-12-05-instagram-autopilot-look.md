@@ -1,8 +1,15 @@
 # 5 Dec 2026 (afternoon): Instagram in the Autopilot brand (profile picture, posts, stories, reels)
 
-Branch: `claude/instagram-autopilot-brand`. **Waiting for Miras:** which profile
-picture, and a yes on the new post look, before this is merged and used.
-Nothing was posted or sent to Instagram or WhatsApp.
+Branch: `claude/instagram-autopilot-brand`. **Approved by Miras and merged to
+`main` on 7 Dec 2026:** profile picture **B (the app icon)**, and the new look for
+every post, story and reel from now on. Nothing was posted or sent to Instagram
+or WhatsApp.
+
+**The profile picture to use everywhere:**
+`docs/brand/profile-picture/azolute-profile-b-app-icon.png` (1080×1080).
+Upload it in the Instagram app (Edit profile › Edit picture), in the WhatsApp
+Business app (Settings › the profile photo) and on the Facebook Page (or Claude
+sets the Page's through Zernio, if Miras says so).
 
 ## Profile picture
 

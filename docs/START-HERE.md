@@ -7,9 +7,11 @@ the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the
 A symbol is unchanged), and the link preview was rebuilt: **live on `main`
 since 5 Dec**. The brand guidelines deck is updated to Sora too.
 Details: `docs/changes/2026-12-05-sora-font-and-wordmark.md`. Wherever the docs
-below say Panchang, read Sora. **Instagram in the new brand** (three profile
-picture options; posts, stories and reels restyled) is on branch
-`claude/instagram-autopilot-brand`, waiting for Miras's pick and yes:
+below say Panchang, read Sora. **Instagram is in the new brand too** (merged
+7 Dec): posts, stories and reels come out in the Autopilot look from the same
+builders, and the profile picture is option B, the app icon
+(`docs/brand/profile-picture/azolute-profile-b-app-icon.png`), to upload by hand
+in the Instagram and WhatsApp Business apps:
 `docs/changes/2026-12-05-instagram-autopilot-look.md`.
 
 **Earlier on 5 Dec 2026: Azolute has a new
