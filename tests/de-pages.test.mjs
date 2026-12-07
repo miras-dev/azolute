@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const PAGES = ['de/index.html', 'de/impressum.html', 'de/datenschutz.html'];
+const PAGES = ['de/index.html', 'de/impressum.html', 'de/datenschutz.html', 'de/broschuere.html'];
 const WEBHOOK = 'https://n8n-jrkw.srv2144760.hstgr.cloud/webhook/azolute-rueckruf';
 
 let server, browser, base;

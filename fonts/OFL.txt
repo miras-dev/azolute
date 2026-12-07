@@ -1,3 +1,9 @@
+Sora (fonts/sora-latin.woff2, variable weight, Latin subset from Google Fonts):
+
+Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1 (below).
+
 Inter (fonts/inter-*.woff2):
 
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
