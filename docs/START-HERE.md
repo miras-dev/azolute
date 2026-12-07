@@ -1,6 +1,6 @@
 # Start here: where Azolute stands (5 December 2026)
 
-Read this first in any new chat. **7 Dec 2026: a shareable brochure** for family, friends and new owners (who we are, what we do, a message to forward), in the Autopilot look, published as a private Claude artifact; source in `stash/brochure/`: `docs/changes/2026-12-07-brochure.md`. **Newest (5 Dec 2026, afternoon): the
+Read this first in any new chat. **7 Dec 2026, newest: a new direction in draft.** Miras wants Azolute to be a forward-deployed engineer for owner-run businesses, selling revenue (customer retention first, e.g. café win-back by spend) rather than utilities like booking confirmations. Draft: `docs/azolute-direction-fde.md` (not adopted yet; the strategy, cards and website still follow 24 Nov). Log: `docs/changes/2026-12-07-fde-direction-and-retention.md`. **7 Dec 2026: a shareable brochure** for family, friends and new owners (who we are, what we do, a message to forward), in the Autopilot look, published as a private Claude artifact; source in `stash/brochure/`: `docs/changes/2026-12-07-brochure.md`. **Newest (5 Dec 2026, afternoon): the
 heading font is now Sora, not Panchang.** Miras didn't like Panchang; Sora
 (Google Fonts, SIL Open Font License, so its files may be committed) now sets
 the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the
