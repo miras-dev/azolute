@@ -58,3 +58,17 @@ advance then build, run and report), who it's for (any owner-run business),
 rules (built for you first), the forward message and contact. Prices in €.
 The dated "coming next" product list and the Booking Desk as a product are
 gone.
+
+## German brochure
+
+A German version of the rebuilt brochure, as its own artifact:
+https://claude.ai/artifact/MhWkpy5UoaC9G6n4BWGav7 (source
+`stash/brochure/azolute-broschuere-de.html`, same layout and look). "Ihr
+Betrieb auf Autopilot. Sie bleiben am Steuer."; formal "Sie" to owners,
+informal "du" in the sample guest message; the example guest is "Jonas K.".
+Two German additions: the phone and the café example say offers go only to
+guests who agreed to receive them, and the rules add "Nur mit Einwilligung"
+(opt-in, with an unsubscribe link in every message). **Open point:** a page
+advertising services to German businesses usually needs an Impressum; add one
+once the Gewerbe is registered, and until then share the link only directly
+with people (to confirm with the lawyer).
