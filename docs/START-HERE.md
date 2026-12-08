@@ -1,6 +1,12 @@
-# Start here: where Azolute stands (5 December 2026)
+# Start here: where Azolute stands (8 December 2026)
 
-Read this first in any new chat. **Newest (5 Dec 2026, afternoon): the
+Read this first in any new chat. **Newest (8 Dec 2026): a friend of Miras will
+phone the Berlin leads for Azolute.** The lead tracker was rebuilt as a new Google
+Sheet, "Azolute Berlin calling sheet", with a How to call tab and one call sheet
+per business (where they are now, where they could be, questions, the ask: a free
+revenue check with Michu). The Google Sheets connector can't write to Miras's
+sheets; the workaround was an .xlsx upload through Drive:
+`docs/changes/2026-12-08-berlin-calling-sheet.md`. **Newest (5 Dec 2026, afternoon): the
 heading font is now Sora, not Panchang.** Miras didn't like Panchang; Sora
 (Google Fonts, SIL Open Font License, so its files may be committed) now sets
 the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the
