@@ -1,6 +1,6 @@
 # Start here: where Azolute stands (5 December 2026)
 
-Read this first in any new chat. **Newest (9 Dec 2026): content automation for the first paying client has started.** A Qatar distributor of a VR platform sent its brief; week 1 (three carousels, stories, captions, a four-week calendar and a style guide) is on a private review page for Miras, and the Python builders now take a per-client look (`scripts/carousels/client_look.py`, `build_client_post.py`). Client details stay out of the repo: `docs/changes/2026-12-09-first-content-client-kickoff.md`. **Earlier, 5 Dec 2026, afternoon: the
+Read this first in any new chat. **Newest (9 Dec 2026): content automation for the first paying client has started.** A Qatar distributor of a VR platform sent its brief; week 1 (three carousels, stories, captions, a four-week calendar and a style guide) is on a review page shared with the client (https://azolute.one/clients/corvanta-instagram-plan.html, noindex), and the Python builders now take a per-client look (`scripts/carousels/client_look.py`, `build_client_post.py`). Next: Corvanta's logo as the main brand on the posts. Log: `docs/changes/2026-12-09-first-content-client-kickoff.md`. **Earlier, 5 Dec 2026, afternoon: the
 heading font is now Sora, not Panchang.** Miras didn't like Panchang; Sora
 (Google Fonts, SIL Open Font License, so its files may be committed) now sets
 the headings on the website and the logo's "AZOLUTE" wordmark (redrawn; the

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImmerseMe Instagram plan · Corvanta Group</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE: a studio's content review, calm and precise, written to the client.
+   IDEA: the Instagram grid itself: the page behaves like a review board of real posts.
+   PICTURE: the three week-one cover posts, large, at the top; slides scroll sideways like the app.
+   COLOUR and TYPE: ImmerseMe's own navy, sky blue #47B8FF and mint #52EBC4; DM Serif Display headlines, Manrope text.
+   LAYOUT: plan in brief beside the covers, then each post as a row, calendar, style guide, questions. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#061423;--panel:#0c2238;--line:rgba(255,255,255,.12);--ink:#f2f7fb;--soft:#a9c1d6;--blue:#47B8FF;--mint:#52EBC4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h3{font-family:Manrope,sans-serif;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--mint)}
+h1{font-size:clamp(36px,5vw,58px)}
+h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:14px}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(6,20,35,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap;font-size:15px}
+.scroll a{flex:none;color:var(--soft);text-decoration:none}.scroll a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:18px;color:var(--soft);max-width:60ch;margin-top:16px}
+.meta{font-size:14px;color:var(--soft);margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.fact{border-top:2px solid var(--blue);padding-top:10px;font-size:15px;color:var(--soft)}
+.fact b{display:block;color:var(--ink);font-family:Manrope,sans-serif;font-weight:800;font-size:17px;margin-bottom:2px}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.covers img{width:100%;display:block;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.covers img:nth-child(2){transform:translateY(-18px)}
+.post{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;padding:34px 0;border-top:1px solid var(--line)}
+.post:first-of-type{border-top:0}
+.when{font-size:14px;color:var(--mint);font-weight:600;margin-bottom:6px}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:14px;scrollbar-width:thin}
+.slides img{flex:0 0 min(78%,330px);width:min(78%,330px);scroll-snap-align:start;border-radius:8px;display:block}
+.slides img.story{flex-basis:min(48%,186px);width:min(48%,186px)}
+.ctrl{display:flex;gap:8px;margin-top:6px}
+button{font:700 15px Manrope,sans-serif;color:var(--bg);background:var(--blue);border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px;white-space:pre-wrap;max-height:430px;overflow:auto}
+.alt .cap{background:var(--bg)}
+.caphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.caphead span{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td:first-child{white-space:nowrap;color:var(--mint);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.sw span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.sw i{width:28px;height:28px;border-radius:6px;border:1px solid var(--line)}
+ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.ask li b{color:var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero,.post,.cols{grid-template-columns:minmax(0,1fr)}.covers img:nth-child(2){transform:none}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-weight:400}}
+@media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="nav"><div class="scroll"><a href="#plan">The plan</a><a href="#week-1">Week 1 posts</a><a href="#calendar">Four-week calendar</a><a href="#style">Style guide</a><a href="#needed">What we need from you</a></div></nav>
+
+<header class="band" id="plan"><div class="wrap hero">
+  <div>
+    <h1>ImmerseMe on Instagram: a plan built to bring in <em>demo requests</em></h1>
+    <p class="lede">Each post speaks to one kind of venue, shows the problem its customers feel while they wait, and ends with one ask: DM us “DEMO”. Three carousels a week, a story with each, and reels once we have real footage of the headsets in use.</p>
+    <div class="facts">
+      <div class="fact"><b>Who we talk to</b>Owners and managers of hotels, restaurants, play centres, hospitals, clinics, dealerships and lounges in Qatar and the GCC</div>
+      <div class="fact"><b>What a post does</b>One venue, one problem, how ImmerseMe solves it, one call to action</div>
+      <div class="fact"><b>How often</b>3 carousels a week (Sun, Tue, Thu) and a story for each</div>
+    </div>
+    <p class="meta">Prepared by <a href="https://azolute.one/">Azolute</a> for Corvanta Group · Draft for your approval · 9 December 2026</p>
+  </div>
+  <div class="covers" aria-label="Week one cover posts">
+    <img src="corvanta/img/w1-1-waiting-time/post-01.jpg?v=20261209" alt="Cover: Your customers wait. Make it the best part of the visit.">
+    <img src="corvanta/img/w1-2-family-dining/post-01.jpg?v=20261209" alt="Cover: Kids restless at dinner? Families leave early.">
+    <img src="corvanta/img/w1-3-patient-comfort/post-01.jpg?v=20261209" alt="Cover: The waiting room is where anxiety grows.">
+  </div>
+</div></header>
+
+<section class="band alt" id="week-1"><div class="wrap">
+  <h2>Week 1: three posts ready for your approval</h2>
+  <p class="note">Scroll each row sideways to see every slide and the story. Captions are ready to paste. Only facts from your brief and immerseme.tech are used; nothing is invented.</p>
+  <div id="posts"></div>
+</div></section>
+
+<section class="band" id="calendar"><div class="wrap">
+  <h2>The first four weeks</h2>
+  <p class="note">Every industry in your brief gets its own post in the first three weeks; week four goes deeper on what makes ImmerseMe different. Sunday, Tuesday and Thursday fit the Qatar working week; we'll adjust times once the account's own data shows when your audience is online.</p>
+  <table class="stack">
+    <thead><tr><th>Week</th><th>Sunday</th><th>Tuesday</th><th>Thursday</th></tr></thead>
+    <tbody id="cal"></tbody>
+  </table>
+  <div class="cols" style="margin-top:28px">
+    <div><h3>Stories</h3><p class="note" style="margin-top:8px">Each carousel gets a story the same day. Twice a week we add a question sticker or poll (for example “Where do your customers wait longest? Lobby · Waiting room”) and a link sticker to the demo request. Stickers are added in the Instagram app at posting time.</p></div>
+    <div><h3>Reels, once we have footage</h3><p class="note" style="margin-top:8px">Short vertical clips do best: someone in a waiting room puts on the headset and the scene cuts to a beach, a forest or space. We need real footage from your installations (see the last section), so reels start when that arrives.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="style"><div class="wrap cols">
+  <div>
+    <h2>Style guide</h2>
+    <h3>Look</h3>
+    <div class="sw">
+      <span><i style="background:#061423"></i>Navy #061423</span>
+      <span><i style="background:#47B8FF"></i>Sky #47B8FF</span>
+      <span><i style="background:#52EBC4"></i>Mint #52EBC4</span>
+      <span><i style="background:#A9C1D6"></i>Mist #A9C1D6</span>
+    </div>
+    <p>The colours come from the ImmerseMe logo. The motif is a VR visor window with an escape scene (beach, forest, space, ocean, city), which pictures “waiting time becomes an experience” before anyone reads a word. Headings are set in Plus Jakarta Sans, the font of corvanta-grp.com; text in Inter. The ImmerseMe logo and “by Corvanta Group” sit at the foot of every slide.</p>
+    <h3 style="margin-top:20px">Voice</h3>
+    <ul>
+      <li>Speak to the business owner about their customers: “your guests”, “your patients”.</li>
+      <li>Open with a moment the owner recognises (a bored child at dinner, a long service wait), then the benefit.</li>
+      <li>Short, plain sentences. No hype words, no exclamation marks.</li>
+      <li>One call to action per post: DM us “DEMO”.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Wording rules for healthcare posts</h3>
+    <ul>
+      <li>Say comfort, calm, relaxation and distraction. Never “treats”, “cures” or “replaces medication”.</li>
+      <li>Use “can help” and “may”, never guarantees.</li>
+      <li>Every healthcare post says ImmerseMe is a complementary comfort service, and that the treating team decides where it's suitable.</li>
+    </ul>
+    <h3 style="margin-top:20px">Facts we use (from your brief and immerseme.tech)</h3>
+    <ul>
+      <li>Wireless 4K headsets, used seated or lying down; gaze control or the staff tablet</li>
+      <li>Six content categories (Cartoons, Games, Immersive stories, Discovery, Relaxation, your own content), updated quarterly</li>
+      <li>Suitable from age 4; medical-grade, easy-to-clean covers</li>
+      <li>One annual licence: equipment rental, software, content, training and support; zero upfront cost</li>
+      <li>Sessions can be free or charged per session</li>
+    </ul>
+    <p class="note">Not used until you confirm: client names or logos, numbers of venues or content hours, and the claim “the Middle East's first AI-powered VR platform”.</p>
+  </div>
+</div></section>
+
+<section class="band" id="needed"><div class="wrap">
+  <h2>What we need from you to start posting</h2>
+  <ol class="ask">
+    <li><b>Which Instagram account posts these?</b> Corvanta Group's, an ImmerseMe Qatar account, or a new one. We'll send a secure link to connect it to our scheduler; no password needed.</li>
+    <li><b>Who approves posts?</b> One WhatsApp number. Each post arrives there first, and nothing goes live without a tap on Approve.</li>
+    <li><b>Where should leads go?</b> DMs to the account, a WhatsApp number, or an email.</li>
+    <li><b>Photos and video</b> of ImmerseMe in real venues: headsets in use, the stations, the tablet. Real pictures earn more trust than illustrations and make reels possible.</li>
+    <li><b>Client names and logos</b> we may show (for example the hotels on your website), with their permission.</li>
+    <li><b>Arabic</b>: should posts also come in Arabic, or English only for now?</li>
+    <li><b>Your feedback on week 1</b>: the look, the wording and the three topics. We'll adjust before the first post goes out.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const posts = [{"slug": "w1-1-waiting-time", "label": "ImmerseMe in Qatar", "slides": [{"type": "cover", "hook": "Your customers wait. Make it the *best part* of the visit.", "sub": "ImmerseMe turns waiting, leisure and treatment time into VR experiences."}, {"type": "list", "title": "One headset, *five jobs*", "items": [["Customer experience", "Waiting feels shorter and calmer"], ["New revenue", "Charge per session or add it to a package"], ["Patient comfort", "Calm and distraction during treatment"], ["Loyalty", "A visit people remember and come back for"], ["Premium amenity", "For VIP rooms, lounges and suites"]]}, {"type": "point", "n": "01", "title": "Built for sitting, not *running around*", "body": "Wireless 4K headsets used seated or lying down. Guests steer with their gaze, staff pick content from a tablet. No cables, no computers, no VR arena.", "where": "Lobbies, lounges, waiting rooms, treatment chairs, kids' corners"}, {"type": "list", "title": "Six content *categories*", "items": [["Cartoons", "Animated adventures for children"], ["Games", "Family-friendly, from age 4"], ["Immersive stories", "Cinematic stories to step into"], ["Discovery", "Cities, nature and wildlife"], ["Relaxation", "Calm scenes and soundscapes"], ["Your content", "Your own brand and destination videos"]]}, {"type": "point", "n": "02", "title": "One annual fee. *Zero upfront cost.*", "body": "Equipment rental, software, quarterly content updates, staff training and support in one licence. Offer sessions free, or charge per session.", "where_label": "You choose the model", "where": "A free premium amenity, a paid experience, or a reward for loyal customers"}, {"type": "cta", "scene": "city", "title": "Where do your customers *wait?*", "body": "Tell us about your venue and we'll show you how ImmerseMe fits. Serving Qatar and the GCC.", "pill": "DM us “DEMO”"}], "story": {"hook": "How long do your customers *wait?*", "sub": "Hotels, clinics, restaurants and showrooms can turn that time into a VR experience.", "cta": "See how in our new post"}, "caption": "Your customers wait. Make it the best part of the visit.\n\nCheck-in queues, service bays, waiting rooms, long treatments. Every business has time where customers just sit and wait. ImmerseMe turns that time into an experience they remember.\n\nOne VR platform, five ways to use it:\n1. Better customer experience: waiting feels shorter\n2. New revenue: paid sessions or packages\n3. Patient comfort: calm and distraction during treatment\n4. Loyalty: a reason to come back\n5. A premium amenity for VIP rooms, lounges and suites\n\nWireless 4K headsets, used seated or lying down, managed by your staff from a tablet. Six content categories updated every quarter. One annual fee with zero upfront cost.\n\nWhere do your customers wait longest? Tell us in the comments, or DM us DEMO to see ImmerseMe at your venue.\n\nVR for hotels, restaurants, hospitals, clinics, car dealerships and airport lounges in Qatar and the GCC.\n\n#ImmerseMe #Qatar #CustomerExperience #VirtualReality #Doha"}, {"slug": "w1-2-family-dining", "label": "Restaurants & cafés", "slides": [{"type": "cover", "hook": "Kids restless at dinner? Families *leave early.*", "sub": "How restaurants keep families happy at the table for longer."}, {"type": "point", "n": "01", "title": "Parents finally *eat in peace*", "body": "Children watch cartoons or play games in a VR headset while their parents enjoy the meal.", "where": "Family restaurants, cafés, food courts, dessert outlets, hotel restaurants"}, {"type": "point", "n": "02", "title": "Families *stay longer*", "body": "A calm table is a table people stay at. Families who stay longer may order dessert, another coffee, another round."}, {"type": "point", "n": "03", "title": "Reward a *bigger bill*", "body": "Give a free VR session above a minimum spend, or to your VIP regulars. A promotion that gives guests a reason to order more."}, {"type": "point", "n": "04", "title": "A reason to *come back*", "body": "A dinner the kids talk about is a restaurant the family chooses again. And a moment guests share on their own Instagram."}, {"type": "cta", "scene": "ocean", "title": "Make your restaurant the *family favourite*", "body": "Free sessions, paid sessions or rewards linked to spend. You choose the model.", "pill": "DM us “DEMO”"}], "story": {"hook": "Kids restless at *dinner?*", "sub": "Here's how restaurants keep families at the table for longer.", "cta": "Swipe through our new post"}, "caption": "Kids restless at dinner? Families leave early.\n\nEvery restaurant knows the moment: the kids are bored, the parents ask for the bill, dessert never gets ordered.\n\nWith ImmerseMe, children watch cartoons or play games in a VR headset while their parents enjoy the meal.\n\nWhat that can do for your restaurant:\n1. Parents relax and stay longer\n2. Longer visits can mean dessert, coffee, another round\n3. A free VR session above a minimum bill is an easy promotion\n4. Kids remember the visit and families come back\n\nFree, paid per session, or a reward linked to spend. You choose.\n\nRun a family restaurant or café in Qatar? DM us DEMO and we'll show you how it works at your tables.\n\nVR entertainment for family restaurants, cafés and food courts in Doha and the GCC.\n\n#ImmerseMe #QatarRestaurants #DohaFood #FamilyDining #RestaurantMarketing"}, {"slug": "w1-3-patient-comfort", "label": "Hospitals & clinics", "slides": [{"type": "cover", "hook": "The waiting room is where *anxiety* grows.", "sub": "How hospitals add patient comfort with VR."}, {"type": "point", "n": "01", "title": "A *calmer* wait", "body": "Nature scenes, virtual travel and relaxation take patients out of the clinical surroundings while they wait.", "where": "Emergency waiting areas, outpatient clinics, pre-operative areas"}, {"type": "point", "n": "02", "title": "Easier *long treatments*", "body": "Dialysis and infusion sessions can last hours. Immersive content makes that time easier to get through.", "where": "Dialysis units, oncology and chemotherapy, daycare treatment"}, {"type": "list", "title": "Where hospitals *use it*", "items": [["Pediatrics", "Cartoons and games make visits less scary"], ["Oncology", "Relaxation during infusion sessions"], ["Dialysis", "Nature and travel experiences"], ["Radiology", "Calm before imaging"], ["Emergency", "Something to do while waiting"], ["Elderly care", "Relaxation and cognitive engagement"]]}, {"type": "point", "n": "03", "title": "Simple for *staff*", "body": "Medical-grade, easy-to-clean covers on every headset. Staff choose content from a tablet; patients use it seated or in bed.", "where_label": "Included", "where": "Headsets, tablet app, content library, training and ongoing support"}, {"type": "cta", "scene": "beach", "title": "Comfort your patients will *notice*", "body": "A complementary comfort service, never a replacement for clinical care. Suitability is decided by the treating team.", "pill": "DM us “DEMO”"}], "story": {"hook": "What if waiting felt like a walk in the *forest?*", "sub": "How hospitals add patient comfort with VR.", "cta": "Read our new post"}, "caption": "The waiting room is where anxiety grows.\n\nWaiting for a scan, sitting through a three-hour dialysis session, a child who doesn't want to be at the hospital. Patients spend a lot of time just waiting.\n\nImmerseMe gives them somewhere else to be: calm nature scenes, virtual travel, relaxation, and cartoons and games for children.\n\nWhere hospitals and clinics use it:\nPediatrics: visits feel less scary\nOncology: relaxation during infusions\nDialysis: nature and travel experiences\nRadiology: calm before imaging\nEmergency: something to do while waiting\nElderly care: relaxation and cognitive engagement\n\nEvery headset has medical-grade, easy-to-clean covers, and staff manage everything from one tablet.\n\nImmerseMe is a complementary comfort service. It doesn't replace pain relief, sedation or clinical treatment, and the treating team decides where it's suitable.\n\nLead patient experience at a hospital or clinic in Qatar? DM us DEMO.\n\n#ImmerseMe #PatientExperience #QatarHealthcare #HealthcareInnovation #Doha"}];
+const when = ['Week 1 · Sunday','Week 1 · Tuesday','Week 1 · Thursday'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = s => s.replace(/\*/g,'');
+document.getElementById('posts').innerHTML = posts.map((p, i) => `
+  <article class="post" id="${esc(p.slug)}">
+    <div>
+      <div class="when">${when[i] || ''} · ${esc(p.label)}</div>
+      <h3>${esc(plain(p.slides[0].hook))}</h3>
+      <div class="slides" tabindex="0" aria-label="Slides of ${esc(plain(p.slides[0].hook))}">
+        ${p.slides.map((s, k) => `<img loading="lazy" src="corvanta/img/${esc(p.slug)}/post-${String(k+1).padStart(2,'0')}.jpg?v=20261209" alt="Slide ${k+1} of ${p.slides.length}">`).join('')}
+        <img class="story" loading="lazy" src="corvanta/img/${esc(p.slug)}/story-01.jpg?v=20261209" alt="Story: ${esc(plain(p.story.hook))}">
+      </div>
+      <div class="ctrl"><button class="ghost" data-dir="-1" aria-label="Previous slide">Previous</button><button class="ghost" data-dir="1" aria-label="Next slide">Next</button></div>
+    </div>
+    <div>
+      <div class="caphead"><span>Caption</span><button data-copy="${i}">Copy caption</button></div>
+      <div class="cap">${esc(p.caption)}</div>
+    </div>
+  </article>`).join('');
+
+const cal = [
+  ['Week 1','Waiting time: one headset, five jobs (intro)','Restaurants & cafés: kids at dinner','Hospitals: patient comfort'],
+  ['Week 2','Hotels: from check-in queue to premium amenity','Play centres: a new attraction without building a VR arena','How it works: from delivery to your first guest'],
+  ['Week 3','Car dealerships: the service wait customers enjoy','Physiotherapy & rehab: exercises patients want to do','Airports & lounges: flight delayed, send passengers somewhere else'],
+  ['Week 4','What’s inside the headset: six content categories','Birthday packages that sell themselves','Your brand inside the headset: your own videos'],
+];
+document.getElementById('cal').innerHTML = cal.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.copy !== undefined) {
+    try { await navigator.clipboard.writeText(posts[+b.dataset.copy].caption); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => { b.textContent = 'Copy caption'; }, 2000);
+  } else if (b.dataset.dir) {
+    const row = b.closest('.post').querySelector('.slides');
+    row.scrollBy({ left: +b.dataset.dir * (row.querySelector('img').clientWidth + 12) });
+  }
+});
+document.querySelectorAll('.slides').forEach(row => row.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); row.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * (row.querySelector('img').clientWidth + 12) }); }
+}));
+}
+</script>
+</body>
+</html>

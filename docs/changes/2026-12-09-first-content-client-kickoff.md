@@ -38,9 +38,10 @@ templates** once his Canva setup (`docs/your-steps.md` 0b) is done.
 ## Not done yet (waiting for the client or Miras)
 
 - Which Instagram account posts, connected through Zernio (a new profile for
-  the client); who approves on WhatsApp; where leads go. The client's own
-  contact and product pages returned 404 on 9 Dec, so a bio link would lose
-  leads until fixed.
+  the client); who approves on WhatsApp; where leads go. (A first check said
+  the client's contact and product pages returned 404; that came from
+  requests without `www`. The site loads on `www.`, so the line was taken off
+  the page before it was shared.)
 - Real photos and video of the headsets in use (needed for reels).
 - Permission to show client names and logos; confirmation of the "first in
   the Middle East" claim before it's used.
@@ -48,3 +49,18 @@ templates** once his Canva setup (`docs/your-steps.md` 0b) is done.
   approver are known; Plan Post stays paused, so posts go out through Send
   Prepared Post or Zernio after the approver's tap.
 - Canva templates for the client after the Canva test.
+
+## Hosted for the client (later on 9 Dec)
+
+At Miras's request the review page is also on the website, to share with the
+client: **https://azolute.one/clients/corvanta-instagram-plan.html**
+(`clients/corvanta-instagram-plan.html`, images in `clients/corvanta/img/`,
+loaded with `?v=20261209`: bump it if an image changes, assets are cached for
+a year). It is `noindex` and not in the sitemap or the menus, but this repo is
+public, so the page and the client's name are now public too (Miras's call).
+Fonts on that page: DM Serif Display headlines and Manrope text (the posts
+themselves keep Plus Jakarta Sans and Inter).
+
+Next, from Miras: the posts must carry **Corvanta Group's logo** as the main
+brand; ImmerseMe (the French maker of the hardware) appears only as a word.
+Corvanta's logo is at `https://www.corvanta-grp.com/assets/img/Logo.png`.
