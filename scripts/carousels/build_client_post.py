@@ -58,7 +58,10 @@ html, body {{ width: {W}px; height: {H_POST}px; }}
 .cta-zone .pill {{ margin-top: 1.2em; font-size: 1em; padding: .65em 1.3em; }}
 .foot {{ left: {M}px; right: {M}px; bottom: 64px; font-size: 28px; }}
 .foot .go {{ color: {c['accent']}; }}
-"""
+""" + (f"""
+.foot {{ left: 0; right: 0; bottom: 0; padding: 30px {M}px; background: {b['foot_band']}; }}
+.foot .go {{ color: {c['bg']}; }}
+""" if b.get("foot_band") else "")
 
 
 def story_css(b):
