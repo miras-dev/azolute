@@ -1,0 +1,50 @@
+# 9 Dec 2026: content automation for the first paying client, week 1 drafted
+
+## What happened
+
+Miras chose to start content automation with a paying client (not a
+pre-built system, in line with the 7 Dec rule: nothing is built before a
+client pays). The client is a distributor in Qatar of a VR platform for
+waiting, leisure and treatment time. It sent a brief listing the benefits for
+seven industries (hotels, play centres, restaurants and cafés, hospitals,
+physiotherapy and rehab, car dealerships, airports) and asked for social
+media posts that generate leads. The client's name, brand files and post
+texts are **not in this repo** (it is public); they are in the private
+artifact below.
+
+Miras's choices for how posts are made: **the Python builders, plus Canva
+templates** once his Canva setup (`docs/your-steps.md` 0b) is done.
+
+## What was built
+
+- `scripts/carousels/client_look.py`: a per-client look for the Python
+  builders. Colours, fonts (Google Fonts only), logo and byline come from a
+  brand JSON kept outside the repo; a "lens" motif (a VR visor window with a
+  beach, space, forest, ocean or city scene); `*word*` highlights, with an
+  optional two-colour gradient.
+- `scripts/carousels/build_client_post.py`: carousels (cover, point, list and
+  call-to-action slides, 1080x1350) and a story (1080x1920) per post, from a
+  posts JSON kept outside the repo. Text shrinks to fit; `render.mjs` renders
+  and reports overflow. Usage is in the file's docstring.
+- Week 1 for the client: three 6-slide carousels (an intro, restaurants and
+  cafés, hospitals), a story for each, captions, a four-week calendar
+  (Sun/Tue/Thu, every industry in the first three weeks), a style guide
+  (the client's logo colours, Plus Jakarta Sans and Inter, healthcare wording
+  rules, the facts we may use) and the questions the client must answer.
+  All on a private review page for Miras to share:
+  https://claude.ai/artifact/3sRsX62YNdHkkivAas6EwM (`src/` there holds the
+  brand JSON, the posts JSON and the logo, to rebuild the slides).
+
+## Not done yet (waiting for the client or Miras)
+
+- Which Instagram account posts, connected through Zernio (a new profile for
+  the client); who approves on WhatsApp; where leads go. The client's own
+  contact and product pages returned 404 on 9 Dec, so a bio link would lose
+  leads until fixed.
+- Real photos and video of the headsets in use (needed for reels).
+- Permission to show client names and logos; confirmation of the "first in
+  the Middle East" claim before it's used.
+- A `content_settings` row for the client in n8n once the account and
+  approver are known; Plan Post stays paused, so posts go out through Send
+  Prepared Post or Zernio after the approver's tap.
+- Canva templates for the client after the Canva test.
