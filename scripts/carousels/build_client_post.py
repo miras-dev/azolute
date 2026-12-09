@@ -72,7 +72,7 @@ html, body {{ width: {W}px; height: {H_STORY}px; }}
 .story-zone .h {{ font-size: 2.76em; }}
 .story-zone .sub {{ margin-top: .8em; font-size: 1em; }}
 .story-zone .pill {{ margin-top: 1.05em; font-size: .86em; padding: .66em 1.2em; }}
-.foot {{ left: 88px; right: 88px; top: 1530px; font-size: 32px; }}
+.foot {{ left: 88px; right: 88px; top: 1496px; font-size: 32px; }}
 """
 
 
@@ -96,20 +96,20 @@ def slide_html(b, p, k, n):
     t = s["type"]
     if t == "cover":
         main = (f'<div class="cover-lens">{lens(p["scene"], W - 2 * M, 520, "c", c["accent"])}</div>'
-                f'<div class="cover-zone fit" data-bottom="1200" data-min="20"><h1 class="h">{text(s["hook"])}</h1>'
+                f'<div class="cover-zone fit" data-bottom="1160" data-min="20"><h1 class="h">{text(s["hook"])}</h1>'
                 + (f'<p class="sub soft">{text(s["sub"])}</p>' if s.get("sub") else "") + '</div>')
     elif t == "point":
         num = s.get("n", f"{k:02d}")
         where = f'<div class="where soft"><b>{text(s.get("where_label", "Where it fits"))}</b>{text(s["where"])}</div>' if s.get("where") else ""
-        main = (f'<div class="point-zone fit" data-top="150" data-bottom="1200" data-min="20"><div class="num">{text(num)}</div>'
+        main = (f'<div class="point-zone fit" data-top="150" data-bottom="1160" data-min="20"><div class="num">{text(num)}</div>'
                 f'<h2 class="h">{text(s["title"])}</h2><p class="body soft">{text(s["body"])}</p>{where}</div>')
     elif t == "list":
         rows = "".join(f'<div class="row"><div class="t">{text(a)}</div><div class="d">{text(d)}</div></div>' for a, d in s["items"])
-        main = (f'<div class="list-zone fit" data-bottom="1200" data-min="16"><h2 class="h">{text(s["title"])}</h2>'
+        main = (f'<div class="list-zone fit" data-bottom="1160" data-min="16"><h2 class="h">{text(s["title"])}</h2>'
                 f'<div class="rows">{rows}</div></div>')
     elif t == "cta":
         main = (f'<div class="cta-lens">{lens(s.get("scene", p["scene"]), 600, 340, "t", c["accent"])}</div>'
-                f'<div class="cta-zone fit" data-bottom="1200" data-min="24"><h2 class="h">{text(s["title"])}</h2>'
+                f'<div class="cta-zone fit" data-bottom="1160" data-min="24"><h2 class="h">{text(s["title"])}</h2>'
                 f'<p class="body soft">{text(s["body"])}</p><span class="pill">{text(s["pill"])}</span></div>')
     else:
         raise ValueError(f"unknown slide type {t}")
@@ -122,7 +122,7 @@ def story_html(b, p):
     return page(story_css(b), f"{W}x{H_STORY}", 88,
                 f'<p class="label top">{text(p["label"])}</p>'
                 f'<div class="main"><div class="story-lens">{lens(st.get("scene", p["scene"]), 904, 500, "s", c["accent"])}</div>'
-                f'<div class="story-zone fit" data-bottom="1470" data-min="20"><h1 class="h">{text(st["hook"])}</h1>'
+                f'<div class="story-zone fit" data-bottom="1440" data-min="20"><h1 class="h">{text(st["hook"])}</h1>'
                 f'<p class="sub soft">{text(st["sub"])}</p><span class="pill">{text(st["cta"])}</span></div></div>'
                 f'<div class="foot">{mark(b, 44, 34)}</div>')
 

@@ -13,6 +13,7 @@ the repo (client names, handles and assets are not committed; this repo is publi
   "logo_svg": "",                       # optional path to a one-colour SVG for the footer
   "logo_img": "",                       # or a PNG/WebP logo (embedded as a data URI), height logo_h
   "logo_h": 40,
+  "logo_chip": "",                      # optional badge colour behind the logo, e.g. "#FFFFFF"
   "byline": ""                          # optional small line after the logo, e.g. "by Company"
 }
 colors may add "accent2": pills and highlighted words then use an accent -> accent2 gradient.
@@ -181,7 +182,12 @@ def mark(b, size=40, text_px=32):
         data = base64.b64encode(open(b["logo_img"], "rb").read()).decode()
         h = round(b.get("logo_h", 40) * size / 40)
         by = f'<span class="soft" style="font-family:inherit;font-weight:500;font-size:.78em">{html.escape(b["byline"])}</span>' if b.get("byline") else ""
-        return f'<span class="mark" style="font-size:{text_px}px"><img src="data:{mt};base64,{data}" style="height:{h}px;width:auto" alt="">{by}</span>'
+        img = f'<img src="data:{mt};base64,{data}" style="height:{h}px;width:auto;display:block" alt="">'
+        if b.get("logo_chip"):  # a logo made for light grounds sits on its own badge
+            pad = round(h * 0.28)
+            img = (f'<span style="display:inline-block;background:{b["logo_chip"]};border-radius:{round(h * 0.3)}px;'
+                   f'padding:{pad}px {round(pad * 1.5)}px;line-height:0">{img}</span>')
+        return f'<span class="mark" style="font-size:{text_px}px">{img}{by}</span>'
     if b.get("logo_svg"):
         s = open(b["logo_svg"]).read()
         logo = re.sub(r' width="[^"]+" height="[^"]+"', f' width="{size}" height="{size}"', s, count=1)

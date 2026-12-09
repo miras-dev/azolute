@@ -61,6 +61,22 @@ public, so the page and the client's name are now public too (Miras's call).
 Fonts on that page: DM Serif Display headlines and Manrope text (the posts
 themselves keep Plus Jakarta Sans and Inter).
 
-Next, from Miras: the posts must carry **Corvanta Group's logo** as the main
-brand; ImmerseMe (the French maker of the hardware) appears only as a word.
-Corvanta's logo is at `https://www.corvanta-grp.com/assets/img/Logo.png`.
+## Corvanta as the main brand (later on 9 Dec)
+
+Miras: the posts must carry **Corvanta Group's logo** as the main brand;
+ImmerseMe (the French maker of the hardware) appears only as a word. Done:
+
+- Every slide and story has Corvanta's logo at the foot, on a white badge (its
+  logo is made for light grounds: black lettering, two dark blues that vanish
+  on navy). `client_look.py` gained `logo_chip` for this. Source:
+  `https://www.corvanta-grp.com/assets/img/Logo.png` (the site's files load
+  only on `www.`).
+- Colours moved from ImmerseMe's logo to Corvanta's website palette (navy
+  `#142467`, blue `#1D49A6`, sky `#489CD3`, plus cyan `#5CC8EE` for
+  highlights); fonts stay Plus Jakarta Sans and Inter (Corvanta's own).
+- ImmerseMe is named in each slide's label ("ImmerseMe · Hospitals &
+  clinics") and in the text; each caption now says Corvanta Group brings
+  ImmerseMe to these venues, with `#CorvantaGroup` first.
+- The hosted page and the private artifact show the new slides, Corvanta's
+  logo at the top and the updated style guide; images now load with
+  `?v=20261209b`.
