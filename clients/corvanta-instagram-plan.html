@@ -32,7 +32,7 @@ a{color:var(--blue)}
 .scroll{display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap;font-size:15px}
 .scroll a{flex:none;color:var(--soft);text-decoration:none}.scroll a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
-.client{display:inline-block;background:#fff;border-radius:12px;padding:10px 16px;line-height:0;margin-bottom:22px}.client img{height:40px;width:auto}
+.client{display:inline-block;line-height:0;margin-bottom:26px}.client img{height:48px;width:auto}
 .lede{font-size:18px;color:var(--soft);max-width:60ch;margin-top:16px}
 .meta{font-size:14px;color:var(--soft);margin-top:18px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
@@ -77,7 +77,7 @@ ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
 
 <header class="band" id="plan"><div class="wrap hero">
   <div>
-    <span class="client"><img src="corvanta/img/corvanta-logo.png?v=20261209b" alt="Corvanta Group"></span>
+    <span class="client"><img src="corvanta/img/corvanta-logo.png?v=20261209c" alt="Corvanta Group"></span>
     <h1>ImmerseMe on Instagram: a plan built to bring in <em>demo requests</em></h1>
     <p class="lede">Each post speaks to one kind of venue, shows the problem its customers feel while they wait, and ends with one ask: DM us “DEMO”. Three carousels a week, a story with each, and reels once we have real footage of the headsets in use.</p>
     <div class="facts">
@@ -88,9 +88,9 @@ ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
     <p class="meta">Prepared by <a href="https://azolute.one/">Azolute</a> for Corvanta Group · Draft for your approval · 9 December 2026</p>
   </div>
   <div class="covers" aria-label="Week one cover posts">
-    <img src="corvanta/img/w1-1-waiting-time/post-01.jpg?v=20261209b" alt="Cover: Your customers wait. Make it the best part of the visit.">
-    <img src="corvanta/img/w1-2-family-dining/post-01.jpg?v=20261209b" alt="Cover: Kids restless at dinner? Families leave early.">
-    <img src="corvanta/img/w1-3-patient-comfort/post-01.jpg?v=20261209b" alt="Cover: The waiting room is where anxiety grows.">
+    <img src="corvanta/img/w1-1-waiting-time/post-01.jpg?v=20261209c" alt="Cover: Your customers wait. Make it the best part of the visit.">
+    <img src="corvanta/img/w1-2-family-dining/post-01.jpg?v=20261209c" alt="Cover: Kids restless at dinner? Families leave early.">
+    <img src="corvanta/img/w1-3-patient-comfort/post-01.jpg?v=20261209c" alt="Cover: The waiting room is where anxiety grows.">
   </div>
 </div></header>
 
@@ -123,7 +123,7 @@ ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
       <span><i style="background:#489CD3"></i>Sky #489CD3</span>
       <span><i style="background:#5CC8EE"></i>Cyan #5CC8EE</span>
     </div>
-    <p><b>Corvanta Group is the main brand.</b> Its logo sits at the foot of every slide and story; ImmerseMe is named in the label at the top of each slide and in the text. The colours come from Corvanta's logo and website, and the headings and text use its fonts, Plus Jakarta Sans and Inter. The motif is a VR visor window with an escape scene (beach, forest, space, ocean, city), which pictures “waiting time becomes an experience” before anyone reads a word.</p>
+    <p><b>Corvanta Group is the main brand.</b> Its logo sits at the foot of every slide and story, in a version for dark backgrounds: white lettering, with the two darkest blues of the mark lightened to blues from Corvanta's website so they show on navy; ImmerseMe is named in the label at the top of each slide and in the text. The colours come from Corvanta's logo and website, and the headings and text use its fonts, Plus Jakarta Sans and Inter. The motif is a VR visor window with an escape scene (beach, forest, space, ocean, city), which pictures “waiting time becomes an experience” before anyone reads a word.</p>
     <h3 style="margin-top:20px">Voice</h3>
     <ul>
       <li>Speak to the business owner about their customers: “your guests”, “your patients”.</li>
@@ -158,6 +158,7 @@ ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
     <li><b>Who approves posts?</b> One WhatsApp number. Each post arrives there first, and nothing goes live without a tap on Approve.</li>
     <li><b>Where should leads go?</b> DMs to the account, a WhatsApp number, or an email.</li>
     <li><b>Photos and video</b> of ImmerseMe in real venues: headsets in use, the stations, the tablet. Real pictures earn more trust than illustrations and make reels possible.</li>
+    <li><b>Your logo for dark backgrounds</b>: if you have an official version, please send it and we'll use it exactly. Otherwise, please approve the version on these posts.</li>
     <li><b>Client names and logos</b> we may show (for example the hotels on your website), with their permission.</li>
     <li><b>Arabic</b>: should posts also come in Arabic, or English only for now?</li>
     <li><b>Your feedback on week 1</b>: the look, the wording and the three topics. We'll adjust before the first post goes out.</li>
@@ -176,8 +177,8 @@ document.getElementById('posts').innerHTML = posts.map((p, i) => `
       <div class="when">${when[i] || ''} · ${esc(p.label)}</div>
       <h3>${esc(plain(p.slides[0].hook))}</h3>
       <div class="slides" tabindex="0" aria-label="Slides of ${esc(plain(p.slides[0].hook))}">
-        ${p.slides.map((s, k) => `<img loading="lazy" src="corvanta/img/${esc(p.slug)}/post-${String(k+1).padStart(2,'0')}.jpg?v=20261209b" alt="Slide ${k+1} of ${p.slides.length}">`).join('')}
-        <img class="story" loading="lazy" src="corvanta/img/${esc(p.slug)}/story-01.jpg?v=20261209b" alt="Story: ${esc(plain(p.story.hook))}">
+        ${p.slides.map((s, k) => `<img loading="lazy" src="corvanta/img/${esc(p.slug)}/post-${String(k+1).padStart(2,'0')}.jpg?v=20261209c" alt="Slide ${k+1} of ${p.slides.length}">`).join('')}
+        <img class="story" loading="lazy" src="corvanta/img/${esc(p.slug)}/story-01.jpg?v=20261209c" alt="Story: ${esc(plain(p.story.hook))}">
       </div>
       <div class="ctrl"><button class="ghost" data-dir="-1" aria-label="Previous slide">Previous</button><button class="ghost" data-dir="1" aria-label="Next slide">Next</button></div>
     </div>

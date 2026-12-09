@@ -80,3 +80,15 @@ ImmerseMe (the French maker of the hardware) appears only as a word. Done:
 - The hosted page and the private artifact show the new slides, Corvanta's
   logo at the top and the updated style guide; images now load with
   `?v=20261209b`.
+
+## The logo on dark posts (later on 9 Dec)
+
+The white badge looked stuck on. Three options were rendered (all-white logo,
+white lettering with a blue mark, a white footer band with the original logo);
+**Miras chose the second**: "CORVANTA GROUP" in white, the C mark in blue, with
+its two darkest blues lightened to `#1D49A6` and `#3A6FD8` (both from
+Corvanta's website) so they show on navy. That changes their logo slightly, so
+the page asks Corvanta to approve it or send an official dark-background
+version. The page header uses the same logo; images load with `?v=20261209c`.
+`build_client_post.py` also gained `foot_band` (a solid footer band), the
+third option, unused for now.
